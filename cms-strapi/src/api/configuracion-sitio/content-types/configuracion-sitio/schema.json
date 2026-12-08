@@ -1,0 +1,42 @@
+{
+  "kind": "singleType",
+  "collectionName": "configuracion_sitios",
+  "info": {
+    "singularName": "configuracion-sitio",
+    "pluralName": "configuracion-sitios",
+    "displayName": "Configuracion Sitio"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nombre_institucion": {
+      "type": "string",
+      "required": true
+    },
+    "sigla": {
+      "type": "string"
+    },
+    "sede_central": {
+      "type": "string"
+    },
+    "correo": {
+      "type": "email"
+    },
+    "telefono": {
+      "type": "string"
+    },
+    "nit": {
+      "type": "string"
+    },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files"
+      ]
+    }
+  }
+}
