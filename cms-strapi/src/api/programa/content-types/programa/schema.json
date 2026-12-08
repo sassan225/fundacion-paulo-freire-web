@@ -1,0 +1,31 @@
+{
+  "kind": "collectionType",
+  "collectionName": "programas",
+  "info": {
+    "singularName": "programa",
+    "pluralName": "programas",
+    "displayName": "Programa"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nombre": {
+      "type": "string",
+      "required": true
+    },
+    "publico_objetivo": {
+      "type": "text"
+    },
+    "objetivo": {
+      "type": "text"
+    },
+    "acciones_clave": {
+      "type": "blocks"
+    },
+    "orden": {
+      "type": "integer"
+    }
+  }
+}

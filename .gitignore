@@ -1,0 +1,21 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno (contraseñas)
+.env
+.env.*
+!.env.example
+
+# Archivos temporales y builds de Strapi y Astro
+.tmp/
+.cache/
+.strapi/
+build/
+dist/
+.astro/
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Sistema
+.DS_Store
+Thumbs.db
