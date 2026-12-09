@@ -1,0 +1,35 @@
+{
+  "kind": "collectionType",
+  "collectionName": "financiadores",
+  "info": {
+    "singularName": "financiador",
+    "pluralName": "financiadores",
+    "displayName": "Financiador"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nombre": {
+      "type": "string",
+      "required": true
+    },
+    "color": {
+      "type": "enumeration",
+      "enum": [
+        "rojo",
+        "naranja",
+        "amarillo",
+        "verde",
+        "turquesa",
+        "azul",
+        "morado",
+        "rosa"
+      ]
+    },
+    "orden": {
+      "type": "integer"
+    }
+  }
+}

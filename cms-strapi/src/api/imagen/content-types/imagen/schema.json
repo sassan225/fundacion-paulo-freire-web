@@ -1,0 +1,37 @@
+{
+  "kind": "collectionType",
+  "collectionName": "imagenes",
+  "info": {
+    "singularName": "imagen",
+    "pluralName": "imagenes",
+    "displayName": "Imagen"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "foto": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "categoria": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "nosotros",
+        "galeria"
+      ]
+    },
+    "pie": {
+      "type": "string"
+    },
+    "orden": {
+      "type": "integer"
+    }
+  }
+}

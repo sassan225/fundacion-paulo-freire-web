@@ -18,6 +18,9 @@
     "descripcion": {
       "type": "text"
     },
+    "lema": {
+    "type": "string"
+    },
     "orden": {
       "type": "integer"
     },

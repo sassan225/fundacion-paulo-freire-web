@@ -30,12 +30,23 @@
     "nit": {
       "type": "string"
     },
+    "facebook": {
+      "type": "string"
+    },
+    "instagram": {
+      "type": "string"
+    },
+    "horario_atencion": {
+      "type": "string"
+    },
+    "direccion_corta": {
+      "type": "string"
+    },
     "logo": {
       "type": "media",
       "multiple": false,
       "allowedTypes": [
-        "images",
-        "files"
+        "images"
       ]
     }
   }
