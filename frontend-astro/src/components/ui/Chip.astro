@@ -1,0 +1,6 @@
+---
+import type { ColorHoja } from '../../lib/types';
+interface Props { color?: ColorHoja; solido?: boolean; class?: string }
+const { color = 'morado', solido = false, class: cls = '' } = Astro.props;
+---
+<span class:list={['chip', solido && 'chip--solido', cls]} style={`--chip-color: var(--hoja-${color})`}><slot /></span>

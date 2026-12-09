@@ -1,0 +1,25 @@
+---
+/** Imagen con pie de foto en píldora blanca (átomo "Imagen / Foto"). */
+import Icon from './Icon.astro';
+import type { Imagen } from '../../lib/types';
+interface Props { imagen: Imagen; class?: string; loading?: 'lazy' | 'eager'; sizes?: string; width?: number; height?: number }
+const { imagen, class: cls = '', loading = 'lazy', width, height } = Astro.props;
+---
+<figure class:list={['foto', cls]}>
+  <img src={imagen.src} alt={imagen.alt} loading={loading} decoding="async" width={width} height={height} />
+  {imagen.caption && (
+    <figcaption class="foto__cap"><Icon name="imagen" size={16} />{imagen.caption}</figcaption>
+  )}
+</figure>
+<style>
+  .foto { position: relative; margin: 0; overflow: hidden; border-radius: var(--r-lg); background: var(--fpf-fondo-acento); }
+  .foto img { width: 100%; height: 100%; object-fit: cover; }
+  .foto__cap {
+    position: absolute; left: 20px; bottom: 20px; max-width: calc(100% - 40px);
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px; background: var(--fpf-fondo-superficie); color: var(--fpf-texto-principal);
+    border-radius: var(--r-pill); font-size: 0.8125rem; line-height: 1.2; color: var(--fpf-texto-principal);
+  }
+  .foto__cap :global(svg) { color: var(--fpf-texto-marca); flex: none; }
+  @media (max-width: 720px) { .foto__cap { left: 12px; bottom: 12px; max-width: calc(100% - 24px); } }
+</style>

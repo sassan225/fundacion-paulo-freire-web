@@ -1,0 +1,47 @@
+---
+/** Cabecera de página interna: migas de pan, título (H1), texto y hojas decorativas. */
+import Leaf from '../ui/Leaf.astro';
+import type { ColorHoja } from '../../lib/types';
+interface Props { title: string; text?: string; trail: string }
+const { title, text, trail } = Astro.props;
+const hojas: { c: ColorHoja; w: number; h: number; x: number; r: number }[] = [
+  { c: 'rojo', w: 32, h: 86, x: 0, r: 8 },
+  { c: 'naranja', w: 42, h: 128, x: 76, r: -2 },
+  { c: 'amarillo', w: 50, h: 158, x: 176, r: -3 },
+  { c: 'verde', w: 44, h: 138, x: 290, r: -5 },
+  { c: 'turquesa', w: 52, h: 168, x: 392, r: 3 },
+  { c: 'azul', w: 36, h: 118, x: 520, r: 5 },
+  { c: 'morado', w: 50, h: 150, x: 614, r: -2 },
+];
+---
+<section class="phero">
+  <div class="phero__leaves" aria-hidden="true">
+    {hojas.map((h) => <span class="phero__leaf" style={`left:${h.x}px`}><Leaf color={h.c} width={h.w} height={h.h} rotate={h.r} /></span>)}
+  </div>
+  <div class="container phero__in">
+    <nav class="crumbs" aria-label="Migas de pan">
+      <a href="/">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">{trail}</span>
+    </nav>
+    <h1 class="display-l phero__title">{title}</h1>
+    {text && <p class="cuerpo-l phero__text">{text}</p>}
+  </div>
+</section>
+<style>
+  .phero { position: relative; background: var(--fpf-fondo-suave); overflow: hidden; }
+  .phero__in { position: relative; z-index: 1; padding-block: 78px 70px; }
+  .crumbs { display: flex; gap: 8px; font-size: var(--fs-cuerpo-s); color: var(--fpf-texto-secundario); margin-bottom: 16px; }
+  .crumbs a:hover { text-decoration: underline; }
+  .crumbs [aria-current] { color: var(--fpf-texto-principal); }
+  .phero__text { max-width: 780px; margin-top: 16px; }
+  .phero__title { max-width: 720px; }
+  .phero__leaves { position: absolute; z-index: 0; right: 0; bottom: 75px; width: 664px; height: 170px; pointer-events: none; }
+  .phero__leaf { position: absolute; bottom: 0; display: block; }
+  @media (max-width: 1100px) {
+    .phero__in { padding-block: 56px 56px; }
+    .phero__leaves { transform: scale(0.7); transform-origin: right bottom; bottom: 24px; opacity: 0.9; }
+  }
+  @media (max-width: 720px) {
+    .phero__in { padding-block: 32px 44px; }
+    .phero__leaves { transform: scale(0.42); bottom: 8px; right: -40px; opacity: 0.45; }
+  }
+</style>

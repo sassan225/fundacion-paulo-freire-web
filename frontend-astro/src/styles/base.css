@@ -1,0 +1,352 @@
+/* Base global: reset, tipografía, layout y piezas compartidas (botón, chip, tarjeta). */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: calc(100% * var(--text-scale));
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--fpf-fondo-pagina);
+  color: var(--fpf-texto-principal);
+  font-family: var(--fpf-font-texto);
+  font-size: var(--fs-cuerpo-m);
+  line-height: var(--lh-cuerpo-m);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--fpf-accion-foco);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -80px;
+  z-index: 200;
+  background: var(--fpf-fondo-marca);
+  color: var(--fpf-texto-invertido);
+  padding: 12px 20px;
+  border-radius: var(--r-pill);
+  font-weight: 700;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* ---------- Layout ---------- */
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.container--wide {
+  max-width: calc(var(--container-wide) + var(--gutter-wide) * 2);
+  padding-inline: var(--gutter-wide);
+}
+
+.section {
+  padding-block: var(--section-y);
+}
+.section--pagina {
+  background: var(--fpf-fondo-pagina);
+}
+.section--superficie {
+  background: var(--fpf-fondo-superficie);
+}
+.section--suave {
+  background: var(--fpf-fondo-suave);
+}
+.section--marca {
+  background: var(--fpf-fondo-marca);
+  color: var(--fpf-texto-invertido);
+}
+
+/* ---------- Tipografía ---------- */
+.display-xl {
+  font-family: var(--fpf-font-display);
+  font-weight: 700;
+  font-size: var(--fs-display-xl);
+  line-height: var(--lh-display-xl);
+  letter-spacing: 0;
+}
+.display-l {
+  font-family: var(--fpf-font-display);
+  font-weight: 700;
+  font-size: var(--fs-display-l);
+  line-height: var(--lh-display-l);
+}
+.h2 {
+  font-family: var(--fpf-font-display);
+  font-weight: 700;
+  font-size: var(--fs-h2);
+  line-height: var(--lh-h2);
+}
+.h3 {
+  font-family: var(--fpf-font-display);
+  font-weight: 600;
+  font-size: var(--fs-h3);
+  line-height: var(--lh-h3);
+}
+.h4 {
+  font-family: var(--fpf-font-display);
+  font-weight: 600;
+  font-size: var(--fs-h4);
+  line-height: var(--lh-h4);
+}
+.cuerpo-l {
+  font-size: var(--fs-cuerpo-l);
+  line-height: var(--lh-cuerpo-l);
+  color: var(--fpf-texto-secundario);
+}
+.cuerpo-m {
+  font-size: var(--fs-cuerpo-m);
+  line-height: var(--lh-cuerpo-m);
+}
+.cuerpo-s {
+  font-size: var(--fs-cuerpo-s);
+  line-height: var(--lh-cuerpo-s);
+}
+.etiqueta {
+  font-size: var(--fs-etiqueta);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.manuscrita {
+  font-family: var(--fpf-font-mano);
+  font-weight: 700;
+  font-size: var(--fs-manuscrita);
+  line-height: 1.1;
+  color: var(--fpf-texto-calido);
+}
+.dato-xl {
+  font-family: var(--fpf-font-display);
+  font-weight: 800;
+  font-size: var(--fs-dato-xl);
+  line-height: 1;
+}
+
+/* ---------- Botón · Tipo × Estado ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 2px solid transparent;
+  border-radius: var(--r-pill);
+  font-family: var(--fpf-font-texto);
+  font-size: var(--fs-boton);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.btn--sm {
+  min-height: 44px;
+}
+.btn--primario {
+  background: var(--fpf-accion-primaria);
+  color: var(--fpf-texto-invertido);
+}
+.btn--primario:hover {
+  background: var(--fpf-accion-primaria-hover);
+}
+.btn--secundario {
+  background: transparent;
+  border-color: var(--fpf-accion-primaria);
+  color: var(--fpf-texto-marca);
+}
+.btn--secundario:hover {
+  background: var(--fpf-fondo-acento);
+}
+.btn--calido {
+  background: var(--fpf-accion-secundaria);
+  color: var(--fpf-texto-principal);
+}
+.btn--calido:hover {
+  background: var(--fpf-texto-calido);
+  color: var(--fpf-texto-invertido);
+}
+.btn--enlace {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: var(--fpf-texto-marca);
+  gap: 8px;
+}
+.btn--enlace:hover {
+  color: var(--fpf-accion-primaria);
+}
+.btn--bloque {
+  width: 100%;
+}
+.btn .icon {
+  flex: none;
+}
+
+/* ---------- Chip / etiqueta de categoría ---------- */
+.chip {
+  --chip-color: var(--hoja-morado);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--chip-color) 16%, white);
+  color: var(--fpf-texto-principal);
+  font-family: var(--fpf-font-texto);
+  font-weight: 700;
+  font-size: 0.75rem; /* 12 · Etiqueta */
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.chip::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--chip-color);
+  flex: none;
+}
+.chip--solido {
+  background: var(--chip-color);
+}
+/* En el diseño el punto del chip sólido va del mismo color del fondo (conserva el espacio). */
+.chip--solido::before {
+  background: var(--chip-color);
+}
+
+/* Colores de hoja disponibles como utilidades */
+.c-rojo { --c: var(--hoja-rojo); }
+.c-naranja { --c: var(--hoja-naranja); }
+.c-amarillo { --c: var(--hoja-amarillo); }
+.c-verde { --c: var(--hoja-verde); }
+.c-turquesa { --c: var(--hoja-turquesa); }
+.c-azul { --c: var(--hoja-azul); }
+.c-morado { --c: var(--hoja-morado); }
+.c-rosa { --c: var(--hoja-rosa); }
+
+/* ---------- Tarjeta ---------- */
+.card {
+  background: var(--fpf-fondo-superficie);
+  border: 1px solid var(--fpf-borde-sutil);
+  border-radius: var(--r-lg);
+  box-shadow: var(--elev-1);
+}
+
+/* ---------- Texto enriquecido (bloques de Strapi) ---------- */
+.richtext > * + * {
+  margin-top: 1em;
+}
+.richtext strong {
+  font-weight: 700;
+}
+.richtext a {
+  color: var(--fpf-texto-marca);
+  text-decoration: underline;
+}
+
+/* Alto contraste: enlaces y bordes más evidentes */
+:root[data-contrast='high'] a:not(.btn) {
+  text-decoration: underline;
+}
+:root[data-contrast='high'] .card {
+  border-color: var(--fpf-borde-fuerte);
+}
+
+/* Deja espacio para la barra fija inferior en móvil */
+@media (max-width: 720px) {
+  body {
+    padding-bottom: 72px;
+  }
+}

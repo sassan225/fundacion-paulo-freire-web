@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/layout/PageHero.astro';
+import CtaBanner from '../components/layout/CtaBanner.astro';
+import Icon from '../components/ui/Icon.astro';
+import ProyectoCard from '../components/cards/ProyectoCard.astro';
+import { getProyectos } from '../lib/api/proyectos';
+import { getInstitucional } from '../lib/api/institucional';
+import type { ColorHoja } from '../lib/types';
+
+const [proyectos, inst] = await Promise.all([getProyectos(), getInstitucional()]);
+const hitos = inst.get('trayectoria').items;
+const colores: ColorHoja[] = ['rojo', 'naranja', 'amarillo', 'verde', 'turquesa', 'morado'];
+const recientes = proyectos.filter((p) => p.esReciente);
+const historico = proyectos.filter((p) => !p.esReciente);
+---
+<BaseLayout title="Proyectos" activo="proyectos">
+  <PageHero title="Proyectos ejecutados" trail="Proyectos" text="Más de 20 años de iniciativas junto a aliados y financiadores comprometidos con la participación y la inclusión." />
+
+  <section class="section section--superficie tray">
+    <div class="container">
+      <p class="manuscrita">nuestra trayectoria</p>
+      <ol class="linea">
+        {hitos.map((h, i) => (
+          <li style={`--c: var(--hoja-${colores[i % 6]})`}>
+            <span class="linea__dot" aria-hidden="true"></span>
+            <p class="linea__y">{h.titulo}</p>
+            <p class="linea__d">{h.descripcion}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--pagina lista" data-lista>
+    <div class="container">
+      <div class="tools">
+        <label class="buscar">
+          <Icon name="buscar" size={18} />
+          <span class="sr-only">Buscar proyecto, lugar o aliado</span>
+          <input type="search" placeholder="Buscar proyecto, lugar o aliado…" data-buscar autocomplete="off" />
+        </label>
+        <div class="seg" role="group" aria-label="Filtrar proyectos">
+          <button type="button" data-filtro="todos" aria-pressed="true">Todos ({proyectos.length})</button>
+          <button type="button" data-filtro="recientes" aria-pressed="false">Recientes ({recientes.length})</button>
+          <button type="button" data-filtro="historico" aria-pressed="false">Histórico ({historico.length})</button>
+        </div>
+      </div>
+
+      {recientes.length > 0 && (
+        <div class="grupo" data-grupo="recientes">
+          <h2 class="h3 grupo__t">Últimos cinco años</h2>
+          <div class="grid">{recientes.map((p) => <ProyectoCard proyecto={p} />)}</div>
+        </div>
+      )}
+      {historico.length > 0 && (
+        <div class="grupo" data-grupo="historico">
+          <h2 class="h3 grupo__t">Histórico</h2>
+          <div class="grid">{historico.map((p) => <ProyectoCard proyecto={p} />)}</div>
+        </div>
+      )}
+      <p class="vacio" data-vacio hidden role="status">No encontramos proyectos con esa búsqueda. Prueba con otra palabra o limpia el filtro.</p>
+    </div>
+  </section>
+
+  <CtaBanner />
+</BaseLayout>
+
+<script>
+  const root = document.querySelector('[data-lista]');
+  if (root) {
+    const input = root.querySelector<HTMLInputElement>('[data-buscar]')!;
+    const botones = [...root.querySelectorAll<HTMLButtonElement>('[data-filtro]')];
+    const grupos = [...root.querySelectorAll<HTMLElement>('[data-grupo]')];
+    const vacio = root.querySelector<HTMLElement>('[data-vacio]')!;
+    let filtro = 'todos';
+    const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    function aplicar() {
+      const q = norm(input.value.trim());
+      let total = 0;
+      grupos.forEach((g) => {
+        const okGrupo = filtro === 'todos' || filtro === g.dataset.grupo;
+        let visibles = 0;
+        g.querySelectorAll<HTMLElement>('[data-proyecto]').forEach((c) => {
+          const ok = okGrupo && (!q || norm(c.dataset.q || '').includes(q));
+          c.hidden = !ok;
+          if (ok) visibles++;
+        });
+        g.hidden = visibles === 0;
+        total += visibles;
+      });
+      vacio.hidden = total > 0;
+    }
+    input.addEventListener('input', aplicar);
+    botones.forEach((b) => b.addEventListener('click', () => {
+      filtro = b.dataset.filtro || 'todos';
+      botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      aplicar();
+    }));
+  }
+</script>
+
+<style>
+  .tray { padding-block: 96px 72px; }
+  .linea { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; margin-top: 24px; }
+  .linea::before { content: ''; position: absolute; left: 0; right: 0; top: 8px; height: 2px; background: var(--fpf-borde-fuerte); }
+  .linea li { position: relative; }
+  .linea__dot { display: block; position: relative; width: 16px; height: 16px; border-radius: 50%; background: var(--c); margin-bottom: 14px; }
+  .linea__y { font-family: var(--fpf-font-display); font-weight: 700; font-size: 1.5rem; line-height: 1.2; margin-bottom: 6px; }
+  .linea__d { font-size: 0.8125rem; line-height: 1.5; color: var(--fpf-texto-secundario); max-width: 170px; }
+  .lista { padding-top: 72px; }
+  .tools { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+  .buscar { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 360px; height: 48px; padding: 0 18px; background: var(--fpf-fondo-superficie); border: 2px solid var(--fpf-borde-fuerte); border-radius: var(--r-pill); color: var(--fpf-texto-secundario); }
+  .buscar:focus-within { border-color: var(--fpf-accion-primaria); }
+  .buscar input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 1rem; }
+  .seg { display: inline-flex; padding: 4px; background: var(--fpf-fondo-suave); border-radius: var(--r-pill); }
+  .seg button { height: 40px; padding: 0 20px; border: 0; border-radius: var(--r-pill); background: transparent; font-weight: 700; font-size: 0.9375rem; color: var(--fpf-texto-principal); }
+  .seg button[aria-pressed='true'] { background: var(--fpf-fondo-superficie); color: var(--fpf-texto-marca); box-shadow: var(--elev-1); }
+  .grupo { margin-bottom: 40px; }
+  .grupo[hidden] { display: none; }
+  .grupo__t { font-size: 1.5rem; margin-bottom: 20px; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+  .vacio { padding: 32px; text-align: center; color: var(--fpf-texto-secundario); }
+  @media (max-width: 1100px) {
+    .linea { grid-template-columns: repeat(3, 1fr); row-gap: 32px; }
+    .tools { flex-direction: column; align-items: stretch; }
+    .buscar { max-width: none; }
+    .seg { overflow-x: auto; }
+  }
+  @media (max-width: 720px) {
+    .tray { padding-block: 40px 32px; }
+    .linea { grid-template-columns: 1fr; }
+    .linea::before { left: 6px; right: auto; top: 0; bottom: 0; width: 2px; height: auto; }
+    .linea li { padding-left: 32px; }
+    .linea__dot { position: absolute; left: 0; top: 4px; }
+    .linea__d { max-width: none; }
+    .grid { grid-template-columns: 1fr; }
+    .seg button { padding: 0 12px; font-size: 0.875rem; }
+  }
+</style>

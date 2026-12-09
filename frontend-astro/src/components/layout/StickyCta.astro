@@ -1,0 +1,21 @@
+---
+/** Barra fija inferior solo en móvil ("CTA fijo en móvil", heurística 7 del prototipo). */
+import Button from '../ui/Button.astro';
+---
+<div class="sticky" role="region" aria-label="Acciones rápidas">
+  <Button href="/contacto" variant="secundario" class="sticky__a">Escríbenos</Button>
+  <Button href="/contacto" class="sticky__b">Súmate</Button>
+</div>
+<style>
+  .sticky { display: none; }
+  @media (max-width: 720px) {
+    .sticky {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      display: flex; gap: 12px; padding: 12px 16px;
+      background: var(--fpf-fondo-superficie); box-shadow: 0 -4px 16px rgb(46 26 77 / 0.1);
+    }
+    .sticky :global(.btn) { flex: 1; min-height: 48px; padding-inline: 12px; }
+    .sticky :global(.sticky__a) { flex: 1; }
+    .sticky :global(.sticky__b) { flex: 1; }
+  }
+</style>

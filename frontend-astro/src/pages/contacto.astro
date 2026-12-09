@@ -1,0 +1,152 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/layout/PageHero.astro';
+import Icon from '../components/ui/Icon.astro';
+import Button from '../components/ui/Button.astro';
+import { getSitio } from '../lib/api/sitio';
+import { MOTIVOS, MOTIVOS_SELECT } from '../data/estatico';
+import { HORARIO } from '../config/site';
+const sitio = await getSitio();
+const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
+const info = [
+  { ic: 'telefono', k: 'Teléfono / WhatsApp', v: sitio.telefono },
+  { ic: 'correo', k: 'Correo electrónico', v: sitio.correo },
+  { ic: 'ubicacion', k: 'Sede central', v: sitio.sedeCentral },
+  { ic: 'calendario', k: 'Horario de atención', v: HORARIO },
+] as const;
+---
+<BaseLayout title="Contacto" activo="contacto">
+  <PageHero title="Hablemos" trail="Contacto" text="Escríbenos para sumarte como voluntaria/o, proponer una alianza, apoyar con una donación o conocer más sobre nuestros programas." />
+
+  <section class="section section--pagina">
+    <div class="container">
+      <ul class="mot" role="radiogroup" aria-label="Motivo de contacto">
+        {MOTIVOS.map((m, i) => (
+          <li>
+            <button type="button" class="mot__c" role="radio" data-motivo={m.titulo} aria-checked={i === 0 ? 'true' : 'false'} style={`--t: var(--hoja-${m.color})`}>
+              <span class="mot__ic"><Icon name={m.icono} size={20} /></span>
+              <span class="mot__t">{m.titulo}</span>
+              <span class="mot__p">{m.texto}</span>
+              <span class="mot__sel chip" style="--chip-color: var(--hoja-morado)">Seleccionado</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <div class="cols">
+        <form class="form card" id="form-contacto" novalidate data-endpoint={endpoint}>
+          <h2 class="h3">Envíanos un mensaje</h2>
+          <p class="form__nota">Respondemos en un máximo de 3 días hábiles. Los campos con * son obligatorios.</p>
+          <div class="grid">
+            <div class="campo"><label for="c-nombre">Nombre completo *</label><input id="c-nombre" name="nombre" placeholder="Ej. María Quispe" autocomplete="name" required aria-describedby="e-nombre" /><p class="campo__e" id="e-nombre" role="alert"></p></div>
+            <div class="campo"><label for="c-correo">Correo electrónico *</label><input id="c-correo" name="correo" type="email" placeholder="tu@correo.com" autocomplete="email" required aria-describedby="e-correo" /><p class="campo__e" id="e-correo" role="alert"></p></div>
+            <div class="campo"><label for="c-tel">Teléfono / WhatsApp</label><input id="c-tel" name="telefono" type="tel" placeholder="+591 …" autocomplete="tel" /></div>
+            <div class="campo"><label for="c-motivo">Motivo *</label>
+              <select id="c-motivo" name="motivo" required>{MOTIVOS_SELECT.map((o) => <option value={o}>{o}</option>)}</select></div>
+          </div>
+          <div class="campo campo--full"><label for="c-msg">Mensaje *</label><textarea id="c-msg" name="mensaje" rows="3" placeholder="Cuéntanos cómo te gustaría participar…" required aria-describedby="e-msg"></textarea><p class="campo__e" id="e-msg" role="alert"></p></div>
+          <label class="check"><input type="checkbox" name="privacidad" required /><span>Acepto la política de privacidad y el tratamiento de mis datos.</span></label>
+          <p class="campo__e" id="e-priv" role="alert"></p>
+          <Button type="submit" icon="flecha">Enviar mensaje</Button>
+          <p class="form__ok" id="form-estado" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="info">
+          <ul>
+            {info.map((i) => (
+              <li><span class="info__ic"><Icon name={i.ic} size={20} /></span><div><p class="info__k">{i.k}</p><p class="info__v">{i.v}</p></div></li>
+            ))}
+          </ul>
+          <div class="mapa" role="img" aria-label={`Ubicación: ${sitio.sedeCentral}`}><span class="mapa__pin"><span class="mapa__ic"><Icon name="ubicacion" size={14} /></span>FPF · Av. Armentia Nº 8</span></div>
+          <p class="info__nota">Horario referencial: confirmar con la Fundación.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('form-contacto') as HTMLFormElement | null;
+  if (form) {
+    const estado = document.getElementById('form-estado')!;
+    const motivos = [...document.querySelectorAll<HTMLButtonElement>('[data-motivo]')];
+    const select = form.querySelector<HTMLSelectElement>('#c-motivo')!;
+    function elegir(m: string) {
+      motivos.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.motivo === m)));
+      select.value = m;
+    }
+    motivos.forEach((b) => b.addEventListener('click', () => elegir(b.dataset.motivo!)));
+    select.addEventListener('change', () => elegir(select.value));
+
+    const set = (id: string, msg: string, input?: HTMLElement | null) => {
+      const el = document.getElementById(id); if (el) el.textContent = msg;
+      input?.toggleAttribute('aria-invalid', !!msg);
+      input?.classList.toggle('is-error', !!msg);
+    };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = new FormData(form);
+      const nombre = String(f.get('nombre') || '').trim();
+      const correo = String(f.get('correo') || '').trim();
+      const mensaje = String(f.get('mensaje') || '').trim();
+      const ok = form.querySelector<HTMLInputElement>('[name=privacidad]')!;
+      let primero: HTMLElement | null = null;
+      const err = (id: string, input: HTMLElement, m: string) => { set(id, m, input); if (m && !primero) primero = input; };
+      err('e-nombre', form.querySelector('#c-nombre')!, nombre ? '' : 'Este campo es obligatorio');
+      err('e-correo', form.querySelector('#c-correo')!, !correo ? 'Este campo es obligatorio' : /^\S+@\S+\.\S+$/.test(correo) ? '' : 'Escribe un correo válido, por ejemplo tu@correo.com');
+      err('e-msg', form.querySelector('#c-msg')!, mensaje ? '' : 'Este campo es obligatorio');
+      err('e-priv', ok, ok.checked ? '' : 'Debes aceptar la política de privacidad para enviar tu mensaje');
+      if (primero) { (primero as HTMLElement).focus(); estado.textContent = ''; return; }
+      const endpoint = form.dataset.endpoint;
+      if (!endpoint) { estado.textContent = 'Formulario válido. El envío se activará cuando el backend tenga el endpoint de contacto.'; return; }
+      try {
+        const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(f)) });
+        if (!r.ok) throw new Error(String(r.status));
+        estado.textContent = 'Gracias, recibimos tu mensaje. Te responderemos en un máximo de 3 días hábiles.';
+        form.reset();
+      } catch { estado.textContent = 'No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos por correo.'; }
+    });
+  }
+</script>
+
+<style>
+  .mot { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 48px; align-items: start; }
+  .mot__c { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: 100%; padding: 20px; text-align: left; background: var(--fpf-fondo-pagina); border: 2px solid var(--fpf-borde-sutil); border-radius: var(--r-lg); }
+  .mot__c:hover { border-color: var(--fpf-borde-fuerte); }
+  .mot__c[aria-checked='true'] { border-color: var(--fpf-accion-primaria); box-shadow: var(--elev-2); background: #fff; }
+  .mot__ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in srgb, var(--t) 16%, white); color: var(--fpf-texto-principal); }
+  .mot__t { font-family: var(--fpf-font-display); font-weight: 700; font-size: 1.1875rem; margin-top: 6px; }
+  .mot__p { color: var(--fpf-texto-secundario); font-size: 0.9375rem; line-height: 1.5; }
+  .mot__sel { display: none; margin-top: 4px; }
+  .mot__c[aria-checked='true'] .mot__sel { display: inline-flex; }
+  .cols { display: grid; grid-template-columns: 730px 1fr; gap: 50px; align-items: start; }
+  .form { padding: 32px; border-radius: var(--r-xl); box-shadow: var(--elev-2); display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .form__nota { font-size: 0.8125rem; color: var(--fpf-texto-secundario); margin-top: -8px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 12px; width: 100%; }
+  .campo { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+  .campo label { font-weight: 700; font-size: 0.9375rem; }
+  .campo input, .campo select, .campo textarea { width: 100%; min-height: 48px; padding: 0 16px; background: #fff; border: 2px solid var(--fpf-borde-fuerte); border-radius: var(--r-md); font-size: 1rem; }
+  .campo textarea { padding: 12px 16px; resize: vertical; }
+  .campo input:focus, .campo select:focus, .campo textarea:focus { outline: 0; border-color: var(--fpf-accion-primaria); box-shadow: 0 0 0 3px color-mix(in srgb, var(--fpf-accion-primaria) 25%, transparent); }
+  .campo .is-error { border-color: var(--fpf-estado-error); }
+  .campo__e { color: #b42323; font-size: 0.8125rem; min-height: 0; }
+  .campo__e:empty { display: none; }
+  .campo--full { width: 100%; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 0.875rem; }
+  .check input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--fpf-accion-primaria); flex: none; }
+  .form__ok { font-size: 0.9375rem; color: var(--fpf-texto-marca); }
+  .info li { display: flex; gap: 14px; align-items: center; margin-bottom: 18px; }
+  .info__ic { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--fpf-fondo-calido); color: var(--fpf-texto-calido); }
+  .info__k { font-size: 0.75rem; color: var(--fpf-texto-secundario); }
+  .info__v { font-weight: 700; font-size: 1.0625rem; line-height: 1.4; }
+  .mapa { position: relative; display: grid; place-items: center; height: 237px; margin-top: 12px; border-radius: var(--r-lg); background: var(--fpf-fondo-acento); }
+  .mapa__pin { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; background: #fff; border-radius: var(--r-pill); box-shadow: var(--elev-2); font-weight: 700; font-size: 0.875rem; }
+  .mapa__ic { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--fpf-accion-primaria); color: #fff; }
+  .info__nota { margin-top: 12px; font-size: 0.75rem; color: var(--fpf-texto-secundario); }
+  @media (max-width: 1100px) { .cols { grid-template-columns: 1fr; } .mot { gap: 16px; } }
+  @media (max-width: 720px) {
+    .mot { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr; }
+    .form { padding: 24px 20px; border-radius: var(--r-lg); }
+  }
+</style>

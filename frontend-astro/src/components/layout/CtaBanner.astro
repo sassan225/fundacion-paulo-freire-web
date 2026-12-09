@@ -1,0 +1,47 @@
+---
+import Button from '../ui/Button.astro';
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  text?: string;
+}
+const {
+  eyebrow = 'súmate a la comunidad',
+  title = 'Tu tiempo y tu apoyo hacen crecer cada hoja',
+  text = 'Voluntariado del Servicio Civil, donaciones o alianzas institucionales: hay muchas formas de acompañar a niñas, niños y jóvenes.',
+} = Astro.props;
+---
+<section class="cta-wrap">
+  <div class="container">
+    <div class="cta">
+      <img class="cta__img" src="/img/manos-hojas.png" alt="" width="264" height="207" loading="lazy" />
+      <div class="cta__body">
+        <p class="manuscrita">{eyebrow}</p>
+        <h2 class="h2">{title}</h2>
+        <p class="cuerpo-l">{text}</p>
+        <div class="cta__btns">
+          <Button href="/contacto" icon="flecha">Quiero ser voluntario/a</Button>
+          <Button href="/contacto" variant="secundario">Hacer una donación</Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .cta-wrap { background: var(--fpf-fondo-pagina); padding-block: var(--section-y); }
+  .cta { display: grid; grid-template-columns: 264px 1fr; align-items: center; gap: 48px; padding: 72px 72px 72px 64px; background: var(--fpf-fondo-calido); border-radius: var(--r-xl); }
+  .cta__img { width: 264px; height: auto; }
+  .cta__body { max-width: 720px; }
+  .cta__body .h2 { margin: 4px 0 16px; max-width: 700px; }
+  .cta__btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  @media (max-width: 1100px) {
+    .cta { grid-template-columns: 200px 1fr; gap: 32px; padding: 48px 40px; }
+    .cta__img { width: 200px; }
+  }
+  @media (max-width: 720px) {
+    .cta { grid-template-columns: 1fr; gap: 24px; padding: 32px 24px; border-radius: var(--r-lg); }
+    .cta__img { width: 160px; margin-inline: auto; }
+    .cta__btns { flex-direction: column; }
+    .cta__btns :global(.btn) { width: 100%; }
+  }
+</style>

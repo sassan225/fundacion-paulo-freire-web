@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import type { IconName } from './icons';
+interface Props {
+  href?: string;
+  variant?: 'primario' | 'secundario' | 'calido' | 'enlace';
+  size?: 'md' | 'sm';
+  icon?: IconName;
+  block?: boolean;
+  type?: 'button' | 'submit';
+  class?: string;
+  [key: string]: unknown;
+}
+const { href, variant = 'primario', size = 'md', icon, block = false, type = 'button', class: cls = '', ...rest } = Astro.props;
+const classes = ['btn', `btn--${variant}`, size === 'sm' && 'btn--sm', block && 'btn--bloque', cls];
+---
+{
+  href ? (
+    <a href={href} class:list={classes} {...rest}>
+      <slot />
+      {icon && <Icon name={icon} size={18} />}
+    </a>
+  ) : (
+    <button type={type} class:list={classes} {...rest}>
+      <slot />
+      {icon && <Icon name={icon} size={18} />}
+    </button>
+  )
+}

@@ -1,0 +1,15 @@
+---
+/** Divisor arcoíris: 8 tramos con los colores de las hojas. */
+interface Props { height?: number; class?: string }
+const { height = 4, class: cls = '' } = Astro.props;
+---
+<div class:list={['rainbow', cls]} style={`height:${height}px`} aria-hidden="true">
+  <span style="background:var(--hoja-rojo)"></span><span style="background:var(--hoja-naranja)"></span>
+  <span style="background:var(--hoja-amarillo)"></span><span style="background:var(--hoja-verde)"></span>
+  <span style="background:var(--hoja-turquesa)"></span><span style="background:var(--hoja-azul)"></span>
+  <span style="background:var(--hoja-morado)"></span><span style="background:var(--hoja-rosa)"></span>
+</div>
+<style>
+  .rainbow { display: flex; width: 100%; }
+  .rainbow span { flex: 1; }
+</style>

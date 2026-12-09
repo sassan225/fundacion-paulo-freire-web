@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/layout/PageHero.astro';
+import Icon from '../components/ui/Icon.astro';
+import Chip from '../components/ui/Chip.astro';
+import { getSitio } from '../lib/api/sitio';
+import { CATEGORIAS_DOC, DOCUMENTOS } from '../data/estatico';
+// TODO(backend): reemplazar DOCUMENTOS por la colección "documento" (con archivo PDF) cuando exista.
+const sitio = await getSitio();
+const anios = [...new Set(DOCUMENTOS.map((d) => d.anio).filter(Boolean))].sort().reverse();
+---
+<BaseLayout title="Transparencia" activo="transparencia">
+  <PageHero title="Transparencia y rendición de cuentas" trail="Transparencia" text="Democracia del día a día también es mostrar con claridad quiénes somos, qué hacemos y con qué recursos. Todo documento se publica y actualiza desde el CMS." />
+
+  <section class="section section--pagina" data-docs>
+    <div class="container tr">
+      <aside class="id card">
+        <h2 class="id__t"><Icon name="escudo" size={22} />Identidad legal</h2>
+        <dl>
+          <div><dt class="etiqueta">Razón social</dt><dd>{sitio.nombre} ({sitio.sigla})</dd></div>
+          <div><dt class="etiqueta">Forma jurídica</dt><dd>Organización privada sin fines de lucro</dd></div>
+          <div><dt class="etiqueta">NIT</dt><dd>{sitio.nit}</dd></div>
+          <div><dt class="etiqueta">Fundación</dt><dd>2002 · El Alto</dd></div>
+          <div><dt class="etiqueta">Sede</dt><dd>{sitio.sedeCentral}</dd></div>
+        </dl>
+        <p class="id__ayuda"><Icon name="dialogo" size={18} />¿Necesitas un documento que no está aquí? <a href="/contacto">Escríbenos y lo publicamos.</a></p>
+      </aside>
+
+      <div>
+        <div class="tools">
+          <label class="buscar"><Icon name="buscar" size={18} /><span class="sr-only">Buscar documento</span><input type="search" placeholder="Buscar documento…" data-buscar autocomplete="off" /></label>
+          <label class="anio"><Icon name="calendario" size={18} /><span>Año:</span>
+            <select data-anio aria-label="Filtrar por año"><option value="">Todos</option>{anios.map((a) => <option value={String(a)}>{a}</option>)}</select>
+          </label>
+        </div>
+        <ul class="chips" aria-label="Categorías">
+          {CATEGORIAS_DOC.map((c) => <li><button type="button" class="chipbtn" data-cat={c.id} aria-pressed="false"><Chip color={c.color}>{c.chip}</Chip></button></li>)}
+          <li><button type="button" class="chipbtn" data-cat="financiero" aria-pressed="false"><Chip color="naranja">Convenios</Chip></button></li>
+        </ul>
+
+        {CATEGORIAS_DOC.map((c) => (
+          <div class="grupo" data-grupo={c.id}>
+            <h2 class="h3 grupo__t">{c.titulo}</h2>
+            <ul class="docs">
+              {DOCUMENTOS.filter((d) => d.categoria === c.id).map((d) => (
+                <li class="doc card" data-doc data-q={`${d.titulo} ${d.detalle}`.toLowerCase()} data-anio={d.anio ?? ''}>
+                  <span class="doc__ic"><Icon name="documento" size={22} /></span>
+                  <div class="doc__t"><h3>{d.titulo}</h3><p>{d.detalle}</p></div>
+                  {d.url
+                    ? <a class="btn btn--secundario btn--sm" href={d.url} download>Descargar<span class="sr-only"> {d.titulo}</span></a>
+                    : <button type="button" class="btn btn--secundario btn--sm" aria-disabled="true" title="Documento por cargar" aria-label={`Descargar ${d.titulo} (aún no disponible)`}>Descargar</button>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <p class="vacio" data-vacio hidden role="status">No hay documentos que coincidan con la búsqueda.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const root = document.querySelector('[data-docs]');
+  if (root) {
+    const q = root.querySelector<HTMLInputElement>('[data-buscar]')!;
+    const anio = root.querySelector<HTMLSelectElement>('[data-anio]')!;
+    const cats = [...root.querySelectorAll<HTMLButtonElement>('[data-cat]')];
+    const grupos = [...root.querySelectorAll<HTMLElement>('[data-grupo]')];
+    const vacio = root.querySelector<HTMLElement>('[data-vacio]')!;
+    let cat = '';
+    let lastClave = '';
+    const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    function aplicar() {
+      const t = norm(q.value.trim());
+      let total = 0;
+      grupos.forEach((g) => {
+        let vis = 0;
+        g.querySelectorAll<HTMLElement>('[data-doc]').forEach((d) => {
+          const ok = (!cat || g.dataset.grupo === cat) && (!t || norm(d.dataset.q || '').includes(t)) && (!anio.value || d.dataset.anio === anio.value);
+          d.hidden = !ok; if (ok) vis++;
+        });
+        g.hidden = vis === 0; total += vis;
+      });
+      vacio.hidden = total > 0;
+    }
+    q.addEventListener('input', aplicar);
+    anio.addEventListener('change', aplicar);
+    cats.forEach((b, i) => b.addEventListener('click', () => {
+      const clave = `${b.dataset.cat}#${i}`;
+      const mismo = cat && lastClave === clave;
+      cat = mismo ? '' : (b.dataset.cat || '');
+      lastClave = mismo ? '' : clave;
+      cats.forEach((x, k) => x.setAttribute('aria-pressed', String(!!cat && `${x.dataset.cat}#${k}` === lastClave)));
+      aplicar();
+    }));
+  }
+</script>
+
+<style>
+  .tr { display: grid; grid-template-columns: 380px 1fr; gap: 48px; align-items: start; }
+  .id { padding: 24px; border-radius: var(--r-xl); box-shadow: var(--elev-2); position: sticky; top: 120px; }
+  .id__t { display: flex; align-items: center; gap: 10px; font-family: var(--fpf-font-display); font-weight: 700; font-size: 1.25rem; margin-bottom: 16px; }
+  .id__t :global(svg) { color: var(--fpf-estado-exito); }
+  .id dl > div { margin-bottom: 14px; }
+  .id dt { font-size: 0.6875rem; color: var(--fpf-texto-secundario); margin-bottom: 2px; }
+  .id dd { margin: 0; font-weight: 700; font-size: 0.9375rem; line-height: 1.4; }
+  .id__ayuda { display: flex; gap: 10px; margin-top: 18px; padding: 14px; border-radius: var(--r-md); background: var(--fpf-fondo-acento); font-size: 0.8125rem; line-height: 1.5; }
+  .id__ayuda :global(svg) { flex: none; color: var(--fpf-texto-marca); margin-top: 2px; }
+  .id__ayuda a { text-decoration: underline; }
+  .tools { display: flex; gap: 12px; margin-bottom: 14px; }
+  .buscar { flex: 1; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px; background: var(--fpf-fondo-superficie); border: 2px solid var(--fpf-borde-fuerte); border-radius: var(--r-pill); color: var(--fpf-texto-secundario); }
+  .buscar:focus-within { border-color: var(--fpf-accion-primaria); }
+  .buscar input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 1rem; }
+  .anio { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 16px; background: var(--fpf-fondo-superficie); border: 2px solid var(--fpf-borde-fuerte); border-radius: var(--r-pill); font-weight: 700; font-size: 0.9375rem; }
+  .anio select { border: 0; background: transparent; font-weight: 700; outline: 0; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .chipbtn { background: none; border: 0; padding: 0; border-radius: var(--r-pill); }
+  .chipbtn[aria-pressed='true'] :global(.chip) { outline: 2px solid var(--fpf-accion-primaria); }
+  .grupo { margin-bottom: 28px; }
+  .grupo[hidden] { display: none; }
+  .grupo__t { font-size: 1.125rem; font-weight: 700; margin-bottom: 12px; }
+  .docs { display: flex; flex-direction: column; gap: 12px; }
+  .doc { display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: var(--r-md); box-shadow: none; }
+  .doc[hidden] { display: none; }
+  .doc__ic { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 12px; background: color-mix(in srgb, var(--hoja-azul) 14%, white); color: var(--hoja-azul); }
+  .doc__t { flex: 1; min-width: 0; }
+  .doc__t h3 { font-size: 0.9375rem; font-weight: 700; line-height: 1.35; }
+  .doc__t p { font-size: 0.8125rem; color: var(--fpf-texto-secundario); }
+  .doc :global(.btn) { flex: none; }
+  .doc :global(.btn[aria-disabled='true']) { cursor: not-allowed; }
+  .vacio { padding: 24px; color: var(--fpf-texto-secundario); }
+  @media (max-width: 1100px) {
+    .tr { grid-template-columns: 1fr; }
+    .id { position: static; }
+  }
+  @media (max-width: 720px) {
+    .tools { flex-direction: column; }
+    .doc { flex-wrap: wrap; }
+    .doc__t { flex-basis: calc(100% - 64px); }
+    .doc :global(.btn) { margin-left: 60px; }
+  }
+</style>

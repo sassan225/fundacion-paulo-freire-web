@@ -1,0 +1,38 @@
+---
+import Icon from '../ui/Icon.astro';
+import type { Programa } from '../../lib/types';
+interface Props { programa: Programa; class?: string }
+const { programa: p, class: cls = '' } = Astro.props;
+const num = String(p.numero).padStart(2, '0');
+---
+<article class:list={['pcard', `c-${p.color}`, cls]}>
+  <div class="pcard__head" style="background: var(--c)">
+    <Icon name={p.icono} size={26} />
+    <span class="pcard__num" aria-hidden="true">{num}</span>
+  </div>
+  <div class="pcard__body">
+    <p class="etiqueta pcard__eyebrow">Programa {p.numero}</p>
+    <h3 class="h4 pcard__title">{p.nombre}</h3>
+    <p class="pcard__txt">{p.objetivo}</p>
+    {p.publico && <p class="pcard__para"><Icon name="personas" size={16} /><span>{p.publico}</span></p>}
+    <a class="pcard__link" href={`/programas#${p.ancla}`}>Conocer el programa <Icon name="flecha" size={18} /><span class="sr-only"> · {p.nombre}</span></a>
+  </div>
+</article>
+<style>
+  .pcard { display: flex; flex-direction: column; overflow: hidden; background: var(--fpf-fondo-superficie); border: 1px solid var(--fpf-borde-sutil); border-radius: var(--r-lg); box-shadow: var(--elev-2); }
+  .pcard__head { position: relative; display: flex; align-items: center; justify-content: space-between; height: 120px; padding: 0 44px; color: var(--fpf-texto-invertido); }
+  .pcard__num { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-family: var(--fpf-font-display); font-weight: 800; font-size: 3.5rem; line-height: 1; color: rgb(0 0 0 / 0.22); mix-blend-mode: multiply; }
+  .pcard__body { display: flex; flex-direction: column; flex: 1; padding: 28px 24px 32px; }
+  .pcard__eyebrow { font-size: 0.75rem; color: var(--fpf-texto-marca); margin-bottom: 14px; }
+  .pcard__title { margin-bottom: 14px; }
+  .pcard__txt { color: var(--fpf-texto-secundario); }
+  .pcard__para { display: flex; gap: 8px; align-items: flex-start; margin-top: 16px; font-size: 0.8125rem; line-height: 1.6; color: var(--fpf-texto-calido); }
+  .pcard__para :global(svg) { flex: none; margin-top: 2px; }
+  .pcard__link { display: inline-flex; align-items: center; gap: 10px; margin-top: 0; padding-top: 24px; font-weight: 700; color: var(--fpf-texto-marca); }
+  .pcard__link:hover { color: var(--fpf-accion-primaria); }
+  @media (max-width: 720px) {
+    .pcard__head { height: 120px; padding: 0 28px; }
+    .pcard__num { font-size: 3.25rem; right: 14px; }
+    .pcard__body { padding: 26px 24px 28px; }
+  }
+</style>

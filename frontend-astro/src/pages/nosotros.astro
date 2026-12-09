@@ -1,0 +1,180 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/layout/PageHero.astro';
+import CtaBanner from '../components/layout/CtaBanner.astro';
+import Icon from '../components/ui/Icon.astro';
+import Chip from '../components/ui/Chip.astro';
+import Foto from '../components/ui/Foto.astro';
+import { getInstitucional } from '../lib/api/institucional';
+import { getSitio } from '../lib/api/sitio';
+import { CITA } from '../data/estatico';
+import type { ColorHoja } from '../lib/types';
+import type { IconName } from '../components/ui/icons';
+
+const [inst, sitio] = await Promise.all([getInstitucional(), getSitio()]);
+const historia = inst.get('historia');
+const parrafos = historia.contenidoTexto.split('\n').filter(Boolean);
+const mision = inst.get('mision');
+const vision = inst.get('vision');
+const objetivo = inst.get('objetivoEstrategico');
+const especificos = inst.get('objetivosEspecificos');
+const principios = inst.get('principios');
+const politicas = inst.get('politicas');
+const fortalezas = inst.get('fortalezas');
+const coloresEsp: ColorHoja[] = ['morado', 'naranja', 'rosa', 'turquesa'];
+const coloresPil: ColorHoja[] = ['rojo', 'naranja', 'amarillo', 'verde', 'turquesa', 'azul', 'morado'];
+const iconosFort: IconName[] = ['dialogo', 'personas', 'accesible', 'mundo'];
+const datos = [
+  ['Nombre', `${sitio.nombre} (${sitio.sigla})`],
+  ['Fundación', '2002 · El Alto, Bolivia'],
+  ['Forma jurídica', 'Organización privada sin fines de lucro'],
+  ['NIT', sitio.nit],
+  ['Sede central', sitio.sedeCentral],
+  ['Correo', sitio.correo],
+  ['Teléfono', sitio.telefono],
+];
+---
+<BaseLayout title="Nosotros" activo="nosotros">
+  <PageHero title="Quiénes somos" trail="Nosotros" text="Nacimos en 2002 en El Alto, movilizados por una convicción: la educación es el motor de una democracia verdadera y una sociedad justa e inclusiva." />
+
+  <section class="section section--pagina">
+    <div class="container hist">
+      <div>
+        <p class="manuscrita">nuestra historia</p>
+        <h2 class="h2 hist__t">{historia.titulo}</h2>
+        {parrafos.map((t, i) => <p class={i === 0 ? 'cuerpo-l hist__p' : 'hist__p2'}>{t}</p>)}
+      </div>
+      <Foto class="hist__foto" imagen={{ src: '/img/nosotros-voluntariado.jpg', alt: 'Voluntaria del Servicio Civil trabajando con un niño', caption: 'Voluntariado del Servicio Civil · Foto: Unsplash' }} />
+    </div>
+  </section>
+
+  <section class="section section--superficie">
+    <div class="container">
+      <div class="mvo">
+        <article class="mvo__c" style="--t: var(--hoja-morado)"><span class="mvo__ic" style="background: var(--hoja-morado)"><Icon name="brote" size={22} /></span><h3 class="h3">Misión</h3><p>{mision.contenidoTexto}</p></article>
+        <article class="mvo__c" style="--t: var(--hoja-naranja)"><span class="mvo__ic" style="background: var(--hoja-naranja)"><Icon name="mundo" size={22} /></span><h3 class="h3">Visión</h3><p>{vision.contenidoTexto}</p></article>
+        <article class="mvo__c" style="--t: var(--hoja-turquesa)"><span class="mvo__ic" style="background: var(--hoja-turquesa)"><Icon name="escudo" size={22} /></span><h3 class="h3">Objetivo estratégico</h3><p>{objetivo.contenidoTexto}</p></article>
+      </div>
+      <h3 class="h4 esp__h">Objetivos específicos</h3>
+      <ul class="esp">
+        {especificos.items.map((o, i) => (
+          <li class="esp__i card"><Chip color={coloresEsp[i % 4]}>{o.titulo}</Chip><p>{o.descripcion}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--pagina">
+    <div class="container">
+      <p class="manuscrita">nuestros pilares</p>
+      <h2 class="h2">{principios.titulo}</h2>
+      <p class="cuerpo-l pil__sub">{principios.contenidoTexto}</p>
+      <ul class="pil">
+        {principios.items.map((p, i) => (
+          <li class="pil__c card">
+            <span class="pil__n" style={`background: var(--hoja-${coloresPil[i % 7]}); color: ${i === 2 ? 'var(--fpf-texto-principal)' : '#fff'}`}>{p.orden}</span>
+            <h3 class="h4">{p.titulo}</h3>
+            <p>{p.descripcion}</p>
+          </li>
+        ))}
+        <li class="pil__q"><blockquote>“{CITA.texto}” — {CITA.autor}</blockquote></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--suave">
+    <div class="container">
+      <p class="manuscrita">nuestras políticas</p>
+      <h2 class="h2">{politicas.titulo}</h2>
+      <p class="cuerpo-l pol__sub">{politicas.contenidoTexto}</p>
+      <ol class="pol">
+        {politicas.items.map((p) => (
+          <li class="pol__f">
+            <span class="pol__n">{p.orden}</span>
+            <div class="pol__t"><h3 class="h4">{p.titulo}</h3>{p.lema && <p class="manuscrita pol__l">{p.lema}</p>}</div>
+            <p class="pol__d">{p.descripcion}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--pagina">
+    <div class="container fort">
+      <div>
+        <h2 class="h2">{fortalezas.titulo}</h2>
+        <ul class="fort__l">
+          {fortalezas.items.map((f, i) => (
+            <li><span class="fort__ic"><Icon name={iconosFort[i % 4]} size={20} /></span><div><h3 class="fort__h">{f.titulo}</h3><p>{f.descripcion}</p></div></li>
+          ))}
+        </ul>
+        {fortalezas.contenidoTexto && <p class="fort__eq">{fortalezas.contenidoTexto}</p>}
+      </div>
+      <aside class="datos card">
+        <h3 class="h3">Datos generales</h3>
+        <dl>
+          {datos.map(([k, v]) => <div class="datos__r"><dt class="etiqueta">{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <CtaBanner />
+</BaseLayout>
+
+<style>
+  .hist { display: grid; grid-template-columns: 1fr 520px; gap: 80px; align-items: center; }
+  .hist__t { margin: 4px 0 24px; max-width: 620px; }
+  .hist__p { margin-bottom: 20px; }
+  .hist__p2 { color: var(--fpf-texto-secundario); font-size: 1rem; }
+  .hist :global(.hist__foto) { aspect-ratio: 1.17; border-radius: var(--r-xl); }
+  .mvo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start; }
+  .mvo__c { padding: 36px; border-radius: var(--r-xl); background: color-mix(in srgb, var(--t) 12%, white); }
+  .mvo__ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #fff; margin-bottom: 14px; }
+  .mvo__c h3 { margin-bottom: 14px; }
+  .mvo__c p { line-height: 1.6; }
+  .esp__h { margin: 48px 0 16px; }
+  .esp { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .esp__i { padding: 16px; border-radius: var(--r-md); display: flex; flex-direction: column; gap: 10px; }
+  .esp__i p { font-size: 0.8125rem; line-height: 1.55; color: var(--fpf-texto-secundario); }
+  .pil__sub, .pol__sub { margin: 12px 0 40px; }
+  .pil ~ *, section h2.h2 { max-width: 660px; }
+  .pil { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .pil__c { padding: 28px; border-radius: var(--r-lg); box-shadow: none; }
+  .pil__n { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 16px; border-radius: 50%; font-family: var(--fpf-font-display); font-weight: 700; font-size: 1.0625rem; }
+  .pil__c h3 { margin-bottom: 10px; }
+  .pil__c p { color: var(--fpf-texto-secundario); font-size: 1rem; }
+  .pil__q { display: flex; align-items: center; padding: 28px; background: var(--fpf-fondo-marca); border-radius: var(--r-lg); }
+  .pil__q blockquote { font-family: var(--fpf-font-display); font-weight: 700; font-size: 1.375rem; line-height: 1.25; color: #fff; }
+  .pol { display: flex; flex-direction: column; gap: 12px; }
+  .pol__f { display: grid; grid-template-columns: 44px 288px 1fr; align-items: center; gap: 24px; padding: 22px 32px; background: var(--fpf-fondo-superficie); border-radius: var(--r-md); }
+  .pol__n { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--fpf-fondo-acento); color: var(--fpf-texto-marca); font-family: var(--fpf-font-display); font-weight: 700; }
+  .pol__t h3 { font-size: 1.125rem; line-height: 1.25; }
+  .pol__l { font-size: 1.375rem; margin-top: 2px; }
+  .pol__d { color: var(--fpf-texto-secundario); font-size: 0.9375rem; }
+  .fort { display: grid; grid-template-columns: 1fr 360px; gap: 80px; align-items: start; }
+  .fort__l { display: flex; flex-direction: column; gap: 20px; margin-top: 28px; }
+  .fort__l li { display: flex; gap: 14px; }
+  .fort__ic { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--fpf-fondo-acento); color: var(--fpf-texto-marca); }
+  .fort__h { font-size: 1rem; font-weight: 700; }
+  .fort__l p, .fort__eq { color: var(--fpf-texto-secundario); font-size: 1rem; }
+  .fort__eq { margin-top: 28px; }
+  .datos { padding: 28px 24px; border-radius: var(--r-xl); box-shadow: var(--elev-2); }
+  .datos h3 { margin-bottom: 16px; }
+  .datos__r { padding: 10px 0; border-bottom: 1px solid var(--fpf-borde-sutil); }
+  .datos__r:last-child { border-bottom: 0; }
+  .datos dt { font-size: 0.6875rem; color: var(--fpf-texto-secundario); margin-bottom: 4px; }
+  .datos dd { margin: 0; font-weight: 700; font-size: 0.9375rem; line-height: 1.4; }
+  @media (max-width: 1100px) {
+    .hist { grid-template-columns: 1fr; gap: 40px; }
+    .mvo { grid-template-columns: 1fr; }
+    .esp, .pil { grid-template-columns: repeat(2, 1fr); }
+    .pol__f { grid-template-columns: 44px 1fr; }
+    .pol__d { grid-column: 2; }
+    .fort { grid-template-columns: 1fr; gap: 48px; }
+  }
+  @media (max-width: 720px) {
+    .esp, .pil { grid-template-columns: 1fr; }
+    .mvo__c { padding: 24px; border-radius: var(--r-lg); }
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+/** Hoja del logotipo (átomo "Hoja"). Forma de lente; el color viene de la paleta de hojas. */
+import type { ColorHoja } from '../../lib/types';
+interface Props {
+  color: ColorHoja;
+  width?: number;
+  height?: number;
+  rotate?: number;
+  class?: string;
+}
+const { color, width = 10, height = 28, rotate = 0, class: cls = '' } = Astro.props;
+---
+<svg
+  class:list={['leaf', cls]}
+  width={width}
+  height={height}
+  viewBox="0 0 20 80"
+  preserveAspectRatio="none"
+  aria-hidden="true"
+  focusable="false"
+  style={`fill: var(--hoja-${color}); ${rotate ? `transform: rotate(${rotate}deg);` : ''}`}
+>
+  <path d="M10 0C19 20 19.5 58 10 80C0.5 58 1 20 10 0Z" />
+</svg>

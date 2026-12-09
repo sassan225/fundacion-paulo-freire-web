@@ -1,0 +1,26 @@
+---
+import Icon from '../ui/Icon.astro';
+import type { Aliado } from '../../data/estatico';
+interface Props { aliado: Aliado }
+const { aliado: a } = Astro.props;
+---
+<li class="ali card" data-municipio={a.municipio}>
+  <div class="ali__logo" style={a.sigla ? `background: var(--hoja-${a.color})` : ''}>
+    {a.logo ? <img src={a.logo} alt={`Logo de ${a.nombre}`} loading="lazy" /> : <span class="ali__sigla" aria-hidden="true">{a.sigla}</span>}
+  </div>
+  <h3 class="h4 ali__n">{a.nombre}</h3>
+  <p class="ali__z"><Icon name="ubicacion" size={15} />{a.zona}</p>
+  {a.vigente && <p class="ali__badge chip chip--solido" style="--chip-color: var(--hoja-verde)">Convenio vigente</p>}
+</li>
+<style>
+  .ali { display: flex; flex-direction: column; align-items: flex-start; padding: 16px 16px 20px; border-radius: var(--r-lg); box-shadow: var(--elev-2); }
+  .ali__logo { width: 100%; height: 66px; display: grid; place-items: center; border-radius: var(--r-md); background: var(--fpf-fondo-suave); overflow: hidden; margin-bottom: 20px; }
+  .ali__logo { aspect-ratio: 231/118; height: auto; min-height: 66px; }
+  .ali__logo img { max-width: 78%; max-height: 86%; width: auto; height: auto; object-fit: contain; }
+  .ali__sigla { font-family: var(--fpf-font-display); font-weight: 800; font-size: 1.75rem; color: var(--fpf-texto-principal); }
+  .ali__n { padding-inline: 4px; margin-bottom: 14px; }
+  .ali__z { display: flex; align-items: flex-start; gap: 6px; padding-inline: 4px; margin-bottom: 14px; font-size: 0.8125rem; color: var(--fpf-texto-secundario); line-height: 1.4; }
+  .ali__z :global(svg) { flex: none; margin-top: 1px; }
+  .ali__badge { margin-left: 4px; margin-top: auto; }
+  .ali[hidden] { display: none; }
+</style>

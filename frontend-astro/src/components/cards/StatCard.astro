@@ -1,0 +1,24 @@
+---
+import Leaf from '../ui/Leaf.astro';
+import type { ColorHoja } from '../../lib/types';
+interface Props { valor: string; etiqueta: string; etiquetaCorta: string; color: ColorHoja }
+const { valor, etiqueta, etiquetaCorta, color } = Astro.props;
+---
+<li class="stat card">
+  <Leaf color={color} width={11} height={32} />
+  <p class="dato-xl stat__v">{valor}</p>
+  <p class="stat__l"><span class="l-lg">{etiqueta}</span><span class="l-sm">{etiquetaCorta}</span></p>
+</li>
+<style>
+  .stat { padding: 28px; border-radius: var(--r-lg); align-self: start; border-color: transparent; }
+  .stat__v { margin-top: 10px; }
+  .stat__l { margin-top: 14px; color: var(--fpf-texto-secundario); line-height: 1.6; }
+  .l-sm { display: none; }
+  @media (max-width: 720px) {
+    .stat { padding: 18px; border-radius: var(--r-md); }
+    .stat__v { margin-top: 8px; }
+    .stat__l { margin-top: 6px; font-size: 1rem; }
+    .l-lg { display: none; }
+    .l-sm { display: inline; }
+  }
+</style>

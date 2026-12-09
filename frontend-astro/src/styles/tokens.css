@@ -1,0 +1,176 @@
+/* ==========================================================================
+   Sistema de diseño · v1.0 — Fundación Paulo Freire
+   Fuente: PDF "Prototipo - Fundación Paulo Freire" (Fundamentos).
+   Regla: los componentes SOLO consumen tokens semánticos (--fpf-*).
+   Cambiar un tema = cambiar los alias de la sección "Semánticos".
+   ========================================================================== */
+
+:root {
+  /* ---------- Primitivos · Hojas (acento de marca) ---------- */
+  --hoja-rojo: #e23b3b;
+  --hoja-naranja: #f27a1a;
+  --hoja-amarillo: #f7c21b;
+  --hoja-verde: #3fa45b;
+  --hoja-turquesa: #16a2b3;
+  --hoja-azul: #2c4fa3;
+  --hoja-morado: #6e3fb0;
+  --hoja-rosa: #d6408a;
+
+  /* ---------- Primitivos · Manos (calidez) ---------- */
+  --manos-100: #ffe9dd;
+  --manos-300: #f8be9f;
+  --manos-500: #ee9a72;
+  --manos-700: #b9613b;
+
+  /* ---------- Primitivos · Morado (acción y profundidad) ---------- */
+  --morado-50: #f3edfb;
+  --morado-100: #e4d7f6;
+  --morado-700: #55308c;
+  --morado-900: #2e1a4d;
+
+  /* ---------- Primitivos · Arena y Tinta (neutros) ---------- */
+  --arena-50: #fffbf5;
+  --arena-100: #fbf3e8;
+  --arena-200: #f3e6d6;
+  --arena-300: #e4d3bf;
+  --tinta-300: #a8a3af;
+  --tinta-500: #5e5b68;
+  --tinta-700: #3a3842;
+  --tinta-900: #1b1a1f;
+  --blanco: #ffffff;
+
+  /* ---------- Semánticos · alias de uso ---------- */
+  --fpf-fondo-pagina: var(--arena-50);
+  --fpf-fondo-superficie: var(--blanco);
+  --fpf-fondo-suave: var(--arena-100);
+  --fpf-fondo-calido: var(--manos-100);
+  --fpf-fondo-marca: var(--morado-900);
+  --fpf-fondo-acento: var(--morado-50);
+
+  --fpf-texto-principal: var(--tinta-900);
+  --fpf-texto-secundario: var(--tinta-500);
+  --fpf-texto-invertido: var(--blanco);
+  --fpf-texto-marca: var(--morado-700);
+  --fpf-texto-calido: var(--manos-700);
+
+  --fpf-accion-primaria: var(--hoja-morado);
+  --fpf-accion-primaria-hover: var(--morado-700);
+  --fpf-accion-secundaria: var(--manos-500);
+  --fpf-accion-foco: var(--hoja-turquesa);
+
+  --fpf-borde-sutil: var(--arena-200);
+  --fpf-borde-fuerte: var(--arena-300);
+
+  --fpf-estado-exito: var(--hoja-verde);
+  --fpf-estado-aviso: var(--hoja-amarillo);
+  --fpf-estado-error: var(--hoja-rojo);
+  --fpf-estado-info: var(--hoja-azul);
+
+  /* ---------- Tipografía ---------- */
+  --fpf-font-display: 'Gluten Variable', 'Gluten', 'Trebuchet MS', system-ui, sans-serif;
+  --fpf-font-texto: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next',
+    'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fpf-font-mano: 'Caveat Variable', 'Caveat', 'Segoe Print', cursive;
+
+  /* ---------- Espaciado (escala base 4/8) ---------- */
+  --sp-2xs: 4px;
+  --sp-xs: 8px;
+  --sp-sm: 12px;
+  --sp-md: 16px;
+  --sp-lg: 24px;
+  --sp-xl: 32px;
+  --sp-2xl: 48px;
+  --sp-3xl: 64px;
+  --sp-4xl: 96px;
+
+  /* ---------- Radios (generosos y orgánicos) ---------- */
+  --r-sm: 8px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 40px;
+  --r-pill: 999px;
+
+  /* ---------- Elevación (sombras teñidas de morado) ---------- */
+  --elev-1: 0 1px 2px rgba(46, 26, 77, 0.06), 0 2px 8px rgba(46, 26, 77, 0.06);
+  --elev-2: 0 2px 4px rgba(46, 26, 77, 0.06), 0 8px 24px rgba(46, 26, 77, 0.1);
+  --elev-3: 0 4px 8px rgba(46, 26, 77, 0.08), 0 16px 40px rgba(46, 26, 77, 0.16);
+
+  /* ---------- Layout ---------- */
+  --container: 1200px;
+  --container-wide: 1280px;
+  --gutter: 120px; /* margen lateral en escritorio (1440) */
+  --gutter-wide: 80px;
+  --section-y: var(--sp-4xl);
+
+  /* ---------- Escala tipográfica (rem: respeta "Tamaño de texto" A−/A/A+) ---------- */
+  --fs-display-xl: 4.5rem; /* 72 */
+  --lh-display-xl: 1;
+  --fs-display-l: 3.5rem; /* 56 */
+  --lh-display-l: 1.05;
+  --fs-h2: 2.5rem; /* 40 */
+  --lh-h2: 1.1;
+  --fs-h3: 1.75rem; /* 28 */
+  --lh-h3: 1.2;
+  --fs-h4: 1.375rem; /* 22 */
+  --lh-h4: 1.25;
+  --fs-cuerpo-l: 1.25rem; /* 20 */
+  --lh-cuerpo-l: 1.55;
+  --fs-cuerpo-m: 1.0625rem; /* 17 (mínimo del sitio) */
+  --lh-cuerpo-m: 1.6;
+  --fs-cuerpo-s: 0.875rem; /* 14 */
+  --lh-cuerpo-s: 1.5;
+  --fs-etiqueta: 0.8125rem; /* 13 */
+  --fs-boton: 1rem; /* 16 */
+  --fs-manuscrita: 1.875rem; /* 30 (Caveat) */
+  --fs-dato-xl: 4rem; /* 64 */
+
+  /* Escala de texto controlada por la barra superior (A− / A / A+) */
+  --text-scale: 1;
+}
+
+/* Tablet */
+@media (max-width: 1100px) {
+  :root {
+    --gutter: 48px;
+    --gutter-wide: 32px;
+    --section-y: var(--sp-3xl);
+    --fs-display-xl: 3.5rem; /* 56 */
+    --fs-display-l: 2.875rem; /* 46 */
+    --fs-h2: 2.125rem; /* 34 */
+  }
+}
+
+/* Móvil (el mockup móvil se diseñó a 390 px) */
+@media (max-width: 720px) {
+  :root {
+    --gutter: 20px;
+    --gutter-wide: 20px;
+    --section-y: 3rem; /* 48 */
+    --fs-display-xl: 2.4375rem; /* 39 */
+    --lh-display-xl: 1.1;
+    --fs-display-l: 2.25rem; /* 36 */
+    --fs-h2: 2rem; /* 32 */
+    --fs-h3: 1.5rem; /* 24 */
+    --fs-cuerpo-l: 1.0625rem; /* 17 */
+    --fs-dato-xl: 2.5rem; /* 40 */
+    --fs-manuscrita: 1.375rem; /* 22 */
+  }
+}
+
+/* ==========================================================================
+   Alto contraste (botón "Alto contraste" de la barra superior)
+   Sólo se redefinen alias semánticos: los componentes no cambian.
+   ========================================================================== */
+:root[data-contrast='high'] {
+  --fpf-fondo-pagina: #ffffff;
+  --fpf-fondo-suave: #ffffff;
+  --fpf-fondo-calido: #ffffff;
+  --fpf-fondo-acento: #ffffff;
+  --fpf-texto-secundario: var(--tinta-900);
+  --fpf-texto-calido: #7a3a17;
+  --fpf-texto-marca: var(--morado-900);
+  --fpf-accion-primaria: var(--morado-900);
+  --fpf-accion-primaria-hover: #000000;
+  --fpf-borde-sutil: var(--tinta-700);
+  --fpf-borde-fuerte: var(--tinta-900);
+}

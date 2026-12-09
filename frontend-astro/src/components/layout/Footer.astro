@@ -1,0 +1,85 @@
+---
+import Icon from '../ui/Icon.astro';
+import Rainbow from '../ui/Rainbow.astro';
+import { FOOTER_NAV, FOOTER_PARTICIPA, SOCIAL } from '../../config/site';
+import type { DatosSitio } from '../../lib/types';
+interface Props { sitio: DatosSitio }
+const { sitio } = Astro.props;
+const anio = new Date().getFullYear();
+---
+<footer class="footer">
+  <Rainbow height={8} />
+  <div class="container footer__in">
+    <div class="footer__brand">
+      <img src="/img/logo-circular-fundacion.png" alt={sitio.nombre} width="96" height="96" class="footer__logo" loading="lazy" />
+      <p>Promovemos educación popular crítica y participación ciudadana para una Bolivia más justa, inclusiva y solidaria.</p>
+      <ul class="footer__social">
+        <li><a href={SOCIAL.facebook} aria-label="Facebook"><Icon name="facebook" size={18} /></a></li>
+        <li><a href={SOCIAL.instagram} aria-label="Instagram"><Icon name="instagram" size={18} /></a></li>
+        <li><a href={`mailto:${sitio.correo}`} aria-label="Correo electrónico"><Icon name="correo" size={18} /></a></li>
+      </ul>
+    </div>
+    <nav class="footer__col" aria-label="Navegación del pie">
+      <h2 class="footer__h">Navegación</h2>
+      <ul>{FOOTER_NAV.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </nav>
+    <nav class="footer__col" aria-label="Participa">
+      <h2 class="footer__h">Participa</h2>
+      <ul>{FOOTER_PARTICIPA.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+    </nav>
+    <div class="footer__col footer__news">
+      <h2 class="footer__h">Boletín</h2>
+      <p>Recibe noticias de nuestras comunidades una vez al mes.</p>
+      <!-- TODO(backend): endpoint de suscripción al boletín. Por ahora solo valida el correo. -->
+      <form class="news" data-newsletter novalidate>
+        <label class="sr-only" for="news-email">Correo electrónico</label>
+        <input id="news-email" name="email" type="email" placeholder="tu@correo.com" autocomplete="email" required />
+        <button type="submit">Suscribirme</button>
+      </form>
+      <p class="news__msg" data-newsletter-msg role="status" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="footer__legal">
+    <div class="container footer__legal-in">
+      <p>© {anio} {sitio.nombre} · Organización privada sin fines de lucro · NIT {sitio.nit}</p>
+      <p class="footer__links"><a href="#">Política de privacidad</a> · <a href="#">Accesibilidad</a> · <a href="#">Mapa del sitio</a></p>
+    </div>
+  </div>
+</footer>
+<style>
+  .footer { background: var(--fpf-fondo-marca); color: var(--fpf-texto-invertido); }
+  .footer__in { display: grid; grid-template-columns: 444fr 218fr 218fr 320fr; padding-block: 72px 56px; }
+  .footer__brand { padding-right: 80px; }
+  .footer__logo { width: 96px; height: 96px; border-radius: 50%; background: #fff; object-fit: cover; margin-bottom: 20px; }
+  .footer__brand p { font-size: 1rem; line-height: 1.7; }
+  .footer__social { display: flex; gap: 12px; margin-top: 20px; }
+  .footer__social a { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.3); }
+  .footer__social a:hover { background: rgb(255 255 255 / 0.12); }
+  .footer__h { font-family: var(--fpf-font-texto); font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--manos-300); margin-bottom: 20px; line-height: 1.3; }
+  .footer__col ul { display: flex; flex-direction: column; gap: 16px; }
+  .footer__col li a { font-size: 1rem; line-height: 1.55; }
+  .footer__col li a:hover { text-decoration: underline; }
+  .footer__col { padding-right: 48px; }
+  .footer__news { padding-right: 0; }
+  .footer__news p:not(.news__msg) { font-size: 1.0625rem; line-height: 1.7; margin-bottom: 16px; }
+  .news { display: flex; align-items: center; gap: 8px; height: 56px; padding: 6px 6px 6px 20px; background: var(--fpf-fondo-superficie); border-radius: var(--r-pill); }
+  .news input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--fpf-texto-principal); font-size: 1rem; }
+  .news input::placeholder { color: var(--fpf-texto-secundario); }
+  .news:focus-within { box-shadow: 0 0 0 3px var(--fpf-accion-foco); }
+  .news button { height: 44px; padding: 0 22px; border: 0; border-radius: var(--r-pill); background: var(--fpf-accion-primaria); color: var(--fpf-texto-invertido); font-weight: 700; font-size: 1rem; white-space: nowrap; }
+  .news button:hover { background: var(--fpf-accion-primaria-hover); }
+  .news__msg { min-height: 1.4em; margin-top: 8px; font-size: 0.875rem; color: var(--manos-300); }
+  .footer__legal { border-top: 1px solid rgb(255 255 255 / 0.12); }
+  .footer__legal-in { display: flex; justify-content: space-between; gap: 24px; padding-block: 28px 32px; font-size: 0.875rem; color: rgb(255 255 255 / 0.72); }
+  .footer__links a:hover { text-decoration: underline; }
+  .footer :focus-visible { outline-color: var(--manos-300); }
+  @media (max-width: 1100px) {
+    .footer__in { grid-template-columns: 1fr 1fr; row-gap: 40px; column-gap: 32px; padding-block: 56px 40px; }
+    .footer__brand { grid-column: 1 / -1; padding-right: 0; max-width: 460px; }
+    .footer__news { grid-column: 1 / -1; max-width: 400px; }
+  }
+  @media (max-width: 720px) {
+    .footer__in { grid-template-columns: 1fr 1fr; }
+    .footer__legal-in { flex-direction: column; gap: 8px; }
+  }
+</style>

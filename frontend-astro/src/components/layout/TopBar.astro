@@ -1,0 +1,66 @@
+---
+import Icon from '../ui/Icon.astro';
+import { SOCIAL } from '../../config/site';
+import type { DatosSitio } from '../../lib/types';
+interface Props { sitio: DatosSitio }
+const { sitio } = Astro.props;
+---
+<div class="topbar">
+  <div class="container container--wide topbar__in">
+    <ul class="topbar__info">
+      <li><a href={sitio.telefonoHref}><Icon name="telefono" size={14} />{sitio.telefono}</a></li>
+      <li><a href={`mailto:${sitio.correo}`}><Icon name="correo" size={14} />{sitio.correo}</a></li>
+      <li class="topbar__dir"><Icon name="ubicacion" size={14} />{sitio.direccionCorta}</li>
+    </ul>
+    <div class="topbar__tools">
+      <div class="a11y" role="group" aria-label="Tamaño de texto">
+        <span class="a11y__label" aria-hidden="true">Tamaño de texto</span>
+        <button type="button" class="a11y__btn" data-a11y="smaller" aria-label="Reducir tamaño de texto">A−</button>
+        <button type="button" class="a11y__btn" data-a11y="reset" aria-label="Tamaño de texto normal">A</button>
+        <button type="button" class="a11y__btn" data-a11y="larger" aria-label="Aumentar tamaño de texto">A+</button>
+      </div>
+      <button type="button" class="a11y__contrast" data-a11y="contrast" aria-pressed="false">
+        <Icon name="accesible" size={15} />Alto contraste
+      </button>
+      <span class="topbar__sep" aria-hidden="true"></span>
+      <ul class="topbar__social">
+        <li><a href={SOCIAL.facebook} aria-label="Facebook de la Fundación"><Icon name="facebook" size={16} /></a></li>
+        <li><a href={SOCIAL.instagram} aria-label="Instagram de la Fundación"><Icon name="instagram" size={16} /></a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+<style>
+  .topbar { background: var(--fpf-fondo-marca); color: var(--fpf-texto-invertido); font-size: var(--fs-cuerpo-s); height: 43px; }
+  .topbar__in { display: flex; align-items: center; justify-content: space-between; height: 100%; gap: var(--sp-lg); }
+  .topbar__info, .topbar__tools, .topbar__social, .a11y { display: flex; align-items: center; }
+  .topbar__info { gap: 24px; }
+  .topbar__info a, .topbar__dir { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .topbar__info :global(svg) { color: var(--manos-300); }
+  .topbar__info a:hover { text-decoration: underline; }
+  .topbar__tools { gap: 16px; }
+  .a11y { gap: 8px; }
+  .a11y__label { color: var(--manos-300); margin-right: 8px; white-space: nowrap; }
+  .a11y__btn {
+    width: 36px; height: 26px; border-radius: 6px; padding: 0;
+    background: transparent; border: 1px solid rgb(255 255 255 / 0.45); color: var(--fpf-texto-invertido);
+    font-size: 0.8125rem; font-weight: 700; line-height: 1;
+  }
+  .a11y__btn:hover { background: rgb(255 255 255 / 0.14); }
+  .a11y__btn[aria-pressed='true'] { border-color: var(--fpf-texto-invertido); }
+  .a11y__contrast { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 0; color: var(--fpf-texto-invertido); font-size: var(--fs-cuerpo-s); white-space: nowrap; }
+  .a11y__contrast :global(svg) { color: var(--manos-300); }
+  .a11y__contrast[aria-pressed='true'] { text-decoration: underline; text-underline-offset: 3px; }
+  .topbar__sep { width: 1px; height: 16px; background: rgb(255 255 255 / 0.3); }
+  .topbar__social { gap: 16px; }
+  .topbar__social li { display: flex; }
+  .topbar__social a { display: inline-flex; padding: 4px; margin: -4px; }
+  .topbar__social a:hover { color: var(--manos-300); }
+  .topbar :focus-visible { outline-color: var(--manos-300); }
+  @media (max-width: 1100px) {
+    .topbar__dir, .a11y__label { display: none; }
+  }
+  @media (max-width: 900px) {
+    .topbar { display: none; }
+  }
+</style>

@@ -1,0 +1,111 @@
+---
+import Icon from '../ui/Icon.astro';
+import Button from '../ui/Button.astro';
+import { NAV, NAV_COLORS, TAGLINE, type NavId } from '../../config/site';
+import type { DatosSitio } from '../../lib/types';
+interface Props { sitio: DatosSitio; activo?: NavId }
+const { sitio, activo } = Astro.props;
+const [marca1, ...resto] = sitio.nombre.split(' ');
+---
+<header class="header" id="header">
+  <div class="container container--wide header__in">
+    <a href="/" class="brand" aria-label={`${sitio.nombre} · Inicio`}>
+      <img src={sitio.logoSrc} alt="" width="60" height="60" class="brand__logo" />
+      <span class="brand__txt">
+        <span class="brand__name"><span class="brand__name-top">{marca1}</span> <span class="brand__name-main">{resto.join(' ')}</span></span>
+        <span class="brand__tag">{TAGLINE}</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <ul>
+        {NAV.map((n) => (
+          <li>
+            <a href={n.href} class:list={['nav__link', activo === n.id && 'is-active']} aria-current={activo === n.id ? 'page' : undefined}>
+              {n.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <Button href="/contacto" size="sm" class="header__cta">Súmate</Button>
+
+    <button type="button" class="menu-btn" id="menu-open" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
+      <Icon name="menu" size={22} />
+    </button>
+  </div>
+
+  <div class="menu" id="menu-movil" role="dialog" aria-modal="true" aria-label="Menú de navegación" hidden>
+    <div class="menu__top">
+      <a href="/" class="menu__logo" aria-label="Inicio"><img src={sitio.logoSrc} alt="" width="44" height="44" /></a>
+      <button type="button" class="menu__close" id="menu-close" aria-label="Cerrar menú"><Icon name="cerrar" size={22} /></button>
+    </div>
+    <ul class="menu__list">
+      {NAV.map((n, i) => (
+        <li>
+          <a href={n.href} class="menu__link" aria-current={activo === n.id ? 'page' : undefined}>
+            <span class="menu__dot" style={`background: var(--hoja-${NAV_COLORS[i]})`} aria-hidden="true"></span>
+            <span class="menu__txt">{n.label}</span>
+            <Icon name="flecha" size={20} />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <Button href="/contacto" variant="calido" block class="menu__cta">Súmate como voluntario/a</Button>
+    <div class="menu__a11y">
+      <Icon name="accesible" size={16} />
+      <span>Tamaño de texto</span>
+      <button type="button" data-a11y="smaller" aria-label="Reducir tamaño de texto">A−</button>
+      <button type="button" data-a11y="reset" aria-label="Tamaño de texto normal">A</button>
+      <button type="button" data-a11y="larger" aria-label="Aumentar tamaño de texto">A+</button>
+      <span aria-hidden="true">·</span>
+      <button type="button" data-a11y="contrast" aria-pressed="false">Alto contraste</button>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header { position: sticky; top: 0; z-index: 100; background: var(--fpf-fondo-superficie); border-bottom: 1px solid var(--fpf-borde-sutil); }
+  .header__in { display: flex; align-items: center; justify-content: space-between; height: 95px; }
+  .brand { display: inline-flex; align-items: center; gap: 15px; }
+  .brand__logo { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
+  .brand__txt { display: flex; flex-direction: column; gap: 2px; }
+  .brand__name { font-family: var(--fpf-font-display); font-weight: 700; font-size: 1.3125rem; line-height: 1.15; color: var(--fpf-texto-principal); white-space: nowrap; }
+  .brand__tag { font-size: var(--fs-cuerpo-s); color: var(--fpf-texto-secundario); line-height: 1.3; }
+  .nav ul { display: flex; align-items: center; gap: 27px; }
+  .nav__link { position: relative; display: inline-block; padding: 8px 0; font-weight: 700; font-size: 1.0625rem; line-height: 1.3; color: var(--fpf-texto-principal); }
+  .nav__link:hover { color: var(--fpf-accion-primaria); }
+  .nav__link.is-active { color: var(--fpf-texto-marca); }
+  .nav__link.is-active::after { content: ''; position: absolute; left: 50%; bottom: -2px; width: 24px; height: 4px; margin-left: -12px; border-radius: 4px; background: var(--fpf-accion-primaria); }
+  .menu-btn { display: none; }
+
+  /* Menú móvil a pantalla completa */
+  .menu { position: fixed; inset: 0; z-index: 120; display: flex; flex-direction: column; background: var(--fpf-fondo-marca); color: var(--fpf-texto-invertido); padding: 14px 20px 28px; overflow-y: auto; }
+  .menu[hidden] { display: none; }
+  .menu__top { display: flex; align-items: center; justify-content: space-between; height: 44px; margin-bottom: 36px; }
+  .menu__logo img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+  .menu__close { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--fpf-texto-invertido); color: var(--fpf-fondo-marca); display: grid; place-items: center; }
+  .menu__list { margin-bottom: 28px; }
+  .menu__link { display: flex; align-items: center; gap: 14px; padding: 15px 4px; border-bottom: 1px solid rgb(255 255 255 / 0.16); font-family: var(--fpf-font-display); font-weight: 600; font-size: 1.75rem; line-height: 1.2; }
+  .menu__dot { width: 8px; height: 22px; border-radius: 50% / 50%; flex: none; }
+  .menu__txt { flex: 1; }
+  .menu__link :global(svg) { color: var(--manos-300); }
+  .menu__a11y { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; margin-top: 20px; font-size: 0.75rem; white-space: nowrap; }
+  .menu__a11y :global(svg) { color: var(--manos-300); }
+  .menu__a11y button { background: none; border: 0; padding: 6px 4px; color: var(--fpf-texto-invertido); font-weight: 700; font-size: 0.75rem; min-width: 28px; min-height: 32px; }
+  .menu__a11y button[aria-pressed='true'] { text-decoration: underline; }
+  .menu :focus-visible { outline-color: var(--manos-300); }
+
+  @media (max-width: 1100px) {
+    .nav, .header__cta { display: none; }
+    .header__in { height: 72px; }
+    .brand__logo { width: 44px; height: 44px; }
+    .brand__txt { gap: 0; }
+    .brand__name { display: flex; flex-direction: column; font-size: 1.375rem; line-height: 1.05; }
+    .brand__name-top { font-family: var(--fpf-font-texto); font-weight: 400; font-size: 0.875rem; color: var(--fpf-texto-secundario); line-height: 1.2; }
+    .brand__tag { display: none; }
+    .brand { gap: 10px; }
+    .menu-btn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--fpf-fondo-acento); color: var(--fpf-texto-marca); }
+  }
+</style>

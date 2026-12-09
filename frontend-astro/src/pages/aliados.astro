@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/layout/PageHero.astro';
+import CtaBanner from '../components/layout/CtaBanner.astro';
+import Icon from '../components/ui/Icon.astro';
+import Chip from '../components/ui/Chip.astro';
+import AliadoCard from '../components/cards/AliadoCard.astro';
+import { ALIADOS, FINANCIADORES, MUNICIPIOS } from '../data/estatico';
+// TODO(backend): reemplazar ALIADOS/FINANCIADORES por la colección "aliado" cuando exista.
+const filtros = ['Todos', 'La Paz', 'El Alto', 'Coroico'];
+---
+<BaseLayout title="Aliados y convenios" activo="aliados">
+  <PageHero title="Caminamos en red" trail="Aliados y convenios" text="Convenios interinstitucionales que articulan esfuerzos, conocimientos y recursos para profundizar nuestro impacto en la ciudadanía activa y la inclusión social." />
+
+  <section class="section section--pagina" data-aliados>
+    <div class="container">
+      <div class="top">
+        <div>
+          <p class="manuscrita">convenios vigentes</p>
+          <h2 class="h2">{ALIADOS.length} organizaciones aliadas</h2>
+          <p class="cuerpo-l top__p">Sedes donde acompañamos a niñas, niños, jóvenes y familias junto a nuestro voluntariado.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Filtrar por municipio">
+          {filtros.map((f, i) => <button type="button" data-municipio={f} aria-pressed={i === 0 ? 'true' : 'false'}>{f}</button>)}
+        </div>
+      </div>
+      <ul class="rej">{ALIADOS.map((a) => <AliadoCard aliado={a} />)}</ul>
+    </div>
+  </section>
+
+  <section class="section section--superficie">
+    <div class="container mapa">
+      <div>
+        <p class="manuscrita">dónde estamos</p>
+        <h2 class="h2 mapa__t">Cuatro municipios, una misma convicción</h2>
+        <p class="mapa__p">Desde nuestra base histórica en El Alto ampliamos el trabajo de fortalecimiento democrático, educación popular y control social a La Paz, Coroico y Copacabana.</p>
+      </div>
+      <div class="mapa__fig" role="img" aria-label="Mapa esquemático: Copacabana, Coroico, El Alto y La Paz">
+        <span class="mapa__lago"></span>
+        {MUNICIPIOS.map((m) => (
+          <span class="pin" style={`left:${m.x}%; top:${m.y}%`}><span class="pin__ic" style={`background: var(--hoja-${m.color})`}><Icon name="ubicacion" size={14} /></span>{m.nombre}</span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--pagina conf">
+    <div class="container">
+      <h2 class="h3 conf__t">Han confiado en nuestro trabajo</h2>
+      <ul class="conf__l">{FINANCIADORES.map((f) => <li><Chip color={f.color}>{f.nombre}</Chip></li>)}</ul>
+    </div>
+  </section>
+
+  <CtaBanner eyebrow="¿eres una institución?" title="Construyamos juntos un nuevo convenio" text="Si tu organización comparte nuestros principios de reciprocidad e inclusión, conversemos sobre una alianza." />
+</BaseLayout>
+
+<script>
+  const root = document.querySelector('[data-aliados]');
+  if (root) {
+    const botones = [...root.querySelectorAll<HTMLButtonElement>('[data-municipio]')];
+    const cards = [...root.querySelectorAll<HTMLElement>('li[data-municipio]')];
+    botones.forEach((b) => b.addEventListener('click', () => {
+      const m = b.dataset.municipio;
+      botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      cards.forEach((c) => { c.hidden = m !== 'Todos' && c.dataset.municipio !== m; });
+    }));
+  }
+</script>
+
+<style>
+  .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+  .top__p { max-width: 480px; margin-top: 14px; }
+  .seg { display: inline-flex; padding: 4px; background: var(--fpf-fondo-suave); border-radius: var(--r-pill); flex: none; }
+  .seg button { height: 40px; padding: 0 20px; border: 0; border-radius: var(--r-pill); background: transparent; font-weight: 700; font-size: 0.9375rem; }
+  .seg button[aria-pressed='true'] { background: var(--fpf-fondo-superficie); color: var(--fpf-texto-marca); box-shadow: var(--elev-1); }
+  .rej { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; align-items: start; }
+  .mapa { display: grid; grid-template-columns: 400px 1fr; gap: 64px; align-items: center; }
+  .mapa__t { margin: 4px 0 16px; max-width: 340px; }
+  .mapa__p { color: var(--fpf-texto-secundario); max-width: 400px; }
+  .mapa__fig { position: relative; height: 420px; border-radius: var(--r-xl); background: linear-gradient(120deg, var(--morado-50), var(--manos-100)); overflow: hidden; }
+  .mapa__lago { position: absolute; left: 2.5%; top: 2%; width: 31%; height: 38%; border-radius: 50%; background: color-mix(in srgb, var(--hoja-turquesa) 18%, white); }
+  .pin { position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; background: #fff; border-radius: var(--r-pill); box-shadow: var(--elev-2); font-weight: 700; font-size: 0.875rem; }
+  .pin__ic { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; color: #fff; }
+  .conf { padding-block: 64px; }
+  .conf__t { margin-bottom: 20px; font-weight: 700; font-size: 1.5rem; }
+  .conf__l { display: flex; flex-wrap: wrap; gap: 8px; }
+  @media (max-width: 1100px) {
+    .rej { grid-template-columns: repeat(2, 1fr); }
+    .top { flex-direction: column; align-items: flex-start; }
+    .mapa { grid-template-columns: 1fr; gap: 32px; }
+  }
+  @media (max-width: 720px) {
+    .rej { grid-template-columns: 1fr; }
+    .seg { overflow-x: auto; max-width: 100%; }
+    .seg button { padding: 0 14px; }
+  }
+</style>

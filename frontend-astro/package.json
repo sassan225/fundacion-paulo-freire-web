@@ -1,0 +1,24 @@
+{
+  "name": "frontend-astro",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Frontend (Astro) de la Fundación Paulo Freire. Consume el CMS Strapi (cms-strapi).",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check:api": "node scripts/check-api.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource-variable/caveat": "^5.3.1",
+    "@fontsource-variable/gluten": "^5.3.1",
+    "astro": "^5.18.1"
+  }
+}
