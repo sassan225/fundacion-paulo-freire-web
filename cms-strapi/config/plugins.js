@@ -1,40 +1,27 @@
-const allowedMediaTypes = [
-  'image/*',
-  'video/*',
-  'audio/*',
-  'application/pdf',
-  'application/msword',
-  'application/vnd.openxmlformats-officedocument.*',
-  'text/plain',
-  'text/csv',
-];
-
-const deniedTypes = [
-  'image/svg+xml',
-  'application/vnd.microsoft.portable-executable',
-  'application/x-msdownload',
-  'application/x-msdos-program',
-  'application/x-executable',
-  'application/x-dosexec',
-  'application/x-sh',
-  'text/x-shellscript',
-  'application/x-mach-binary',
-];
-
-module.exports = () => ({
-  'users-permissions': {
-    config: {
-      jwtManagement: 'refresh',
-      sessions: {
-        httpOnly: true,
-      },
-    },
-  },
+/** @param {{ env: any }} config */
+module.exports = ({ env }) => ({
   upload: {
     config: {
-      security: {
-        allowedTypes: allowedMediaTypes,
-        deniedTypes,
+      provider: 'aws-s3',
+      providerOptions: {
+        baseUrl: env('SUPABASE_STORAGE_PUBLIC_URL'),
+        s3Options: {
+          credentials: {
+            accessKeyId: env('SUPABASE_S3_ACCESS_KEY_ID'),
+            secretAccessKey: env('SUPABASE_S3_SECRET_ACCESS_KEY'),
+          },
+          region: env('SUPABASE_S3_REGION'),
+          endpoint: env('SUPABASE_S3_ENDPOINT'),
+          forcePathStyle: true,
+          params: {
+            Bucket: env('SUPABASE_S3_BUCKET'),
+          },
+        },
+      },
+      actionOptions: {
+        upload: {},
+        uploadStream: {},
+        delete: {},
       },
     },
   },
