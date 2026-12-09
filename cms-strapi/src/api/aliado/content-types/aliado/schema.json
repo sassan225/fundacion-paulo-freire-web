@@ -40,6 +40,25 @@
     },
     "orden": {
       "type": "integer"
+    },
+    "nombre_completo": {
+      "type": "string"
+    },
+    "sigla": {
+      "type": "string"
+    },
+    "color": {
+      "type": "enumeration",
+      "enum": [
+        "rojo",
+        "naranja",
+        "amarillo",
+        "verde",
+        "turquesa",
+        "azul",
+        "morado",
+        "rosa"
+      ]
     }
   }
 }

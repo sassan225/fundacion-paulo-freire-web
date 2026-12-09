@@ -1,0 +1,43 @@
+{
+  "kind": "collectionType",
+  "collectionName": "mensajes_contacto",
+  "info": {
+    "singularName": "mensaje-contacto",
+    "pluralName": "mensajes-contacto",
+    "displayName": "Mensaje Contacto"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nombre": {
+      "type": "string",
+      "required": true
+    },
+    "correo": {
+      "type": "email",
+      "required": true
+    },
+    "telefono": {
+      "type": "string"
+    },
+    "motivo": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "voluntariado",
+        "donaciones",
+        "alianzas"
+      ]
+    },
+    "mensaje": {
+      "type": "text",
+      "required": true
+    },
+    "acepto_privacidad": {
+      "type": "boolean",
+      "required": true
+    }
+  }
+}

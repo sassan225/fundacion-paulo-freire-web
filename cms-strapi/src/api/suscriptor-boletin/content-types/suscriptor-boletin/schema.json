@@ -1,0 +1,20 @@
+{
+  "kind": "collectionType",
+  "collectionName": "suscriptores_boletin",
+  "info": {
+    "singularName": "suscriptor-boletin",
+    "pluralName": "suscriptores-boletin",
+    "displayName": "Suscriptor Boletin"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "correo": {
+      "type": "email",
+      "required": true,
+      "unique": true
+    }
+  }
+}

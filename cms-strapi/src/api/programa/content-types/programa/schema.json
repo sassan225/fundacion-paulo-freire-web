@@ -26,6 +26,13 @@
     },
     "orden": {
       "type": "integer"
+    },
+    "imagen": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
     }
   }
 }
