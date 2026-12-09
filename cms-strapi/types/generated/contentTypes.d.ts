@@ -515,6 +515,73 @@ export interface ApiConfiguracionSitioConfiguracionSitio
   };
 }
 
+export interface ApiItemInstitucionalItemInstitucional
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'items_institucionales';
+  info: {
+    displayName: 'Item Institucional';
+    pluralName: 'items-institucionales';
+    singularName: 'item-institucional';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    descripcion: Schema.Attribute.Text;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::item-institucional.item-institucional'
+    > &
+      Schema.Attribute.Private;
+    orden: Schema.Attribute.Integer;
+    publishedAt: Schema.Attribute.DateTime;
+    seccion: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::seccion-institucional.seccion-institucional'
+    >;
+    titulo: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiProgramaPrograma extends Struct.CollectionTypeSchema {
+  collectionName: 'programas';
+  info: {
+    displayName: 'Programa';
+    pluralName: 'programas';
+    singularName: 'programa';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    acciones_clave: Schema.Attribute.Blocks;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::programa.programa'
+    > &
+      Schema.Attribute.Private;
+    nombre: Schema.Attribute.String & Schema.Attribute.Required;
+    objetivo: Schema.Attribute.Text;
+    orden: Schema.Attribute.Integer;
+    publico_objetivo: Schema.Attribute.Text;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiProyectoProyecto extends Struct.CollectionTypeSchema {
   collectionName: 'proyectos';
   info: {
@@ -547,6 +614,42 @@ export interface ApiProyectoProyecto extends Struct.CollectionTypeSchema {
     orden: Schema.Attribute.Integer;
     periodo: Schema.Attribute.String & Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiSeccionInstitucionalSeccionInstitucional
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'seccion_institucionales';
+  info: {
+    displayName: 'Seccion Institucional';
+    pluralName: 'seccion-institucionales';
+    singularName: 'seccion-institucional';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    contenido: Schema.Attribute.Blocks;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    items: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::item-institucional.item-institucional'
+    >;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::seccion-institucional.seccion-institucional'
+    > &
+      Schema.Attribute.Private;
+    orden: Schema.Attribute.Integer;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID<'titulo'>;
+    titulo: Schema.Attribute.String & Schema.Attribute.Required;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1089,7 +1192,10 @@ declare module '@strapi/strapi' {
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
       'api::configuracion-sitio.configuracion-sitio': ApiConfiguracionSitioConfiguracionSitio;
+      'api::item-institucional.item-institucional': ApiItemInstitucionalItemInstitucional;
+      'api::programa.programa': ApiProgramaPrograma;
       'api::proyecto.proyecto': ApiProyectoProyecto;
+      'api::seccion-institucional.seccion-institucional': ApiSeccionInstitucionalSeccionInstitucional;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

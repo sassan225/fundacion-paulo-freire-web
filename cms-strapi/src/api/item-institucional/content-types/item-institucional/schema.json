@@ -1,0 +1,31 @@
+{
+  "kind": "collectionType",
+  "collectionName": "items_institucionales",
+  "info": {
+    "singularName": "item-institucional",
+    "pluralName": "items-institucionales",
+    "displayName": "Item Institucional"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "titulo": {
+      "type": "string",
+      "required": true
+    },
+    "descripcion": {
+      "type": "text"
+    },
+    "orden": {
+      "type": "integer"
+    },
+    "seccion": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::seccion-institucional.seccion-institucional",
+      "inversedBy": "items"
+    }
+  }
+}
