@@ -480,6 +480,42 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiAliadoAliado extends Struct.CollectionTypeSchema {
+  collectionName: 'aliados';
+  info: {
+    displayName: 'Aliado';
+    pluralName: 'aliados';
+    singularName: 'aliado';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    convenio_vigente: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::aliado.aliado'
+    > &
+      Schema.Attribute.Private;
+    logo: Schema.Attribute.Media<'images'>;
+    municipio: Schema.Attribute.Enumeration<
+      ['la_paz', 'el_alto', 'coroico', 'copacabana']
+    >;
+    nombre: Schema.Attribute.String & Schema.Attribute.Required;
+    orden: Schema.Attribute.Integer;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    zona: Schema.Attribute.String;
+  };
+}
+
 export interface ApiConfiguracionSitioConfiguracionSitio
   extends Struct.SingleTypeSchema {
   collectionName: 'configuracion_sitios';
@@ -496,19 +532,99 @@ export interface ApiConfiguracionSitioConfiguracionSitio
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    direccion_corta: Schema.Attribute.String;
+    facebook: Schema.Attribute.String;
+    horario_atencion: Schema.Attribute.String;
+    instagram: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::configuracion-sitio.configuracion-sitio'
     > &
       Schema.Attribute.Private;
-    logo: Schema.Attribute.Media<'images' | 'files'>;
+    logo: Schema.Attribute.Media<'images'>;
     nit: Schema.Attribute.String;
     nombre_institucion: Schema.Attribute.String & Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
     sede_central: Schema.Attribute.String;
     sigla: Schema.Attribute.String;
     telefono: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiDocumentoDocumento extends Struct.CollectionTypeSchema {
+  collectionName: 'documentos';
+  info: {
+    displayName: 'Documento';
+    pluralName: 'documentos';
+    singularName: 'documento';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    anio: Schema.Attribute.Integer;
+    archivo: Schema.Attribute.Media<'files'>;
+    categoria: Schema.Attribute.Enumeration<
+      ['institucional', 'informes', 'financiero']
+    > &
+      Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    detalle: Schema.Attribute.Text;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::documento.documento'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    titulo: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiFinanciadorFinanciador extends Struct.CollectionTypeSchema {
+  collectionName: 'financiadores';
+  info: {
+    displayName: 'Financiador';
+    pluralName: 'financiadores';
+    singularName: 'financiador';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    color: Schema.Attribute.Enumeration<
+      [
+        'rojo',
+        'naranja',
+        'amarillo',
+        'verde',
+        'turquesa',
+        'azul',
+        'morado',
+        'rosa',
+      ]
+    >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::financiador.financiador'
+    > &
+      Schema.Attribute.Private;
+    nombre: Schema.Attribute.String & Schema.Attribute.Required;
+    orden: Schema.Attribute.Integer;
+    publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -531,6 +647,7 @@ export interface ApiItemInstitucionalItemInstitucional
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     descripcion: Schema.Attribute.Text;
+    lema: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
@@ -1191,7 +1308,10 @@ declare module '@strapi/strapi' {
       'admin::transfer-token': AdminTransferToken;
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
+      'api::aliado.aliado': ApiAliadoAliado;
       'api::configuracion-sitio.configuracion-sitio': ApiConfiguracionSitioConfiguracionSitio;
+      'api::documento.documento': ApiDocumentoDocumento;
+      'api::financiador.financiador': ApiFinanciadorFinanciador;
       'api::item-institucional.item-institucional': ApiItemInstitucionalItemInstitucional;
       'api::programa.programa': ApiProgramaPrograma;
       'api::proyecto.proyecto': ApiProyectoProyecto;

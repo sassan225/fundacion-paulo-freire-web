@@ -1,0 +1,45 @@
+{
+  "kind": "collectionType",
+  "collectionName": "aliados",
+  "info": {
+    "singularName": "aliado",
+    "pluralName": "aliados",
+    "displayName": "Aliado"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nombre": {
+      "type": "string",
+      "required": true
+    },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "zona": {
+      "type": "string"
+    },
+    "municipio": {
+      "type": "enumeration",
+      "enum": [
+        "la_paz",
+        "el_alto",
+        "coroico",
+        "copacabana"
+      ]
+    },
+    "convenio_vigente": {
+      "type": "boolean",
+      "default": false
+    },
+    "orden": {
+      "type": "integer"
+    }
+  }
+}
