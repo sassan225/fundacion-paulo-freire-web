@@ -20,18 +20,19 @@
       ]
     },
     "categoria": {
-      "type": "enumeration",
-      "required": true,
-      "enum": [
-        "nosotros",
-        "galeria"
-      ]
+      "type": "string",
+      "required": true
     },
     "pie": {
       "type": "string"
     },
     "orden": {
       "type": "integer"
+    },
+    "consentimiento_familias": {
+      "type": "boolean",
+      "required": true,
+      "default": false
     }
   }
 }
