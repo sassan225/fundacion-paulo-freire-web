@@ -6,4 +6,9 @@
 
 const { createCoreRouter } = require('@strapi/strapi').factories;
 
-module.exports = createCoreRouter('api::proyecto.proyecto');
+module.exports = createCoreRouter('api::proyecto.proyecto', {
+  config: {
+    find: { auth: false },
+    findOne: { auth: false },
+  },
+});

@@ -21,14 +21,16 @@
     },
     "concepto": {
       "type": "text",
-      "required": true
+      "required": true,
+      "maxLength": 300
     },
     "periodo": {
       "type": "string",
       "required": true
     },
     "anio_inicio": {
-      "type": "integer"
+      "type": "integer",
+      "required": true
     },
     "anio_fin": {
       "type": "integer"
@@ -42,10 +44,24 @@
       ]
     },
     "entidad_aliada": {
-      "type": "string"
+      "type": "string",
+      "required": true
     },
     "orden": {
       "type": "integer"
+    },
+    "imagen_destacada": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "programas": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::programa.programa",
+      "inversedBy": "proyectos"
     }
   }
 }

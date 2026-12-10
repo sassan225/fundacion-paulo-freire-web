@@ -33,6 +33,25 @@
       "allowedTypes": [
         "images"
       ]
+    },
+    "color": {
+      "type": "enumeration",
+      "enum": [
+        "rojo",
+        "naranja",
+        "amarillo",
+        "verde",
+        "turquesa",
+        "azul",
+        "morado",
+        "rosa"
+      ]
+    },
+    "proyectos": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::proyecto.proyecto",
+      "mappedBy": "programas"
     }
   }
 }
