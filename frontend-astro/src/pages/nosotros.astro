@@ -7,11 +7,13 @@ import Chip from '../components/ui/Chip.astro';
 import Foto from '../components/ui/Foto.astro';
 import { getInstitucional } from '../lib/api/institucional';
 import { getSitio } from '../lib/api/sitio';
+import { getImagenes } from '../lib/api/imagenes';
 import { CITA } from '../data/estatico';
 import type { ColorHoja } from '../lib/types';
 import type { IconName } from '../components/ui/icons';
 
-const [inst, sitio] = await Promise.all([getInstitucional(), getSitio()]);
+const [inst, sitio, fotosNosotros] = await Promise.all([getInstitucional(), getSitio(), getImagenes('nosotros')]);
+const fotoNosotros = fotosNosotros[0] ?? { src: '/img/nosotros-voluntariado.jpg', alt: 'Voluntaria del Servicio Civil trabajando con un niño', caption: 'Voluntariado del Servicio Civil · Foto: Unsplash' };
 const historia = inst.get('historia');
 const parrafos = historia.contenidoTexto.split('\n').filter(Boolean);
 const mision = inst.get('mision');
@@ -44,7 +46,7 @@ const datos = [
         <h2 class="h2 hist__t">{historia.titulo}</h2>
         {parrafos.map((t, i) => <p class={i === 0 ? 'cuerpo-l hist__p' : 'hist__p2'}>{t}</p>)}
       </div>
-      <Foto class="hist__foto" imagen={{ src: '/img/nosotros-voluntariado.jpg', alt: 'Voluntaria del Servicio Civil trabajando con un niño', caption: 'Voluntariado del Servicio Civil · Foto: Unsplash' }} />
+      <Foto class="hist__foto" imagen={fotoNosotros} />
     </div>
   </section>
 

@@ -1,7 +1,7 @@
 ---
 import Icon from '../ui/Icon.astro';
 import Rainbow from '../ui/Rainbow.astro';
-import { FOOTER_NAV, FOOTER_PARTICIPA, SOCIAL } from '../../config/site';
+import { FOOTER_NAV, FOOTER_PARTICIPA } from '../../config/site';
 import type { DatosSitio } from '../../lib/types';
 interface Props { sitio: DatosSitio }
 const { sitio } = Astro.props;
@@ -11,11 +11,11 @@ const anio = new Date().getFullYear();
   <Rainbow height={8} />
   <div class="container footer__in">
     <div class="footer__brand">
-      <img src="/img/logo-circular-fundacion.png" alt={sitio.nombre} width="96" height="96" class="footer__logo" loading="lazy" />
+      <img src={sitio.logoSrc} alt={sitio.nombre} width="96" height="96" class="footer__logo" loading="lazy" />
       <p>Promovemos educación popular crítica y participación ciudadana para una Bolivia más justa, inclusiva y solidaria.</p>
       <ul class="footer__social">
-        <li><a href={SOCIAL.facebook} aria-label="Facebook"><Icon name="facebook" size={18} /></a></li>
-        <li><a href={SOCIAL.instagram} aria-label="Instagram"><Icon name="instagram" size={18} /></a></li>
+        <li><a href={sitio.facebookUrl} aria-label="Facebook"><Icon name="facebook" size={18} /></a></li>
+        <li><a href={sitio.instagramUrl} aria-label="Instagram"><Icon name="instagram" size={18} /></a></li>
         <li><a href={`mailto:${sitio.correo}`} aria-label="Correo electrónico"><Icon name="correo" size={18} /></a></li>
       </ul>
     </div>
@@ -30,8 +30,7 @@ const anio = new Date().getFullYear();
     <div class="footer__col footer__news">
       <h2 class="footer__h">Boletín</h2>
       <p>Recibe noticias de nuestras comunidades una vez al mes.</p>
-      <!-- TODO(backend): endpoint de suscripción al boletín. Por ahora solo valida el correo. -->
-      <form class="news" data-newsletter novalidate>
+      <form class="news" data-newsletter novalidate data-endpoint={import.meta.env.PUBLIC_NEWSLETTER_ENDPOINT || (import.meta.env.PUBLIC_STRAPI_URL ? `${import.meta.env.PUBLIC_STRAPI_URL.replace(/\/+$/, '')}/api/suscriptores-boletin` : '')}>
         <label class="sr-only" for="news-email">Correo electrónico</label>
         <input id="news-email" name="email" type="email" placeholder="tu@correo.com" autocomplete="email" required />
         <button type="submit">Suscribirme</button>
@@ -46,6 +45,40 @@ const anio = new Date().getFullYear();
     </div>
   </div>
 </footer>
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-newsletter]').forEach((form) => {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const input = form.querySelector<HTMLInputElement>('input[name="email"]');
+      const message = form.parentElement?.querySelector<HTMLElement>('[data-newsletter-msg]');
+      const endpoint = form.dataset.endpoint;
+      if (!input || !message) return;
+      const correo = input.value.trim();
+      if (!/^\S+@\S+\.\S+$/.test(correo)) { message.textContent = 'Escribe un correo válido.'; input.focus(); return; }
+      if (!endpoint) { message.textContent = 'El boletín aún no está conectado. Escríbenos por correo para suscribirte.'; return; }
+      const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      if (submit) submit.disabled = true;
+      message.textContent = 'Enviando…';
+      try {
+        const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ data: { correo } }) });
+        if (!response.ok) {
+          let description = '';
+          try { description = JSON.stringify(await response.json()); } catch { /* respuesta sin JSON */ }
+          if ((response.status === 400 || response.status === 409) && /unique|already|duplicate|taken|exists|ya existe/i.test(description)) {
+            message.textContent = 'Ese correo ya está suscrito al boletín.';
+          } else if (response.status === 400 || response.status === 409) {
+            message.textContent = 'No se pudo registrar el correo. Puede que ya esté suscrito; revisa la dirección e inténtalo de nuevo.';
+          } else { throw new Error('server'); }
+          return;
+        }
+        message.textContent = '¡Listo! Tu correo quedó suscrito al boletín.';
+        form.reset();
+      } catch {
+        message.textContent = 'No pudimos completar la suscripción. Inténtalo más tarde.';
+      } finally { if (submit) submit.disabled = false; }
+    });
+  });
+</script>
 <style>
   .footer { background: var(--fpf-fondo-marca); color: var(--fpf-texto-invertido); }
   .footer__in { display: grid; grid-template-columns: 444fr 218fr 218fr 320fr; padding-block: 72px 56px; }

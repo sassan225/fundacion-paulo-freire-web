@@ -2,16 +2,15 @@ import { safe, strapiList } from '../strapi';
 import { blocksToItems } from '../blocks';
 import type { ColorHoja, IconoPrograma, Programa, ProgramaRaw } from '../types';
 import { PROGRAMAS_RESPALDO } from '../../data/respaldo';
+import { mediaToImagen } from '../media';
 
 /**
- * El esquema de Strapi (programa) NO tiene color, ícono ni imagen. El diseño usa un color
- * fijo por programa ("categorías con color constante por programa"), así que se deriva del
- * número de orden: 1 morado · 2 naranja · 3 turquesa · 4 rosa.
+ * Si el CMS no define color o imagen, se conservan los valores visuales del prototipo.
  */
 const COLORES: ColorHoja[] = ['morado', 'naranja', 'turquesa', 'rosa'];
 const ICONOS: IconoPrograma[] = ['megafono', 'personas', 'libro', 'accesible'];
 
-// TODO(backend): al llegar el endpoint de imágenes, reemplazar por la foto del CMS.
+// Imágenes locales de respaldo si el programa todavía no tiene foto en el CMS.
 const IMAGENES = [
   { src: '/img/programa-1.jpg', alt: 'Manos de jóvenes unidas en círculo', caption: 'Juventud y Ciudadanía · Foto: Unsplash' },
   { src: '/img/programa-2.jpg', alt: 'Personas reunidas en una mesa de trabajo', caption: 'Fortalecimiento Comunitario · Foto: Unsplash' },
@@ -32,7 +31,7 @@ function decorar(p: Base, i: number): Programa {
   };
 }
 
-function mapear(raw: ProgramaRaw, i: number): Base {
+function mapear(raw: ProgramaRaw, i: number): Base & { colorCms?: ColorHoja; imagenCms?: ReturnType<typeof mediaToImagen> } {
   const items = blocksToItems(raw.acciones_clave);
   // Regla de contenido: si TODAS las acciones empiezan con un texto en negrita, se muestran
   // como tarjetas "título + descripción" (así se ve el Programa 4); si no, como viñetas.
@@ -44,6 +43,9 @@ function mapear(raw: ProgramaRaw, i: number): Base {
     publico: (raw.publico_objetivo ?? '').trim(),
     acciones: comoTarjetas ? [] : items.map((it) => it.texto),
     lineasAccion: comoTarjetas ? items.map((it) => ({ titulo: it.titulo, descripcion: it.resto })) : [],
+    proyectos: (raw.proyectos ?? []).map((p) => p.nombre),
+    colorCms: raw.color ?? undefined,
+    imagenCms: mediaToImagen(raw.imagen, raw.nombre),
   };
 }
 
@@ -54,7 +56,11 @@ export async function getProgramas(): Promise<Programa[]> {
     return raw
       .map(mapear)
       .sort((a, b) => a.numero - b.numero)
-      .map(decorar);
+      .map((p, i) => {
+        const { colorCms, imagenCms, ...base } = p;
+        const decorated = decorar(base, i);
+        return { ...decorated, color: colorCms ?? decorated.color, imagen: imagenCms ?? decorated.imagen };
+      });
   }
   if (raw) console.warn('\x1b[33m[strapi] programas: la API respondió sin programas publicados; se usa el respaldo.\x1b[0m');
   return PROGRAMAS_RESPALDO.map(decorar);

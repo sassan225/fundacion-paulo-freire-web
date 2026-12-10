@@ -1,15 +1,23 @@
-/**
- * IMÁGENES — ruta pendiente.
- * El equipo backend avisará el endpoint (galería / fotos de programas / foto de Nosotros).
- * Mientras tanto el sitio usa las imágenes de respaldo en /public/img (sacadas del prototipo).
- *
- * Cuando exista la ruta:
- *   1) Agrega aquí la llamada con strapiList('/api/<ruta>?populate=*').
- *   2) Devuelve las imágenes ya convertidas con mediaToImagen() (ver lib/media.ts).
- *   3) Úsalas en programas.ts (campo `imagen`) y en pages/index.astro / nosotros.astro.
- */
-import type { Imagen } from '../types';
+/** Consulta únicamente los registros publicados por Strapi; su controlador filtra consentimiento. */
+import { safe, strapiList } from '../strapi';
+import { mediaToImagen } from '../media';
+import type { Imagen, ImagenRaw } from '../types';
+import { GALERIA } from '../../data/estatico';
 
-export async function getImagenes(): Promise<Imagen[] | null> {
-  return null; // TODO(backend): sin endpoint todavía
+export async function getImagenes(categoria?: string): Promise<Imagen[]> {
+  const query = new URLSearchParams({ 'populate': '*', 'sort': 'orden:asc' });
+  if (categoria) query.set('filters[categoria][$eq]', categoria);
+  const raw = await safe(`imagenes${categoria ? ` (${categoria})` : ''}`, () =>
+    strapiList<ImagenRaw>(`/api/imagenes?${query.toString()}`),
+  );
+  if (raw?.length) {
+    return raw.flatMap((r) => {
+      const foto = mediaToImagen(r.foto, r.pie || '');
+      if (!foto) return [];
+      if (r.pie) foto.caption = r.pie;
+      return [foto];
+    });
+  }
+  if (raw) console.warn('[strapi] imagenes: sin fotos consentidas publicadas; se usa el respaldo.');
+  return categoria === 'galeria' ? GALERIA : [];
 }

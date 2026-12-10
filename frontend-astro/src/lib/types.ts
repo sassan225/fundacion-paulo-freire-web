@@ -44,6 +44,9 @@ export interface ProgramaRaw extends StrapiBase {
   objetivo?: string | null;
   acciones_clave?: BlockNode[] | null;
   orden?: number | null;
+  color?: ColorHoja | null;
+  imagen?: StrapiMedia | null;
+  proyectos?: ProyectoRaw[] | null;
 }
 
 /** api::item-institucional.item-institucional */
@@ -76,6 +79,8 @@ export interface ProyectoRaw extends StrapiBase {
   estado?: EstadoProyecto | null;
   entidad_aliada?: string | null;
   orden?: number | null;
+  imagen_destacada?: StrapiMedia | null;
+  programas?: ProgramaRaw[] | null;
 }
 
 /** api::configuracion-sitio.configuracion-sitio (single type) */
@@ -86,7 +91,60 @@ export interface ConfiguracionSitioRaw extends StrapiBase {
   correo?: string | null;
   telefono?: string | null;
   nit?: string | null;
+  facebook?: string | null;
+  instagram?: string | null;
+  horario_atencion?: string | null;
+  direccion_corta?: string | null;
   logo?: StrapiMedia | null;
+}
+
+export type MunicipioClave = 'la_paz' | 'el_alto' | 'coroico' | 'copacabana';
+export interface AliadoRaw extends StrapiBase {
+  nombre: string;
+  nombre_completo?: string | null;
+  logo?: StrapiMedia | null;
+  zona?: string | null;
+  municipio?: MunicipioClave | null;
+  convenio_vigente?: boolean | null;
+  orden?: number | null;
+  sigla?: string | null;
+  color?: ColorHoja | null;
+}
+
+export type CategoriaDocumentoRaw = 'institucional' | 'informes' | 'financiero' | 'convenios';
+export type CategoriaDoc = 'institucional' | 'informes' | 'financiero';
+export interface DocumentoRaw extends StrapiBase {
+  titulo: string;
+  detalle?: string | null;
+  categoria: CategoriaDocumentoRaw;
+  anio?: number | null;
+  archivo?: StrapiMedia | null;
+  descargas?: number | null;
+}
+
+export interface FinanciadorRaw extends StrapiBase {
+  nombre: string;
+  color?: ColorHoja | null;
+  orden?: number | null;
+}
+
+export interface ImagenRaw extends StrapiBase {
+  foto?: StrapiMedia | null;
+  categoria: string;
+  pie?: string | null;
+  orden?: number | null;
+  consentimiento_familias: boolean;
+}
+
+export interface NoticiaRaw extends StrapiBase {
+  titulo: string;
+  slug?: string | null;
+  resumen: string;
+  contenido: BlockNode[];
+  fecha_publicacion: string;
+  imagen_destacada?: StrapiMedia | null;
+  destacada?: boolean | null;
+  orden?: number | null;
 }
 
 export interface StrapiList<T> {
@@ -126,8 +184,19 @@ export interface Programa {
   /** Si una acción empieza en negrita en el CMS, se muestra como tarjeta (título + descripción) */
   lineasAccion: { titulo: string; descripcion: string }[];
   imagen: Imagen;
+  proyectos?: string[];
   /** Ancla de la sección dentro de /programas */
   ancla: string;
+}
+
+export interface Noticia {
+  titulo: string;
+  slug: string;
+  resumen: string;
+  contenidoHtml: string;
+  fechaPublicacion: string;
+  destacada: boolean;
+  imagen: Imagen | null;
 }
 
 export interface ItemInst {
@@ -154,6 +223,8 @@ export interface Proyecto {
   estadoEtiqueta: string;
   aliado: string;
   esReciente: boolean;
+  imagen: Imagen | null;
+  programas: string[];
 }
 
 export interface DatosSitio {
@@ -167,4 +238,7 @@ export interface DatosSitio {
   telefonoHref: string;
   nit: string;
   logoSrc: string;
+  facebookUrl: string;
+  instagramUrl: string;
+  horarioAtencion: string;
 }

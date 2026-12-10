@@ -4,10 +4,11 @@ import PageHero from '../components/layout/PageHero.astro';
 import Icon from '../components/ui/Icon.astro';
 import Chip from '../components/ui/Chip.astro';
 import { getSitio } from '../lib/api/sitio';
-import { CATEGORIAS_DOC, DOCUMENTOS } from '../data/estatico';
-// TODO(backend): reemplazar DOCUMENTOS por la colección "documento" (con archivo PDF) cuando exista.
+import { CATEGORIAS_DOC } from '../data/estatico';
+import { getDocumentos } from '../lib/api/documentos';
+const documentos = await getDocumentos();
 const sitio = await getSitio();
-const anios = [...new Set(DOCUMENTOS.map((d) => d.anio).filter(Boolean))].sort().reverse();
+const anios = [...new Set(documentos.map((d) => d.anio).filter((a): a is number => a != null))].sort((a, b) => b - a);
 ---
 <BaseLayout title="Transparencia" activo="transparencia">
   <PageHero title="Transparencia y rendición de cuentas" trail="Transparencia" text="Democracia del día a día también es mostrar con claridad quiénes somos, qué hacemos y con qué recursos. Todo documento se publica y actualiza desde el CMS." />
@@ -35,14 +36,13 @@ const anios = [...new Set(DOCUMENTOS.map((d) => d.anio).filter(Boolean))].sort()
         </div>
         <ul class="chips" aria-label="Categorías">
           {CATEGORIAS_DOC.map((c) => <li><button type="button" class="chipbtn" data-cat={c.id} aria-pressed="false"><Chip color={c.color}>{c.chip}</Chip></button></li>)}
-          <li><button type="button" class="chipbtn" data-cat="financiero" aria-pressed="false"><Chip color="naranja">Convenios</Chip></button></li>
         </ul>
 
         {CATEGORIAS_DOC.map((c) => (
           <div class="grupo" data-grupo={c.id}>
             <h2 class="h3 grupo__t">{c.titulo}</h2>
             <ul class="docs">
-              {DOCUMENTOS.filter((d) => d.categoria === c.id).map((d) => (
+              {documentos.filter((d) => d.categoria === c.id).map((d) => (
                 <li class="doc card" data-doc data-q={`${d.titulo} ${d.detalle}`.toLowerCase()} data-anio={d.anio ?? ''}>
                   <span class="doc__ic"><Icon name="documento" size={22} /></span>
                   <div class="doc__t"><h3>{d.titulo}</h3><p>{d.detalle}</p></div>

@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/layout/PageHero.astro';
+import { getNoticias } from '../../lib/api/noticias';
+
+export async function getStaticPaths() {
+  const noticias = await getNoticias();
+  return noticias.map((noticia) => ({ params: { slug: noticia.slug }, props: { noticia } }));
+}
+const { noticia } = Astro.props;
+---
+<BaseLayout title={noticia.titulo}>
+  <PageHero title={noticia.titulo} trail="Noticias" text={noticia.resumen} />
+  <article class="section section--pagina">
+    <div class="container articulo">
+      <p class="manuscrita">{new Date(noticia.fechaPublicacion).toLocaleDateString('es-BO', { dateStyle: 'long' })}</p>
+      {noticia.imagen && <img class="destacada" src={noticia.imagen.src} alt={noticia.imagen.alt} />}
+      <div class="contenido" set:html={noticia.contenidoHtml} />
+      <a href="/noticias">← Volver a noticias</a>
+    </div>
+  </article>
+</BaseLayout>
+<style>
+  .articulo { max-width: 860px; }
+  .destacada { width: 100%; max-height: 520px; object-fit: cover; border-radius: var(--r-lg); margin: 24px 0; }
+  .contenido { font-size: 1.0625rem; line-height: 1.8; }
+  .contenido :global(p), .contenido :global(ul), .contenido :global(ol), .contenido :global(blockquote) { margin: 0 0 1.2em; }
+  .contenido :global(h2), .contenido :global(h3) { margin: 1.4em 0 0.6em; }
+  .articulo > a { display: inline-block; margin-top: 28px; font-weight: 700; color: var(--fpf-texto-marca); }
+</style>

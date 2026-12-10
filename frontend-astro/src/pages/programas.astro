@@ -50,6 +50,7 @@ const fondos = ['section--pagina', 'section--superficie', 'section--pagina', 'se
               </ul>
             </>
           )}
+          {p.proyectos?.length ? <p class="prog__rel"><strong>Proyectos vinculados:</strong> {p.proyectos.join(' · ')}</p> : null}
         </div>
         <div class="prog__fig" style={`--c: var(--hoja-${p.color})`}>
           <Foto imagen={p.imagen} class="prog__foto" />
@@ -74,6 +75,7 @@ const fondos = ['section--pagina', 'section--superficie', 'section--pagina', 'se
   .prog__t { margin-bottom: 16px; }
   .prog__para { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding: 8px 14px; background: var(--fpf-fondo-calido); border-radius: var(--r-md); font-size: 0.8125rem; color: var(--fpf-texto-principal); }
   .prog__para :global(svg) { color: var(--fpf-texto-calido); flex: none; }
+  .prog__rel { margin-top: 20px; padding: 12px 16px; border-left: 3px solid var(--hoja-turquesa); background: var(--fpf-fondo-superficie); font-size: 0.875rem; }
   .prog__h { margin: 28px 0 14px; font-size: 1rem; font-weight: 700; }
   .acc { display: flex; flex-direction: column; gap: 12px; }
   .acc li { display: flex; align-items: flex-start; gap: 12px; font-size: 1rem; line-height: 1.5; }

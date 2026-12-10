@@ -59,13 +59,12 @@ async function strapiFetchRaw<T>(path: string): Promise<T> {
           : res.status === 404
             ? ' → La ruta no existe: revisa el nombre plural del tipo de contenido y que Strapi tenga ese modelo.'
             : '';
-      throw new StrapiError(`HTTP ${res.status} en ${url}${hint}`, res.status, url);
+      throw new StrapiError(`HTTP ${res.status} en la ruta ${path}${hint}`, res.status, path);
     }
     return (await res.json()) as T;
   } catch (err) {
     if (err instanceof StrapiError) throw err;
-    const reason = err instanceof Error ? err.message : String(err);
-    throw new StrapiError(`No se pudo conectar con Strapi (${url}): ${reason}`, undefined, url);
+    throw new StrapiError(`No se pudo conectar con Strapi al consultar ${path} (error de red).`, undefined, path);
   } finally {
     clearTimeout(timer);
   }

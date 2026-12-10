@@ -28,7 +28,7 @@ export async function getAliados(): Promise<Aliado[]> {
           municipio,
           logo: a.logo?.url ? mediaUrl(a.logo.url) : undefined,
           sigla: a.sigla || undefined,
-          color: a.color || undefined,
+          color: a.color || 'morado',
           vigente: !!a.convenio_vigente,
         } satisfies Aliado;
       });

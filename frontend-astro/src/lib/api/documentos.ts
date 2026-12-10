@@ -1,6 +1,6 @@
 import { safe, strapiList } from '../strapi';
 import { mediaUrl } from '../media';
-import type { DocumentoRaw } from '../types';
+import type { CategoriaDoc, DocumentoRaw } from '../types';
 import { DOCUMENTOS, type Documento } from '../../data/estatico';
 
 /** GET /api/documentos?populate=*  (solo los PUBLICADOS: Draft & Publish) */
@@ -10,7 +10,7 @@ export async function getDocumentos(): Promise<Documento[]> {
     return raw.map((d) => ({
       titulo: d.titulo,
       detalle: d.detalle?.trim() || 'PDF',
-      categoria: d.categoria,
+      categoria: (d.categoria === 'convenios' ? 'financiero' : d.categoria) as CategoriaDoc,
       anio: d.anio ?? undefined,
       url: d.archivo?.url ? mediaUrl(d.archivo.url) : undefined,
     }));
