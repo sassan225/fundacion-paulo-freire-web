@@ -4,6 +4,8 @@ import '@fontsource-variable/caveat';
 import '@fontsource-variable/atkinson-hyperlegible-next';
 import '../styles/tokens.css';
 import '../styles/base.css';
+import '../styles/motion.css';
+import '../styles/story.css';
 import TopBar from '../components/layout/TopBar.astro';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
@@ -45,6 +47,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
     </script>
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <a href="#contenido" class="skip-link">Saltar al contenido</a>
     <TopBar sitio={sitio} />
     <Header sitio={sitio} activo={activo} />

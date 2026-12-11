@@ -5,7 +5,7 @@ interface Props { programa: Programa; class?: string }
 const { programa: p, class: cls = '' } = Astro.props;
 const num = String(p.numero).padStart(2, '0');
 ---
-<article class:list={['pcard', `c-${p.color}`, cls]}>
+<article class:list={['pcard', `c-${p.color}`, cls]} data-motion="reveal">
   <div class="pcard__head" style="background: var(--c)">
     <Icon name={p.icono} size={26} />
     <span class="pcard__num" aria-hidden="true">{num}</span>

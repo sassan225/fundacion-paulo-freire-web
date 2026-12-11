@@ -15,7 +15,7 @@ const fondos = ['section--pagina', 'section--superficie', 'section--pagina', 'se
 <BaseLayout title="Programas" activo="programas">
   <PageHero title="Nuestros programas" trail="Programas" text="Cuatro programas que se entrelazan, aplicando siempre nuestras políticas y nuestro método principal: las Comunidades de Diálogo." />
 
-  <nav class="anclas" aria-label="Ir a un programa">
+  <nav class="anclas" aria-label="Ir a un programa" data-program-nav>
     <ul class="anclas__in">
       {programas.map((p) => (
         <li><a href={`#${p.ancla}`}><Chip color={p.color}>{String(p.numero).padStart(2, '0')} · {p.nombre}</Chip></a></li>
@@ -26,7 +26,7 @@ const fondos = ['section--pagina', 'section--superficie', 'section--pagina', 'se
   {programas.map((p, i) => (
     <section id={p.ancla} class:list={['section prog', i % 2 === 0 ? 'section--pagina' : 'section--superficie', i % 2 === 1 && 'prog--inv']}>
       <div class="container prog__in">
-        <div class="prog__txt">
+        <div class="prog__txt" data-motion="reveal">
           <p class="prog__k"><span class="prog__ic" style={`background: var(--hoja-${p.color})`}><Icon name={p.icono} size={20} /></span><span class="etiqueta">Programa {p.numero}</span></p>
           <h2 class="h2 prog__t">{p.nombre}</h2>
           <p class="cuerpo-l">{p.objetivo}</p>
@@ -34,25 +34,25 @@ const fondos = ['section--pagina', 'section--superficie', 'section--pagina', 'se
           {p.lineasAccion.length > 0 ? (
             <>
               <h3 class="prog__h">{p.lineasAccion.length} líneas de acción</h3>
-              <ul class="lineas">
+              <ul class="lineas" data-motion-stagger>
                 {p.lineasAccion.map((l, k) => (
-                  <li class="linea card" style={`--c: var(--hoja-${p.color})`}><Icon name={iconosLinea[k % 4]} size={20} /><h4>{l.titulo}</h4><p>{l.descripcion}</p></li>
+                  <li class="linea card" data-motion="reveal" style={`--c: var(--hoja-${p.color})`}><Icon name={iconosLinea[k % 4]} size={20} /><h4>{l.titulo}</h4><p>{l.descripcion}</p></li>
                 ))}
               </ul>
             </>
           ) : p.acciones.length > 0 && (
             <>
               <h3 class="prog__h">Acciones clave</h3>
-              <ul class="acc">
+              <ul class="acc" data-motion-stagger>
                 {p.acciones.map((a) => (
-                  <li style={`--c: var(--hoja-${p.color})`}><span class="acc__ck"><Icon name="check" size={13} strokeWidth={3} /></span>{a}</li>
+                  <li data-motion="reveal" style={`--c: var(--hoja-${p.color})`}><span class="acc__ck"><Icon name="check" size={13} strokeWidth={3} /></span>{a}</li>
                 ))}
               </ul>
             </>
           )}
           {p.proyectos?.length ? <p class="prog__rel"><strong>Proyectos vinculados:</strong> {p.proyectos.join(' · ')}</p> : null}
         </div>
-        <div class="prog__fig" style={`--c: var(--hoja-${p.color})`}>
+        <div class="prog__fig" data-motion="swing" style={`--c: var(--hoja-${p.color})`}>
           <Foto imagen={p.imagen} class="prog__foto" />
         </div>
       </div>
@@ -62,8 +62,28 @@ const fondos = ['section--pagina', 'section--superficie', 'section--pagina', 'se
   <CtaBanner />
 </BaseLayout>
 
+<script>
+  const sections = [...document.querySelectorAll<HTMLElement>('section.prog[id]')];
+  const nav = document.querySelector('[data-program-nav]');
+  if (sections.length && nav) {
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+    const observer = new IntersectionObserver((entries) => {
+      const active = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (!active) return;
+      for (const link of links) {
+        if (link.hash === `#${active.target.id}`) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    sections.forEach((section) => observer.observe(section));
+  }
+</script>
+
 <style>
   .anclas { background: var(--fpf-fondo-superficie); border-bottom: 1px solid var(--fpf-borde-sutil); }
+  .anclas a[aria-current='location'] { outline: 2px solid var(--fpf-accion-primaria); outline-offset: 3px; }
   .anclas__in { display: flex; gap: 12px; padding: 16px var(--gutter); max-width: calc(1200px + var(--gutter) * 2); margin-inline: auto; overflow-x: auto; scrollbar-width: thin; }
   .anclas__in li { flex: none; }
   .anclas a { display: inline-flex; border-radius: var(--r-pill); }

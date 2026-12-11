@@ -43,7 +43,7 @@ const anios = [...new Set(documentos.map((d) => d.anio).filter((a): a is number 
             <h2 class="h3 grupo__t">{c.titulo}</h2>
             <ul class="docs">
               {documentos.filter((d) => d.categoria === c.id).map((d) => (
-                <li class="doc card" data-doc data-q={`${d.titulo} ${d.detalle}`.toLowerCase()} data-anio={d.anio ?? ''}>
+                <li class="doc card" data-doc data-q={`${d.titulo} ${d.detalle}`.toLowerCase()} data-anio={d.anio ?? ''} data-motion="reveal">
                   <span class="doc__ic"><Icon name="documento" size={22} /></span>
                   <div class="doc__t"><h3>{d.titulo}</h3><p>{d.detalle}</p></div>
                   {d.url

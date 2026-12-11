@@ -41,7 +41,7 @@ const filtros = ['Todos', 'La Paz', 'El Alto', 'Coroico', 'Copacabana'];
       <div class="mapa__fig" role="img" aria-label="Mapa esquemático: Copacabana, Coroico, El Alto y La Paz">
         <span class="mapa__lago"></span>
         {MUNICIPIOS.map((m) => (
-          <span class="pin" style={`left:${m.x}%; top:${m.y}%`}><span class="pin__ic" style={`background: var(--hoja-${m.color})`}><Icon name="ubicacion" size={14} /></span>{m.nombre}</span>
+          <span class="pin" data-motion="pin" style={`left:${m.x}%; top:${m.y}%`}><span class="pin__ic" style={`background: var(--hoja-${m.color})`}><Icon name="ubicacion" size={14} /></span>{m.nombre}</span>
         ))}
       </div>
     </div>

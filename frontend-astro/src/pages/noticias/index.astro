@@ -12,7 +12,7 @@ const noticias = await getNoticias();
       {noticias.length ? (
         <ul class="lista">
           {noticias.map((n) => (
-            <li class="card noticia">
+            <li class="card noticia" data-motion="reveal">
               {n.imagen && <img src={n.imagen.src} alt={n.imagen.alt} loading="lazy" />}
               <div><p class="manuscrita">{new Date(n.fechaPublicacion).toLocaleDateString('es-BO', { dateStyle: 'long' })}</p>
                 <h2 class="h3"><a href={`/noticias/${n.slug}`}>{n.titulo}</a></h2><p>{n.resumen}</p>
