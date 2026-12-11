@@ -30,8 +30,7 @@ export const CITA = {
   autor: 'Paulo Freire',
 };
 
-/* ---- Galería "memoria fotográfica" ----
- * TODO(backend): endpoint de imágenes/galería (el equipo avisará la ruta). */
+/* ---- Fotos de respaldo para "memoria fotográfica" ---- */
 export const GALERIA: (Imagen & { clase: string })[] = [
   { src: '/img/galeria-sensorial.jpg', alt: 'Manos de una niña modelando arcilla con pintura', caption: 'Estimulación sensorial · Foto: Unsplash', clase: 'g-grande' },
   { src: '/img/galeria-motricidad.jpg', alt: 'Niño recortando papeles de colores', caption: 'Motricidad fina · Foto: Unsplash', clase: 'g-a' },
@@ -39,11 +38,10 @@ export const GALERIA: (Imagen & { clase: string })[] = [
   { src: '/img/galeria-fisioterapia.jpg', alt: 'Terapeuta con un niño en una sesión de rehabilitación', caption: 'Sesiones fisioterapéuticas con rehabilitación · Foto: Unsplash', clase: 'g-ancha' },
 ];
 
-/* ---- Aliados / convenios ----
- * TODO(backend): colección "aliado": nombre, nombre_completo, logo (media), zona, municipio
- * (El Alto | La Paz | Coroico | Copacabana), convenio_vigente (boolean), orden. */
+/* ---- Datos de respaldo de aliados / convenios ---- */
 export interface Aliado {
   nombre: string;
+  nombreCorto?: string;
   zona: string;
   municipio: 'La Paz' | 'El Alto' | 'Coroico' | 'Copacabana';
   logo?: string;
@@ -62,9 +60,6 @@ export const ALIADOS: Aliado[] = [
   { nombre: 'Fundación Down Bolivia', zona: 'Zona Pura Pura · La Paz', municipio: 'La Paz', logo: '/img/aliado-down-bolivia.png', vigente: true },
   { nombre: 'Centro Voluntario de Cooperación al Desarrollo · CVCS / CESC Project', zona: 'Zona Sopocachi · La Paz', municipio: 'La Paz', logo: '/img/aliado-cesc.png', vigente: true },
 ];
-/** Logos que muestra la portada (5 primeros del diseño). */
-export const ALIADOS_PORTADA = ['Asociación Virgen Niña', 'ASISDIS', 'Cada Persona', 'Fundación Down', 'CESC'];
-
 export const FINANCIADORES: { nombre: string; color: ColorHoja }[] = [
   { nombre: 'Gondwana', color: 'turquesa' },
   { nombre: 'Otto per mille · Iglesia Valdese', color: 'morado' },
@@ -81,9 +76,7 @@ export const MUNICIPIOS: { nombre: string; color: ColorHoja; x: number; y: numbe
   { nombre: 'La Paz', color: 'morado', x: 47, y: 72 },
 ];
 
-/* ---- Transparencia: documentos ----
- * TODO(backend): colección "documento": titulo, categoria (institucional | informes_de_proyecto |
- * financiero_convenios), anio, archivo (media PDF), detalle, publicado. */
+/* ---- Transparencia: documentos de respaldo ---- */
 export type CategoriaDoc = 'institucional' | 'informes' | 'financiero';
 export interface Documento {
   titulo: string;

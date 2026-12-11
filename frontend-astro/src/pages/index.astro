@@ -13,17 +13,20 @@ import { getProgramas } from '../lib/api/programas';
 import { getProyectos } from '../lib/api/proyectos';
 import { getInstitucional } from '../lib/api/institucional';
 import { getSitio } from '../lib/api/sitio';
-import { HERO, STATS, CITA, GALERIA, ALIADOS, ALIADOS_PORTADA } from '../data/estatico';
+import { HERO, STATS, CITA, GALERIA as GALERIA_RESPALDO } from '../data/estatico';
+import { getAliados } from '../lib/api/aliados';
+import { getImagenes } from '../lib/api/imagenes';
 import { HOME_MISION_VISION_RESPALDO } from '../data/respaldo';
 import type { ColorHoja } from '../lib/types';
 
-const [programas, proyectos, inst, sitio] = await Promise.all([getProgramas(), getProyectos(), getInstitucional(), getSitio()]);
+const [programas, proyectos, inst, sitio, aliados, galeriaCms] = await Promise.all([getProgramas(), getProyectos(), getInstitucional(), getSitio(), getAliados(), getImagenes('galeria')]);
+const galeria = galeriaCms.length ? galeriaCms.map((g, i) => ({ ...g, clase: GALERIA_RESPALDO[i]?.clase ?? '' })) : GALERIA_RESPALDO;
 const mision = inst.esCms('mision') ? inst.get('mision').contenidoTexto : HOME_MISION_VISION_RESPALDO.mision;
 const vision = inst.esCms('vision') ? inst.get('vision').contenidoTexto : HOME_MISION_VISION_RESPALDO.vision;
 const pasos = inst.get('metodologia');
 const coloresPaso: ColorHoja[] = ['amarillo', 'turquesa', 'rosa'];
 const recientes = proyectos.filter((p) => p.esReciente).slice(0, 2);
-const aliadosPortada = ALIADOS.filter((a) => a.logo && ALIADOS_PORTADA.some((n) => a.nombre.includes(n.split(' ')[0]) || a.nombre.includes(n))).slice(0, 5);
+const aliadosPortada = aliados.filter((a) => a.vigente && a.logo).slice(0, 5);
 const stats = STATS.map((s, i) => (i === 1 ? { ...s, valor: String(programas.length) } : s));
 ---
 <BaseLayout title="Inicio" activo="inicio">
@@ -114,7 +117,7 @@ const stats = STATS.map((s, i) => (i === 1 ? { ...s, valor: String(programas.len
     <div class="container">
       <SectionHeading eyebrow="memoria fotográfica" title="Así se ve el trabajo en los centros" text="Actividades de estimulación y rehabilitación con niñas y niños acompañados por voluntarias y voluntarios. Las fotos se gestionan desde el CMS con consentimiento de las familias." />
       <div class="galeria">
-        {GALERIA.map((g) => <Foto imagen={g} class={`gal ${g.clase}`} />)}
+        {galeria.map((g) => <Foto imagen={g} class={`gal ${g.clase}`} />)}
       </div>
     </div>
   </section>

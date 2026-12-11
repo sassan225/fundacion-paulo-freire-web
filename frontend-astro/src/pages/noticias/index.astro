@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/layout/PageHero.astro';
+import { getNoticias } from '../../lib/api/noticias';
+
+const noticias = await getNoticias();
+---
+<BaseLayout title="Noticias">
+  <PageHero title="Noticias y actividades" trail="Noticias" text="Novedades de los programas y comunidades de la Fundación Paulo Freire." />
+  <section class="section section--pagina">
+    <div class="container">
+      {noticias.length ? (
+        <ul class="lista">
+          {noticias.map((n) => (
+            <li class="card noticia">
+              {n.imagen && <img src={n.imagen.src} alt={n.imagen.alt} loading="lazy" />}
+              <div><p class="manuscrita">{new Date(n.fechaPublicacion).toLocaleDateString('es-BO', { dateStyle: 'long' })}</p>
+                <h2 class="h3"><a href={`/noticias/${n.slug}`}>{n.titulo}</a></h2><p>{n.resumen}</p>
+                <a class="leer" href={`/noticias/${n.slug}`}>Leer noticia<span class="sr-only">: {n.titulo}</span></a>
+              </div>
+            </li>
+          ))}
+        </ul>
+      ) : <p role="status">Aún no hay noticias publicadas.</p>}
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .noticia { overflow: hidden; padding: 0; }
+  .noticia img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .noticia > div { padding: 24px; }
+  .noticia h2 { margin: 8px 0; }
+  .noticia h2 a:hover, .leer:hover { text-decoration: underline; }
+  .leer { display: inline-block; margin-top: 16px; font-weight: 700; color: var(--fpf-texto-marca); }
+  @media (max-width: 720px) { .lista { grid-template-columns: 1fr; } }
+</style>

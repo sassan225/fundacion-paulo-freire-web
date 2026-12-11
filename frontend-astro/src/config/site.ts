@@ -23,6 +23,7 @@ export const FOOTER_NAV = [
   { label: 'Proyectos', href: '/proyectos' },
   { label: 'Aliados y convenios', href: '/aliados' },
   { label: 'Transparencia', href: '/transparencia' },
+  { label: 'Noticias', href: '/noticias' },
 ];
 
 // TODO(backend): las rutas de Participa aún no existen como páginas en el diseño.
@@ -31,13 +32,10 @@ export const FOOTER_PARTICIPA = [
   { label: 'Voluntariado', href: '/contacto' },
   { label: 'Donaciones', href: '/contacto' },
   { label: 'Alianzas institucionales', href: '/contacto' },
-  { label: 'Noticias', href: '#' },
+  { label: 'Noticias', href: '/noticias' },
 ];
 
-/**
- * TODO(backend): configuracion-sitio no tiene campos para redes sociales ni horario.
- * Hasta que existan, estos valores quedan aquí. Reemplazar por las URLs reales.
- */
+/** Respaldo visual si todavía no se cargaron redes sociales reales en el CMS. */
 export const SOCIAL = {
   facebook: '#',
   instagram: '#',

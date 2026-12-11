@@ -5,14 +5,14 @@ import Icon from '../components/ui/Icon.astro';
 import Button from '../components/ui/Button.astro';
 import { getSitio } from '../lib/api/sitio';
 import { MOTIVOS, MOTIVOS_SELECT } from '../data/estatico';
-import { HORARIO } from '../config/site';
 const sitio = await getSitio();
-const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || '';
+const strapiPublico = (import.meta.env.PUBLIC_STRAPI_URL || '').replace(/\/+$/, '');
+const endpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT || (strapiPublico ? `${strapiPublico}/api/mensajes-contacto` : '');
 const info = [
   { ic: 'telefono', k: 'Teléfono / WhatsApp', v: sitio.telefono },
   { ic: 'correo', k: 'Correo electrónico', v: sitio.correo },
   { ic: 'ubicacion', k: 'Sede central', v: sitio.sedeCentral },
-  { ic: 'calendario', k: 'Horario de atención', v: HORARIO },
+  { ic: 'calendario', k: 'Horario de atención', v: sitio.horarioAtencion },
 ] as const;
 ---
 <BaseLayout title="Contacto" activo="contacto">
@@ -98,10 +98,22 @@ const info = [
       err('e-priv', ok, ok.checked ? '' : 'Debes aceptar la política de privacidad para enviar tu mensaje');
       if (primero) { (primero as HTMLElement).focus(); estado.textContent = ''; return; }
       const endpoint = form.dataset.endpoint;
-      if (!endpoint) { estado.textContent = 'Formulario válido. El envío se activará cuando el backend tenga el endpoint de contacto.'; return; }
+      if (!endpoint) { estado.textContent = 'Formulario válido, pero falta configurar la URL pública de Strapi para activar el envío.'; return; }
       try {
-        const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(f)) });
-        if (!r.ok) throw new Error(String(r.status));
+        const motivosEnum: Record<string, string> = { Voluntariado: 'voluntariado', Donaciones: 'donaciones', Alianzas: 'alianzas' };
+        const r = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ data: {
+            nombre,
+            correo,
+            telefono: String(f.get('telefono') || '').trim(),
+            motivo: motivosEnum[String(f.get('motivo') || '')],
+            mensaje,
+            acepto_privacidad: ok.checked,
+          } }),
+        });
+        if (!r.ok) throw new Error('server');
         estado.textContent = 'Gracias, recibimos tu mensaje. Te responderemos en un máximo de 3 días hábiles.';
         form.reset();
       } catch { estado.textContent = 'No pudimos enviar tu mensaje. Inténtalo de nuevo o escríbenos por correo.'; }

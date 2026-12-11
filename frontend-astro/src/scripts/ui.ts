@@ -57,19 +57,3 @@ closeBtn?.addEventListener('click', () => toggleMenu(false));
 menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => toggleMenu(false)));
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu && !menu.hidden) toggleMenu(false); });
 window.matchMedia('(min-width: 1101px)').addEventListener('change', (m) => { if (m.matches) toggleMenu(false); });
-
-/* Boletín (sin endpoint todavía: solo valida) */
-document.querySelectorAll<HTMLFormElement>('[data-newsletter]').forEach((form) => {
-  const msg = document.querySelector<HTMLElement>('[data-newsletter-msg]');
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const input = form.querySelector<HTMLInputElement>('input[type=email]')!;
-    if (!input.value || !input.checkValidity()) {
-      if (msg) msg.textContent = 'Escribe un correo válido, por ejemplo tu@correo.com.';
-      input.focus();
-      return;
-    }
-    // TODO(backend): enviar a la API de suscripción cuando exista.
-    if (msg) msg.textContent = 'Gracias. La suscripción se activará cuando el boletín esté conectado.';
-  });
-});

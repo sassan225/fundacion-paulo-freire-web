@@ -1,6 +1,7 @@
 import { safe, strapiList } from '../strapi';
 import type { EstadoProyecto, Proyecto, ProyectoRaw } from '../types';
 import { PROYECTOS_RESPALDO } from '../../data/respaldo';
+import { mediaToImagen } from '../media';
 
 const ETIQUETA: Record<EstadoProyecto, string> = {
   en_ejecucion: 'En ejecución',
@@ -25,6 +26,8 @@ function mapear(r: ProyectoRaw): Proyecto {
     estadoEtiqueta: r.estado ? ETIQUETA[r.estado] : '',
     aliado: r.entidad_aliada ?? '',
     esReciente: r.anio_inicio != null && r.anio_inicio >= anio - VENTANA_RECIENTE,
+    imagen: mediaToImagen(r.imagen_destacada, r.nombre),
+    programas: (r.programas ?? []).map((p) => p.nombre),
   };
 }
 

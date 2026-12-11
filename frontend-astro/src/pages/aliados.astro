@@ -5,9 +5,12 @@ import CtaBanner from '../components/layout/CtaBanner.astro';
 import Icon from '../components/ui/Icon.astro';
 import Chip from '../components/ui/Chip.astro';
 import AliadoCard from '../components/cards/AliadoCard.astro';
-import { ALIADOS, FINANCIADORES, MUNICIPIOS } from '../data/estatico';
-// TODO(backend): reemplazar ALIADOS/FINANCIADORES por la colección "aliado" cuando exista.
-const filtros = ['Todos', 'La Paz', 'El Alto', 'Coroico'];
+import { MUNICIPIOS } from '../data/estatico';
+import { getAliados } from '../lib/api/aliados';
+import { getFinanciadores } from '../lib/api/financiadores';
+const [aliados, financiadores] = await Promise.all([getAliados(), getFinanciadores()]);
+const vigentes = aliados.filter((a) => a.vigente);
+const filtros = ['Todos', 'La Paz', 'El Alto', 'Coroico', 'Copacabana'];
 ---
 <BaseLayout title="Aliados y convenios" activo="aliados">
   <PageHero title="Caminamos en red" trail="Aliados y convenios" text="Convenios interinstitucionales que articulan esfuerzos, conocimientos y recursos para profundizar nuestro impacto en la ciudadanía activa y la inclusión social." />
@@ -17,14 +20,14 @@ const filtros = ['Todos', 'La Paz', 'El Alto', 'Coroico'];
       <div class="top">
         <div>
           <p class="manuscrita">convenios vigentes</p>
-          <h2 class="h2">{ALIADOS.length} organizaciones aliadas</h2>
+          <h2 class="h2">{vigentes.length} organizaciones aliadas</h2>
           <p class="cuerpo-l top__p">Sedes donde acompañamos a niñas, niños, jóvenes y familias junto a nuestro voluntariado.</p>
         </div>
         <div class="seg" role="group" aria-label="Filtrar por municipio">
           {filtros.map((f, i) => <button type="button" data-municipio={f} aria-pressed={i === 0 ? 'true' : 'false'}>{f}</button>)}
         </div>
       </div>
-      <ul class="rej">{ALIADOS.map((a) => <AliadoCard aliado={a} />)}</ul>
+      <ul class="rej">{vigentes.map((a) => <AliadoCard aliado={a} />)}</ul>
     </div>
   </section>
 
@@ -47,7 +50,7 @@ const filtros = ['Todos', 'La Paz', 'El Alto', 'Coroico'];
   <section class="section section--pagina conf">
     <div class="container">
       <h2 class="h3 conf__t">Han confiado en nuestro trabajo</h2>
-      <ul class="conf__l">{FINANCIADORES.map((f) => <li><Chip color={f.color}>{f.nombre}</Chip></li>)}</ul>
+      <ul class="conf__l">{financiadores.map((f) => <li><Chip color={f.color}>{f.nombre}</Chip></li>)}</ul>
     </div>
   </section>
 

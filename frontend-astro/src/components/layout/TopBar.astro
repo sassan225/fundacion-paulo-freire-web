@@ -1,6 +1,5 @@
 ---
 import Icon from '../ui/Icon.astro';
-import { SOCIAL } from '../../config/site';
 import type { DatosSitio } from '../../lib/types';
 interface Props { sitio: DatosSitio }
 const { sitio } = Astro.props;
@@ -24,8 +23,8 @@ const { sitio } = Astro.props;
       </button>
       <span class="topbar__sep" aria-hidden="true"></span>
       <ul class="topbar__social">
-        <li><a href={SOCIAL.facebook} aria-label="Facebook de la Fundación"><Icon name="facebook" size={16} /></a></li>
-        <li><a href={SOCIAL.instagram} aria-label="Instagram de la Fundación"><Icon name="instagram" size={16} /></a></li>
+        <li><a href={sitio.facebookUrl} aria-label="Facebook de la Fundación"><Icon name="facebook" size={16} /></a></li>
+        <li><a href={sitio.instagramUrl} aria-label="Instagram de la Fundación"><Icon name="instagram" size={16} /></a></li>
       </ul>
     </div>
   </div>

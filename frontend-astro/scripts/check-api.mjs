@@ -1,16 +1,8 @@
 /**
- * Verifica que Strapi responde en cada endpoint que usa el frontend y muestra
- * los campos reales, para detectar diferencias con los tipos del proyecto.
- * Uso:  npm run check:api   (lee STRAPI_URL y STRAPI_API_TOKEN de .env)
+ * Verifica solo endpoints GET de contenido público.
+ * Lee STRAPI_URL / STRAPI_API_TOKEN exclusivamente del entorno del proceso;
+ * nunca abre .env. No envía formularios ni modifica registros.
  */
-import { readFileSync, existsSync } from 'node:fs';
-
-if (existsSync('.env')) {
-  for (const l of readFileSync('.env', 'utf8').split(/\r?\n/)) {
-    const m = l.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
-    if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^["']|["']$/g, '');
-  }
-}
 const BASE = (process.env.STRAPI_URL || 'http://localhost:1337').replace(/\/+$/, '');
 const TOKEN = process.env.STRAPI_API_TOKEN || '';
 const RUTAS = [
@@ -19,20 +11,40 @@ const RUTAS = [
   '/api/items-institucionales?populate=*',
   '/api/proyectos?populate=*',
   '/api/configuracion-sitio?populate=*',
+  '/api/aliados?populate=*&sort=orden',
+  '/api/documentos?populate=*&sort=anio:desc',
+  '/api/financiadores?populate=*&sort=orden',
+  '/api/imagenes?populate=*&sort=orden:asc',
+  '/api/noticias?populate=*&sort=fecha_publicacion:desc',
 ];
-console.log(`Strapi: ${BASE}\n`);
+
+console.log(`Comprobando ${RUTAS.length} endpoints públicos de lectura de Strapi (sin leer .env ni escribir datos).\n`);
 let fallos = 0;
-for (const r of RUTAS) {
+for (const ruta of RUTAS) {
   try {
-    const res = await fetch(BASE + r, { headers: TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {} });
-    if (!res.ok) { fallos++; console.log(`✗ ${r}\n   HTTP ${res.status}${res.status === 403 ? ' → activa find/findOne en Roles > Public (o usa STRAPI_API_TOKEN)' : ''}\n`); continue; }
-    const j = await res.json();
-    const d = Array.isArray(j.data) ? j.data : j.data ? [j.data] : [];
-    console.log(`✓ ${r}  → ${d.length} registro(s)`);
-    if (d[0]) console.log('   campos:', Object.keys(d[0]).join(', '));
-    if (r.includes('seccion-institucionales')) console.log('   slugs:', d.map((x) => x.slug).join(', ') || '(ninguno)');
-    if (!d.length) console.log('   (vacío: ¿están publicados los registros? Strapi guarda borradores por defecto)');
-    console.log('');
-  } catch (e) { fallos++; console.log(`✗ ${r}\n   ${e.message}\n`); }
+    const response = await fetch(`${BASE}${ruta}`, {
+      headers: { Accept: 'application/json', ...(TOKEN ? { Authorization: `Bearer ${TOKEN}` } : {}) },
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!response.ok) {
+      fallos++;
+      const permiso = response.status === 403 ? ' (revisa find/findOne del rol Public o configura un token de solo lectura)' : '';
+      console.log(`✗ ${ruta} — HTTP ${response.status}${permiso}`);
+      continue;
+    }
+    const json = await response.json();
+    const data = Array.isArray(json?.data) ? json.data : json?.data ? [json.data] : [];
+    const total = json?.meta?.pagination?.total ?? data.length;
+    console.log(`✓ ${ruta} — HTTP ${response.status}, ${total} registro(s) visible(s)`);
+  } catch (error) {
+    fallos++;
+    const code = error?.cause?.code || error?.code;
+    const timeout = error?.name === 'TimeoutError' || error?.name === 'AbortError';
+    const mensaje = timeout ? 'tiempo de espera agotado'
+      : code ? 'no fue posible conectar con Strapi'
+        : 'la respuesta de Strapi no es JSON válido';
+    console.log(`✗ ${ruta} — ${mensaje}`);
+  }
 }
-process.exit(fallos ? 1 : 0);
+console.log(`\nResultado: ${RUTAS.length - fallos}/${RUTAS.length} endpoints respondieron correctamente.`);
+if (fallos) process.exitCode = 1;
