@@ -67,8 +67,9 @@ const historico = proyectos.filter((p) => !p.esReciente);
 </BaseLayout>
 
 <script>
-  const root = document.querySelector('[data-lista]');
-  if (root) {
+  function iniciar() {
+    const root = document.querySelector('[data-lista]');
+    if (!root) return;
     const input = root.querySelector<HTMLInputElement>('[data-buscar]')!;
     const botones = [...root.querySelectorAll<HTMLButtonElement>('[data-filtro]')];
     const grupos = [...root.querySelectorAll<HTMLElement>('[data-grupo]')];
@@ -98,6 +99,8 @@ const historico = proyectos.filter((p) => !p.esReciente);
       aplicar();
     }));
   }
+  iniciar();
+  document.addEventListener('contenido-actualizado', iniciar);
 </script>
 
 <style>

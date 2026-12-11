@@ -28,7 +28,8 @@ export class StrapiError extends Error {
   }
 }
 
-const CACHE_MS = 15_000; // evita repetir la misma consulta en cada página durante el build
+const CACHE_MS = 1_000; // solo junta consultas repetidas de una misma página; más tiempo = los cambios no se ven al instante
+const AVISO_MS = 15_000; // cada cuánto se repite el aviso amarillo en consola
 const cache = new Map<string, { t: number; p: Promise<unknown> }>();
 
 /** GET a una ruta de Strapi. `path` incluye la query: "/api/programas?populate=*&sort=orden". */
@@ -108,7 +109,7 @@ export async function safe<T>(label: string, fn: () => Promise<T>): Promise<T | 
   } catch (err) {
     if (STRICT) throw err;
     const msg = err instanceof Error ? err.message : String(err);
-    if (Date.now() - (avisados.get(label) ?? 0) > CACHE_MS) {
+    if (Date.now() - (avisados.get(label) ?? 0) > AVISO_MS) {
       avisados.set(label, Date.now());
       console.warn(`\x1b[33m[strapi] ${label}: ${msg}\n         → se usa contenido de respaldo del prototipo.\x1b[0m`);
     }

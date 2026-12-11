@@ -54,5 +54,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
     <Footer sitio={sitio} />
     <StickyCta />
     <script src="../scripts/ui.ts"></script>
+
+    <script is:inline src="/tiempo-real.js" data-strapi={import.meta.env.PUBLIC_STRAPI_URL || 'http://localhost:1337'}></script>
   </body>
 </html>

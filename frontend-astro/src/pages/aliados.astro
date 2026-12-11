@@ -58,8 +58,9 @@ const filtros = ['Todos', 'La Paz', 'El Alto', 'Coroico', 'Copacabana'];
 </BaseLayout>
 
 <script>
-  const root = document.querySelector('[data-aliados]');
-  if (root) {
+  function iniciar() {
+    const root = document.querySelector('[data-aliados]');
+    if (!root) return;
     const botones = [...root.querySelectorAll<HTMLButtonElement>('[data-municipio]')];
     const cards = [...root.querySelectorAll<HTMLElement>('li[data-municipio]')];
     botones.forEach((b) => b.addEventListener('click', () => {
@@ -68,6 +69,8 @@ const filtros = ['Todos', 'La Paz', 'El Alto', 'Coroico', 'Copacabana'];
       cards.forEach((c) => { c.hidden = m !== 'Todos' && c.dataset.municipio !== m; });
     }));
   }
+  iniciar();
+  document.addEventListener('contenido-actualizado', iniciar);
 </script>
 
 <style>
