@@ -1,0 +1,48 @@
+---
+interface Item { id: string | number; name: string; logo: string }
+interface Props { items: Item[]; label: string }
+const { items, label } = Astro.props;
+const duration = `${Math.max(20, items.length * 3.5)}s`;
+---
+<div class="marquee" data-marquee style={`--marquee-duration: ${duration}`}>
+  <div class="marquee__viewport" role="region" aria-label={label}>
+    <ul role="list" class="marquee__track">
+      {items.map((item) => (
+        <li class="marquee__item" title={item.name}>
+          <img src={item.logo} alt={`Logo de ${item.name}`} loading="lazy" />
+          <span>{item.name}</span>
+        </li>
+      ))}
+    </ul>
+    <ul role="list" class="marquee__track" aria-hidden="true">
+      {items.map((item) => (
+        <li class="marquee__item" title={item.name}>
+          <img src={item.logo} alt="" loading="lazy" />
+          <span>{item.name}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <button type="button" class="marquee__toggle" data-marquee-toggle aria-pressed="false">
+    <span aria-hidden="true" data-marquee-icon>Ⅱ</span>
+    <span data-marquee-label>Pausar movimiento</span>
+  </button>
+</div>
+
+<script>
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const button = target.closest<HTMLButtonElement>('[data-marquee-toggle]');
+    const marquee = button?.closest<HTMLElement>('[data-marquee]');
+    if (!button || !marquee) return;
+
+    const paused = marquee.dataset.paused !== 'true';
+    marquee.dataset.paused = String(paused);
+    button.setAttribute('aria-pressed', String(paused));
+    const icon = button.querySelector<HTMLElement>('[data-marquee-icon]');
+    const label = button.querySelector<HTMLElement>('[data-marquee-label]');
+    if (icon) icon.textContent = paused ? '▶' : 'Ⅱ';
+    if (label) label.textContent = paused ? 'Reanudar movimiento' : 'Pausar movimiento';
+  });
+</script>

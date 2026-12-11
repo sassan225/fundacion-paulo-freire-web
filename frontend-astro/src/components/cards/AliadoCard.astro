@@ -4,7 +4,7 @@ import type { Aliado } from '../../data/estatico';
 interface Props { aliado: Aliado }
 const { aliado: a } = Astro.props;
 ---
-<li class="ali card" data-municipio={a.municipio}>
+<li class="ali card" data-municipio={a.municipio} data-motion="reveal">
   <div class="ali__logo" style={a.sigla ? `background: var(--hoja-${a.color})` : ''}>
     {a.logo ? <img src={a.logo} alt={`Logo de ${a.nombre}`} loading="lazy" /> : <span class="ali__sigla" aria-hidden="true">{a.sigla}</span>}
   </div>

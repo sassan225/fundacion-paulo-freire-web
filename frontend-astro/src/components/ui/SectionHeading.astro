@@ -11,7 +11,7 @@ interface Props {
 }
 const { eyebrow, title, text, align = 'left', tag: Tag = 'h2', inverted = false, class: cls = '' } = Astro.props;
 ---
-<div class:list={['sh', `sh--${align}`, inverted && 'sh--inv', cls]}>
+<div class:list={['sh', `sh--${align}`, inverted && 'sh--inv', cls]} data-motion="reveal">
   <div class="sh__text">
     {eyebrow && <p class="manuscrita sh__eyebrow">{eyebrow}</p>}
     <Tag class="h2 sh__title">{title}</Tag>

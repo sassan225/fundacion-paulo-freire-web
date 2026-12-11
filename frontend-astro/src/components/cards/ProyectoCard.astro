@@ -7,7 +7,7 @@ const { proyecto: p } = Astro.props;
 const colorEstado: Record<string, ColorHoja> = { en_ejecucion: 'verde', finalizado: 'azul', en_diseno: 'amarillo' };
 const busqueda = `${p.nombre} ${p.localizacion} ${p.aliado} ${p.concepto}`.toLowerCase();
 ---
-<article class="proy card" data-proyecto data-reciente={p.esReciente ? '1' : '0'} data-q={busqueda}>
+<article class="proy card" data-proyecto data-reciente={p.esReciente ? '1' : '0'} data-q={busqueda} data-motion="reveal">
   {p.imagen && <img class="proy__img" src={p.imagen.src} alt={p.imagen.alt} loading="lazy" />}
   <div class="proy__chips">
     <Chip solido color="turquesa">{p.periodo}</Chip>

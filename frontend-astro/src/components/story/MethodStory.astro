@@ -1,0 +1,125 @@
+---
+import Leaf from '../ui/Leaf.astro';
+import type { ColorHoja } from '../../lib/types';
+
+interface Step { titulo: string; descripcion: string }
+interface Props {
+  steps: Step[];
+  quote?: string;
+  quoteAuthor?: string;
+}
+
+const { steps, quote, quoteAuthor } = Astro.props;
+const colors: ColorHoja[] = ['amarillo', 'turquesa', 'rosa'];
+const people = Array.from({ length: 6 }, (_, i) => {
+  const angle = (i / 6) * Math.PI * 2 - Math.PI / 2;
+  return { x: 300 + Math.cos(angle) * 150, y: 300 + Math.sin(angle) * 150, color: colors[(i * 2 + 1) % colors.length] };
+});
+const links = people.flatMap((person, i) => people.slice(i + 1).map((other) => ({ a: person, b: other })));
+const total = steps.length + (quote ? 1 : 0);
+---
+
+<div class="method-story" data-method-story data-scene="0" style={`--story-color: var(--hoja-${colors[0]}); --story-progress:${total ? 1 / total : 1}`}>
+  <div class="method-story__stage" aria-hidden="true">
+    <svg class="method-story__svg" viewBox="0 0 600 600" focusable="false">
+      <defs>
+        <clipPath id="method-story-circle"><circle cx="300" cy="300" r="238" /></clipPath>
+      </defs>
+      <circle cx="300" cy="300" r="238" class="method-story__bg" />
+      <circle cx="300" cy="300" r="268" class="method-story__ring" />
+      <circle cx="300" cy="300" r="284" class="method-story__progress" pathLength="1" />
+
+      <g class="method-story__scene method-story__scene--world">
+        <circle cx="300" cy="310" r="110" class="method-story__draw" pathLength="1" />
+        <ellipse cx="300" cy="310" rx="48" ry="110" class="method-story__draw" pathLength="1" />
+        <ellipse cx="300" cy="310" rx="88" ry="110" class="method-story__draw method-story__draw--late" pathLength="1" />
+        <path d="M190 310 H410" class="method-story__draw" pathLength="1" />
+        <path d="M206 255 Q300 270 394 255" class="method-story__draw method-story__draw--late" pathLength="1" />
+        <path d="M206 365 Q300 350 394 365" class="method-story__draw method-story__draw--late" pathLength="1" />
+        <g class="method-story__sprout">
+          <path d="M300 200 V168" class="method-story__stem" />
+          <path d="M300 172 C318 150 336 150 344 136 C324 132 304 146 300 172Z" fill="var(--hoja-verde)" />
+          <path d="M300 180 C284 160 266 160 258 148 C278 144 296 156 300 180Z" fill="var(--hoja-amarillo)" />
+        </g>
+      </g>
+
+      <g class="method-story__scene method-story__scene--dialogue">
+        {links.map(({ a, b }, i) => (
+          <path d={`M${a.x} ${a.y} L${b.x} ${b.y}`} class="method-story__link" pathLength="1" style={`transition-delay:${i * 14}ms`} />
+        ))}
+        {people.map((person, i) => (
+          <g class="method-story__person" style={`transition-delay:${i * 70}ms; transform-origin:${person.x}px ${person.y}px`}>
+            <circle cx={person.x} cy={person.y - 14} r="15" fill={`var(--hoja-${person.color})`} />
+            <path d={`M${person.x - 24} ${person.y + 28} C${person.x - 24} ${person.y + 4} ${person.x + 24} ${person.y + 4} ${person.x + 24} ${person.y + 28}Z`} fill={`var(--hoja-${person.color})`} />
+          </g>
+        ))}
+        <g class="method-story__bubble" style="transition-delay:650ms">
+          <rect x="250" y="268" width="100" height="56" rx="22" />
+          <path d="M282 322 L276 340 L298 323Z" />
+          <circle cx="278" cy="296" r="6" /><circle cx="300" cy="296" r="6" /><circle cx="322" cy="296" r="6" />
+        </g>
+      </g>
+
+      <g class="method-story__scene method-story__scene--transform" clip-path="url(#method-story-circle)">
+        <image href="/img/ilustracion-manos.jpg" x="62" y="62" width="476" height="476" class="method-story__hands" preserveAspectRatio="xMidYMid meet" />
+      </g>
+    </svg>
+    <p class="method-story__counter"><span data-story-current>01</span> / {String(total).padStart(2, '0')}</p>
+  </div>
+
+  <ol class="method-story__steps">
+    {steps.map((step, i) => (
+      <li class="method-story__step" data-story-step data-index={i} data-active={i === 0 ? '' : undefined}>
+        <p class="method-story__label"><Leaf color={colors[i % colors.length]} width={10} height={24} /> Paso {i + 1}</p>
+        <h3 class="method-story__title">{step.titulo}</h3>
+        {step.descripcion && <p class="method-story__text">{step.descripcion}</p>}
+      </li>
+    ))}
+    {quote && (
+      <li class="method-story__step method-story__step--quote" data-story-step data-index={steps.length}>
+        <figure>
+          <blockquote class="method-story__quote">“{quote}”</blockquote>
+          {quoteAuthor && <figcaption>— {quoteAuthor}</figcaption>}
+        </figure>
+      </li>
+    )}
+  </ol>
+</div>
+
+<script>
+  function initMethodStories() {
+    document.querySelectorAll<HTMLElement>('[data-method-story]').forEach((story) => {
+      if (story.dataset.ready === 'true') return;
+      story.dataset.ready = 'true';
+      const steps = [...story.querySelectorAll<HTMLElement>('[data-story-step]')];
+      const counter = story.querySelector<HTMLElement>('[data-story-current]');
+      const colors = ['amarillo', 'turquesa', 'rosa'];
+      const setActive = (step: HTMLElement) => {
+        const index = Number(step.dataset.index);
+        const quoteIndex = steps.findIndex((item) => item.classList.contains('method-story__step--quote'));
+        const scene = quoteIndex !== -1 && index === quoteIndex
+          ? 3
+          : steps.length <= 1 ? 0 : Math.round((index * 2) / Math.max(1, (quoteIndex === -1 ? steps.length : quoteIndex) - 1));
+        story.dataset.scene = String(scene);
+        story.style.setProperty('--story-color', `var(--hoja-${colors[index % colors.length]})`);
+        story.style.setProperty('--story-progress', String((index + 1) / Math.max(steps.length, 1)));
+        steps.forEach((item) => {
+          if (item === step) item.setAttribute('data-active', '');
+          else item.removeAttribute('data-active');
+        });
+        if (counter) counter.textContent = String(Math.min(index + 1, steps.length)).padStart(2, '0');
+      };
+      if (!('IntersectionObserver' in window)) return;
+      const observer = new IntersectionObserver((entries) => {
+        const active = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => Math.abs(a.boundingClientRect.top - innerHeight * 0.52) - Math.abs(b.boundingClientRect.top - innerHeight * 0.52))[0];
+        if (active) setActive(active.target as HTMLElement);
+      }, { rootMargin: '-42% 0px -42% 0px' });
+      steps.forEach((step) => observer.observe(step));
+    });
+  }
+
+  initMethodStories();
+  document.addEventListener('astro:page-load', initMethodStories);
+</script>

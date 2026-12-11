@@ -4,7 +4,7 @@ import type { ColorHoja } from '../../lib/types';
 interface Props { valor: string; etiqueta: string; etiquetaCorta: string; color: ColorHoja }
 const { valor, etiqueta, etiquetaCorta, color } = Astro.props;
 ---
-<li class="stat card">
+<li class="stat card" data-motion="reveal">
   <Leaf color={color} width={11} height={32} />
   <p class="dato-xl stat__v">{valor}</p>
   <p class="stat__l"><span class="l-lg">{etiqueta}</span><span class="l-sm">{etiquetaCorta}</span></p>

@@ -5,7 +5,7 @@ import type { Imagen } from '../../lib/types';
 interface Props { imagen: Imagen; class?: string; loading?: 'lazy' | 'eager'; sizes?: string; width?: number; height?: number }
 const { imagen, class: cls = '', loading = 'lazy', width, height } = Astro.props;
 ---
-<figure class:list={['foto', cls]}>
+<figure class:list={['foto', cls]} data-motion="photo">
   <img src={imagen.src} alt={imagen.alt} loading={loading} decoding="async" width={width} height={height} />
   {imagen.caption && (
     <figcaption class="foto__cap"><Icon name="imagen" size={16} />{imagen.caption}</figcaption>

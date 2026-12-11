@@ -1,0 +1,272 @@
+/* Movimiento del sitio: todas las animaciones son progresivas y respetan reducir movimiento. */
+:root {
+  --motion-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --motion-header-offset: 112px;
+}
+
+@media (max-width: 720px) {
+  :root { --motion-header-offset: 88px; }
+}
+
+html { scroll-padding-top: var(--motion-header-offset); }
+
+@keyframes motion-target-flash {
+  from { background-color: color-mix(in srgb, var(--hoja-amarillo) 35%, transparent); }
+  to { background-color: transparent; }
+}
+
+.header { view-transition-name: site-header; }
+
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 110;
+  height: 4px;
+  pointer-events: none;
+  transform-origin: left center;
+  scale: 0 1;
+  background: linear-gradient(90deg, var(--hoja-rojo), var(--hoja-naranja), var(--hoja-amarillo), var(--hoja-verde), var(--hoja-turquesa), var(--hoja-azul), var(--hoja-morado), var(--hoja-rosa));
+}
+
+@view-transition { navigation: auto; }
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+::view-transition { pointer-events: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :target > h2,
+  :target h2:first-of-type { animation: motion-target-flash 1.4s var(--motion-ease); border-radius: 8px; }
+
+  .anclas a { transition: background-color 200ms ease, color 200ms ease, outline-color 200ms ease; }
+
+  .marquee__track {
+    animation: motion-marquee var(--marquee-duration, 28s) linear infinite;
+  }
+
+  @supports (animation-timeline: view()) {
+    .scroll-progress {
+      animation: motion-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    .header {
+      animation: motion-header-lift linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 120px;
+    }
+
+    [data-motion~='reveal'] {
+      animation: motion-reveal var(--motion-ease) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+
+    [data-motion~='scale'] {
+      animation: motion-reveal-scale var(--motion-ease) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+
+    [data-motion-stagger] > [data-motion~='reveal']:nth-child(4n + 2) {
+      animation-range: entry 8% entry 90%;
+    }
+
+    [data-motion-stagger] > [data-motion~='reveal']:nth-child(4n + 3) {
+      animation-range: entry 16% entry 100%;
+    }
+
+    [data-motion-stagger] > [data-motion~='reveal']:nth-child(4n + 4) {
+      animation-range: entry 24% cover 30%;
+    }
+
+    .foto[data-motion~='photo'] {
+      view-timeline-name: --motion-photo;
+      animation: motion-photo-in var(--motion-ease) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+
+    .foto[data-motion~='photo'] > img {
+      animation: motion-photo-parallax linear both;
+      animation-timeline: --motion-photo;
+    }
+
+    .prog__fig[data-motion~='swing'] {
+      --motion-from-x: 48px;
+      --motion-from-r: 4deg;
+      animation: motion-swing-in var(--motion-ease) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+
+    .prog--inv .prog__fig[data-motion~='swing'] {
+      --motion-from-x: -48px;
+      --motion-from-r: -4deg;
+    }
+
+    .phero__leaf {
+      --motion-leaf-y: -42px;
+      --motion-leaf-r: 10deg;
+      animation: motion-leaf-rise linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 420px;
+    }
+
+    .phero__leaf:nth-child(odd) {
+      --motion-leaf-y: -64px;
+      --motion-leaf-r: -14deg;
+    }
+
+    .hero__img {
+      animation: motion-art-bloom linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 600px;
+    }
+
+    .hero__orbit {
+      animation: motion-orbit linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 700px;
+    }
+
+    .hero__orbit > :not(.hero__ring) {
+      animation: motion-orbit-upright linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 700px;
+    }
+
+    .hero__txt {
+      animation: motion-hero-text-out linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 520px;
+    }
+
+    .cta[data-motion~='scale'] {
+      view-timeline-name: --motion-cta;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    .cta__img[data-motion~='hands'] {
+      animation: motion-hands-open var(--motion-ease) both;
+      animation-timeline: --motion-cta;
+      animation-range: entry 10% cover 45%;
+    }
+
+    .mapa__fig { view-timeline-name: --motion-territory; }
+
+    .mapa__fig [data-motion~='pin'] {
+      animation: motion-pin-drop var(--motion-ease) both;
+      animation-timeline: --motion-territory;
+      animation-range: entry 20% cover 45%;
+    }
+
+    .mapa__fig [data-motion~='pin']:nth-of-type(3) { animation-range: entry 28% cover 50%; }
+    .mapa__fig [data-motion~='pin']:nth-of-type(4) { animation-range: entry 36% cover 55%; }
+    .mapa__fig [data-motion~='pin']:nth-of-type(5) { animation-range: entry 44% cover 60%; }
+
+  }
+
+  ::view-transition-old(root) { animation: 160ms ease-in both motion-page-out; }
+  ::view-transition-new(root) { animation: 320ms var(--motion-ease) 80ms both motion-page-in; }
+}
+
+.marquee {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+}
+
+.marquee__viewport {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: clamp(28px, 5vw, 64px);
+  width: max-content;
+  padding: 16px 32px 16px 0;
+}
+
+.marquee__item {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: 150px;
+  flex: 0 0 150px;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--fpf-texto-secundario);
+}
+
+.marquee__item img {
+  width: 140px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.marquee__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border: 1px solid var(--fpf-borde-sutil);
+  border-radius: var(--r-pill);
+  background: var(--fpf-fondo-superficie);
+  color: var(--fpf-texto-marca);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.marquee__toggle:hover { border-color: var(--fpf-accion-primaria); }
+
+.marquee:hover .marquee__track,
+.marquee:focus-within .marquee__track,
+.marquee[data-paused='true'] .marquee__track { animation-play-state: paused; }
+
+@keyframes motion-progress { to { scale: 1 1; } }
+@keyframes motion-header-lift { to { box-shadow: 0 6px 24px -12px rgb(46 26 77 / 28%); border-bottom-color: transparent; } }
+@keyframes motion-reveal { from { opacity: 0; translate: 0 32px; scale: 0.97; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes motion-reveal-scale { from { opacity: 0; scale: 0.94; } to { opacity: 1; scale: 1; } }
+@keyframes motion-photo-in { from { opacity: 0; scale: 0.9; rotate: -1.5deg; } to { opacity: 1; scale: 1; rotate: 0deg; } }
+@keyframes motion-photo-parallax { from { scale: 1.14; translate: 0 -5%; } to { scale: 1.14; translate: 0 5%; } }
+@keyframes motion-swing-in { from { opacity: 0; translate: var(--motion-from-x) 24px; rotate: var(--motion-from-r); scale: 0.94; } to { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; } }
+@keyframes motion-leaf-rise { to { translate: 0 var(--motion-leaf-y); rotate: var(--motion-leaf-r); opacity: 0.35; } }
+@keyframes motion-art-bloom { to { scale: 1.08; translate: 0 -24px; } }
+@keyframes motion-orbit { to { rotate: 90deg; } }
+@keyframes motion-orbit-upright { to { rotate: -90deg; } }
+@keyframes motion-hero-text-out { to { opacity: 0.3; translate: 0 -40px; } }
+@keyframes motion-hands-open { from { opacity: 0; rotate: -10deg; scale: 0.8; translate: 0 30px; } to { opacity: 1; rotate: 0deg; scale: 1; translate: 0 0; } }
+@keyframes motion-pin-drop { from { opacity: 0; translate: 0 -40px; scale: 0.8; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes motion-page-out { to { opacity: 0; translate: 0 -12px; } }
+@keyframes motion-page-in { from { opacity: 0; translate: 0 20px; } }
+@keyframes motion-marquee { to { transform: translateX(-100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress { display: none; }
+  .marquee__viewport { mask-image: none; }
+  .marquee__track { animation: none !important; flex-wrap: wrap; justify-content: center; width: 100%; padding-inline: var(--gutter); row-gap: 20px; }
+  .marquee__track[aria-hidden='true'],
+  .marquee__toggle { display: none; }
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
+}
+
+@media (max-width: 600px) {
+  .marquee__track { gap: 24px; padding-inline-end: 24px; }
+  .marquee__item { width: 128px; flex-basis: 128px; }
+  .marquee__item img { width: 120px; }
+}
