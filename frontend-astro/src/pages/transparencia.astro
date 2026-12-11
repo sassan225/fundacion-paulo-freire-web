@@ -61,8 +61,9 @@ const anios = [...new Set(documentos.map((d) => d.anio).filter((a): a is number 
 </BaseLayout>
 
 <script>
-  const root = document.querySelector('[data-docs]');
-  if (root) {
+  function iniciar() {
+    const root = document.querySelector('[data-docs]');
+    if (!root) return;
     const q = root.querySelector<HTMLInputElement>('[data-buscar]')!;
     const anio = root.querySelector<HTMLSelectElement>('[data-anio]')!;
     const cats = [...root.querySelectorAll<HTMLButtonElement>('[data-cat]')];
@@ -95,6 +96,8 @@ const anios = [...new Set(documentos.map((d) => d.anio).filter((a): a is number 
       aplicar();
     }));
   }
+  iniciar();
+  document.addEventListener('contenido-actualizado', iniciar);
 </script>
 
 <style>
