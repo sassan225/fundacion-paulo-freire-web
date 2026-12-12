@@ -79,8 +79,8 @@ const filtros = ['Todos', 'La Paz', 'El Alto', 'Coroico', 'Copacabana'];
   .seg { display: inline-flex; padding: 4px; background: var(--fpf-fondo-suave); border-radius: var(--r-pill); flex: none; }
   .seg button { height: 40px; padding: 0 20px; border: 0; border-radius: var(--r-pill); background: transparent; font-weight: 700; font-size: 0.9375rem; }
   .seg button[aria-pressed='true'] { background: var(--fpf-fondo-superficie); color: var(--fpf-texto-marca); box-shadow: var(--elev-1); }
-  .rej { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; align-items: start; }
-  .mapa { display: grid; grid-template-columns: 400px 1fr; gap: 64px; align-items: center; }
+  .rej { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  .mapa { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 64px; align-items: center; }
   .mapa__t { margin: 4px 0 16px; max-width: 340px; }
   .mapa__p { color: var(--fpf-texto-secundario); max-width: 400px; }
   .mapa__fig { position: relative; height: 420px; border-radius: var(--r-xl); background: linear-gradient(120deg, var(--morado-50), var(--manos-100)); overflow: hidden; }
@@ -90,13 +90,15 @@ const filtros = ['Todos', 'La Paz', 'El Alto', 'Coroico', 'Copacabana'];
   .conf { padding-block: 64px; }
   .conf__t { margin-bottom: 20px; font-weight: 700; font-size: 1.5rem; }
   .conf__l { display: flex; flex-wrap: wrap; gap: 8px; }
+  .conf__l li { max-width: 100%; }
+  .conf__l :global(.chip) { max-width: 100%; white-space: normal; }
   @media (max-width: 1100px) {
-    .rej { grid-template-columns: repeat(2, 1fr); }
+    .rej { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .top { flex-direction: column; align-items: flex-start; }
-    .mapa { grid-template-columns: 1fr; gap: 32px; }
+    .mapa { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   }
   @media (max-width: 720px) {
-    .rej { grid-template-columns: 1fr; }
+    .rej { grid-template-columns: minmax(0, 1fr); }
     .seg { overflow-x: auto; max-width: 100%; }
     .seg button { padding: 0 14px; }
   }

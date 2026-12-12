@@ -33,5 +33,5 @@ const noticias = await getNoticias();
   .noticia h2 { margin: 8px 0; }
   .noticia h2 a:hover, .leer:hover { text-decoration: underline; }
   .leer { display: inline-block; margin-top: 16px; font-weight: 700; color: var(--fpf-texto-marca); }
-  @media (max-width: 720px) { .lista { grid-template-columns: 1fr; } }
+  @media (max-width: 720px) { .lista { grid-template-columns: minmax(0, 1fr); } }
 </style>
