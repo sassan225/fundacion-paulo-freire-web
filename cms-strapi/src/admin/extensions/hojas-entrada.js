@@ -1,4 +1,4 @@
-// Detecta en qué pantalla está el panel y pone las hojas de colores en la entrada.
+// Hojas de colores que flotan de fondo en la pantalla de entrada.
 
 // Cada hoja: color, posición (% de la pantalla), tamaño, giro y duración del movimiento.
 const hojas = [
@@ -11,19 +11,6 @@ const hojas = [
   { color: '#2c4fa3', x: 94, y: 80, tamano: 32, giro: '-20deg', duracion: '6s' },
   { color: '#6e3fb0', x: 24, y: 90, tamano: 24, giro: '10deg', duracion: '8s' },
 ];
-
-// ¿La ruta es de la pantalla de entrada? (/admin/auth/login, /admin/auth/forgot-password...)
-export function esPaginaDeEntrada(ruta) {
-  return /\/auth(\/|$)/.test(ruta);
-}
-
-// Guarda en <html> si estamos en la entrada o dentro del panel. Los estilos lo usan.
-function marcarPaginaActual() {
-  const pagina = esPaginaDeEntrada(window.location.pathname) ? 'entrada' : 'panel';
-  if (document.documentElement.dataset.fpfPagina !== pagina) {
-    document.documentElement.dataset.fpfPagina = pagina;
-  }
-}
 
 export function montarHojasDeEntrada() {
   if (document.querySelector('.fpf-hojas')) return; // ya estaban
@@ -39,9 +26,4 @@ export function montarHojasDeEntrada() {
     contenedor.appendChild(elemento);
   });
   document.body.appendChild(contenedor);
-
-  // El panel cambia de pantalla sin recargar, así que revisamos la ruta cada rato.
-  marcarPaginaActual();
-  window.addEventListener('popstate', marcarPaginaActual);
-  window.setInterval(marcarPaginaActual, 400);
 }

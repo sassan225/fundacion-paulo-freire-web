@@ -1,12 +1,17 @@
-// Botón "¿Cómo se usa?" con los pasos para cambiar la página, escritos fácil.
+// Botón "¿Cómo se usa?": abre un panel con la ayuda de la sección donde estás
+// y los pasos para cambiar algo. También lleva el botón de modo claro / oscuro.
 
-// Colores de las hojas del logo, uno por paso.
+import { buscarAyudaDeLaRuta } from './secciones-ayuda.js';
+import { alCambiar } from './vigilante-panel.js';
+import { montarBotonDeModo } from './modo-visual.js';
+
+// Los pasos de siempre. Cada uno lleva el color de una hoja del logo.
 const pasos = [
-  { color: '#f27a1a', titulo: 'Elige qué quieres cambiar', texto: 'En el menú de la izquierda toca «Contenido». Luego toca el tema: Programas, Proyectos, Aliados…' },
+  { color: '#f27a1a', titulo: 'Elige qué quieres cambiar', texto: 'En el menú de la izquierda toca "Contenido". Luego toca el tema: Programas, Proyectos, Aliados…' },
   { color: '#16a2b3', titulo: 'Abre el elemento', texto: 'Toca el que quieres cambiar. Si quieres uno nuevo, usa el botón morado de arriba a la derecha.' },
-  { color: '#d6408a', titulo: 'Escribe y guarda', texto: 'Cambia el texto y toca «Guardar». Todavía nadie lo ve en la página.' },
-  { color: '#3fa45b', titulo: 'Toca «Publicar»', texto: 'Con este botón el cambio sale en la página. Tarda unos segundos en verse.' },
-  { color: '#6e3fb0', titulo: 'Fotos y PDF', texto: 'Entra a «Archivos y fotos» y sube tu archivo. Después elígelo en el campo que corresponde.' },
+  { color: '#d6408a', titulo: 'Escribe y guarda', texto: 'Cambia el texto y toca "Guardar". Todavía nadie lo ve en la página.' },
+  { color: '#3fa45b', titulo: 'Toca "Publicar"', texto: 'Con este botón el cambio sale en la página. Tarda unos segundos en verse.' },
+  { color: '#6e3fb0', titulo: 'Fotos y PDF', texto: 'Entra a "Archivos y fotos" y sube tu archivo. Después elígelo en el campo que corresponde.' },
 ];
 
 // Crea una etiqueta con clase y texto (así evitamos escribir HTML a mano).
@@ -18,9 +23,12 @@ function crear(etiqueta, clase, texto) {
 }
 
 export function montarAyudaGuiada() {
-  if (document.querySelector('.fpf-ayuda__boton')) return; // ya estaba
+  if (document.querySelector('.fpf-flotante')) return; // ya estaba
 
-  // --- Botón flotante ---
+  // --- Contenedor de abajo a la derecha: botón de modo + botón de ayuda ---
+  const flotante = crear('div', 'fpf-flotante');
+  montarBotonDeModo(flotante);
+
   const boton = crear('button', 'fpf-ayuda__boton');
   boton.type = 'button';
   boton.setAttribute('aria-expanded', 'false');
@@ -28,8 +36,9 @@ export function montarAyudaGuiada() {
   const signo = crear('span', 'fpf-ayuda__signo', '?'); // cambia a × cuando el panel está abierto
   signo.setAttribute('aria-hidden', 'true');
   boton.append(signo, crear('span', '', '¿Cómo se usa?'));
+  flotante.appendChild(boton);
 
-  // --- Panel con los pasos ---
+  // --- Panel ---
   const panel = crear('div', 'fpf-ayuda__panel');
   panel.id = 'fpf-ayuda-panel';
   panel.setAttribute('role', 'dialog');
@@ -37,26 +46,53 @@ export function montarAyudaGuiada() {
   panel.dataset.abierto = 'false';
 
   const cabeza = crear('div', 'fpf-ayuda__cabeza');
-  const titulo = crear('h2', 'fpf-ayuda__titulo', 'Así se cambia la página');
+  const titulo = crear('h2', 'fpf-ayuda__titulo', 'Ayuda');
   titulo.id = 'fpf-ayuda-titulo';
   cabeza.append(crear('p', 'fpf-ayuda__mano', 'paso a paso'), titulo);
 
+  // Zona que cambia según la pantalla (para qué sirve, qué puedes hacer)
+  const zonaSeccion = crear('div', 'fpf-ayuda__seccion');
+
+  const subtitulo = crear('h3', 'fpf-ayuda__subtitulo', 'Cómo cambiar algo, paso a paso');
   const lista = crear('ol', 'fpf-ayuda__pasos');
   pasos.forEach((paso, i) => {
     const item = crear('li', 'fpf-ayuda__paso');
     item.style.cssText = `--c:${paso.color};--n:${i}`;
     const textos = crear('div');
-    textos.append(crear('h3', '', paso.titulo), crear('p', '', paso.texto));
+    textos.append(crear('h4', '', paso.titulo), crear('p', '', paso.texto));
     item.append(crear('span', 'fpf-ayuda__numero', String(i + 1)), textos);
     lista.appendChild(item);
   });
 
-  const aviso = crear('p', 'fpf-ayuda__aviso', 'Tranquilo: si te equivocas no pasa nada. Nada se ve en la página hasta que toques «Publicar».');
+  const aviso = crear('p', 'fpf-ayuda__aviso', 'Tranquilo: si te equivocas no pasa nada. Nada se ve en la página hasta que toques "Publicar".');
   const cerrar = crear('button', 'fpf-ayuda__cerrar', 'Entendido');
   cerrar.type = 'button';
 
-  panel.append(crear('div', 'fpf-ayuda__franja'), cabeza, lista, aviso, cerrar);
-  document.body.append(panel, boton);
+  panel.append(crear('div', 'fpf-ayuda__franja'), cabeza, zonaSeccion, subtitulo, lista, aviso, cerrar);
+  document.body.append(panel, flotante);
+
+  // --- Ayuda de la sección actual ---
+  function pintarSeccion(ruta) {
+    const ayuda = buscarAyudaDeLaRuta(ruta);
+    zonaSeccion.replaceChildren();
+
+    zonaSeccion.appendChild(crear('p', 'fpf-ayuda__donde', 'Estás en'));
+    zonaSeccion.appendChild(crear('h3', 'fpf-ayuda__nombre', ayuda.nombre));
+    zonaSeccion.appendChild(crear('p', 'fpf-ayuda__sirve', ayuda.sirve));
+
+    zonaSeccion.appendChild(crear('h4', 'fpf-ayuda__etiqueta', 'Aquí puedes'));
+    const puedes = crear('ul', 'fpf-ayuda__puedes');
+    ayuda.puedes.forEach((accion) => puedes.appendChild(crear('li', '', accion)));
+    zonaSeccion.appendChild(puedes);
+
+    if (ayuda.seVe) {
+      const dondeSeVe = crear('p', 'fpf-ayuda__sevee');
+      dondeSeVe.append(crear('strong', '', 'Dónde se ve: '), document.createTextNode(ayuda.seVe));
+      zonaSeccion.appendChild(dondeSeVe);
+    }
+  }
+  alCambiar(({ ruta }) => pintarSeccion(ruta));
+  pintarSeccion(window.location.pathname);
 
   // --- Abrir y cerrar ---
   function cambiarPanel(abrir) {
@@ -77,7 +113,7 @@ export function montarAyudaGuiada() {
 
   // Tocar fuera del panel también lo cierra
   document.addEventListener('click', (evento) => {
-    const tocoAfuera = !panel.contains(evento.target) && !boton.contains(evento.target);
+    const tocoAfuera = !panel.contains(evento.target) && !flotante.contains(evento.target);
     if (panel.dataset.abierto === 'true' && tocoAfuera) {
       panel.dataset.abierto = 'false';
       boton.setAttribute('aria-expanded', 'false');
