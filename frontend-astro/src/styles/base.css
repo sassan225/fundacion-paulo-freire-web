@@ -350,3 +350,31 @@ button {
     padding-bottom: 72px;
   }
 }
+
+/* ---------- Robustez responsive ---------- */
+/* Evita que palabras largas o enlaces desborden su contenedor en pantallas angostas o con texto ampliado. */
+h1,
+h2,
+h3,
+h4,
+p,
+li,
+dd,
+blockquote {
+  overflow-wrap: anywhere;
+}
+
+/* En móvil, los títulos largos se dividen con guion en vez de salirse de la pantalla. */
+@media (max-width: 720px) {
+  h1,
+  h2,
+  h3,
+  h4 {
+    hyphens: auto;
+  }
+}
+
+/* Red de seguridad: los adornos decorativos nunca generan scroll horizontal (clip no rompe el header sticky). */
+body {
+  overflow-x: clip;
+}
