@@ -35,7 +35,8 @@ export function montarAyudaGuiada() {
   boton.setAttribute('aria-controls', 'fpf-ayuda-panel');
   const signo = crear('span', 'fpf-ayuda__signo', '?'); // cambia a × cuando el panel está abierto
   signo.setAttribute('aria-hidden', 'true');
-  boton.append(signo, crear('span', '', '¿Cómo se usa?'));
+  boton.append(signo, crear('span', 'fpf-ayuda__texto', '¿Cómo se usa?'));
+  boton.title = '¿Cómo se usa?';
   flotante.appendChild(boton);
 
   // --- Panel ---
