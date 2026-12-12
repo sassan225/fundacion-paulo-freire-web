@@ -95,11 +95,32 @@ function esconderRecorridoGuiado(raiz) {
   });
 }
 
+// Pinta cada botón según lo que hace: guardar, publicar, borrar, crear…
+const TIPOS_DE_BOTON = [
+  ['borrar', /^(eliminar|borrar|quitar|descartar cambios|eliminar entrada)/i],
+  ['despublicar', /^(despublicar|cancelar la publicación)/i],
+  ['publicar', /^(publicar|volver a publicar|publicar cambios)/i],
+  ['guardar', /^(guardar|confirmar|aceptar|actualizar)/i],
+  ['crear', /^(crear|nuevo|nueva|subir)/i],
+  ['cancelar', /^(cancelar|cerrar|volver)/i],
+];
+function marcarBotones(raiz) {
+  if (!raiz.querySelectorAll) return;
+  raiz.querySelectorAll('button:not([class*="fpf"]), a[href$="/create"]').forEach((boton) => {
+    const texto = boton.textContent.trim();
+    if (!texto || texto.length > 40) return;
+    const tipo = TIPOS_DE_BOTON.find(([, patron]) => patron.test(texto));
+    if (tipo && boton.dataset.fpfAccion !== tipo[0]) boton.dataset.fpfAccion = tipo[0];
+    if (!tipo && boton.dataset.fpfAccion) delete boton.dataset.fpfAccion;
+  });
+}
+
 function revisarTodo(raiz) {
   traducirTextosDe(raiz);
   traducirAtributosDe(raiz);
   ponerAyudasEnCasillas(raiz);
   esconderRecorridoGuiado(raiz);
+  marcarBotones(raiz);
 }
 
 export function iniciarTraductor() {

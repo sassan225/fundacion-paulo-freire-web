@@ -117,35 +117,73 @@ html[data-fpf-pagina='entrada'] .fpf-hojas { display: block; }
   .fpf-hojas span:nth-child(n + 5) { display: none; }
 }
 
-/* ---------- Botones de abajo a la derecha: modo y ayuda ---------- */
-.fpf-flotante { position: fixed; right: 20px; bottom: 20px; z-index: 2147482000; display: flex; align-items: center; gap: 10px; }
+/* ---------- Botones de modo y ayuda: junto al menú, sin tapar el contenido ---------- */
+.fpf-flotante {
+  position: fixed; left: 8px; bottom: 76px; z-index: 2147482000;
+  display: flex; flex-direction: column-reverse; align-items: center; gap: 10px;
+}
 .fpf-flotante button, .fpf-ayuda__panel, .fpf-ayuda__panel * { font-family: var(--fpf-fuente); }
 .fpf-modo, .fpf-ayuda__boton {
-  display: inline-flex; align-items: center; gap: 10px; height: 52px; border-radius: 999px; cursor: pointer;
-  font-size: 16px; font-weight: 700; line-height: 1; box-shadow: 0 10px 28px var(--fpf-sombra);
+  position: relative; display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; padding: 0;
+  border-radius: 50%; cursor: pointer; font-size: 15px; font-weight: 700; line-height: 1; box-shadow: 0 6px 16px var(--fpf-sombra);
 }
-.fpf-modo {
-  padding: 0 18px; background: var(--fpf-superficie); color: var(--fpf-texto); border: 2px solid var(--fpf-acento);
-}
-.fpf-modo:hover { background: var(--fpf-acento-suave); transform: translateY(-2px); }
+.fpf-modo { background: var(--fpf-superficie); color: var(--fpf-texto); border: 2px solid var(--fpf-acento); }
+.fpf-modo:hover { background: var(--fpf-acento-suave); transform: scale(1.1) rotate(12deg); }
 .fpf-modo__icono { display: grid; place-items: center; color: var(--fpf-acento); }
-.fpf-ayuda__boton {
-  padding: 0 22px 0 8px; border: 0; background: #6e3fb0; color: #fff;
-  animation: fpf-latido 2.6s ease-out 1.5s 3;
-}
-.fpf-ayuda__boton:hover { background: #55308c; transform: translateY(-2px); }
+.fpf-ayuda__boton { border: 0; background: #6e3fb0; color: #fff; animation: fpf-brillo 1.8s ease-in-out infinite; }
+.fpf-ayuda__boton:hover { background: #55308c; transform: scale(1.1); }
+.fpf-ayuda__boton[aria-expanded='true'] { animation: none; }
+.fpf-ayuda__boton[aria-expanded='true'] .fpf-ayuda__texto { display: none; }
 .fpf-ayuda__signo {
-  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
-  background: #f7c21b; color: #2e1a4d; font-size: 22px; font-weight: 800;
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: #f7c21b; color: #2e1a4d; font-size: 20px; font-weight: 800;
 }
-@keyframes fpf-latido { 0% { box-shadow: 0 10px 28px var(--fpf-sombra), 0 0 0 0 rgba(110,63,176,.55); } 70%, 100% { box-shadow: 0 10px 28px var(--fpf-sombra), 0 0 0 18px rgba(110,63,176,0); } }
+/* Los nombres salen en una burbuja al lado del botón */
+.fpf-modo__texto, .fpf-ayuda__texto {
+  position: absolute; left: calc(100% + 12px); top: 50%; translate: -6px -50%; white-space: nowrap; pointer-events: none;
+  padding: 8px 14px; border-radius: 999px; background: #2e1a4d; color: #fff; font-size: 14px; font-weight: 700;
+  opacity: 0; transition: opacity .2s ease, translate .2s ease;
+}
+.fpf-modo:hover .fpf-modo__texto, .fpf-modo:focus-visible .fpf-modo__texto,
+.fpf-ayuda__boton:hover .fpf-ayuda__texto, .fpf-ayuda__boton:focus-visible .fpf-ayuda__texto { opacity: 1; translate: 0 -50%; }
+/* Al entrar, la burbuja de ayuda se muestra unos segundos para que se note */
+.fpf-ayuda__texto { animation: fpf-burbuja 7s ease 1.2s both; background: #6e3fb0; }
+@keyframes fpf-burbuja { 0%, 100% { opacity: 0; translate: -6px -50%; } 10%, 85% { opacity: 1; translate: 0 -50%; } }
+/* Luz que parpadea para llamar la atención */
+@keyframes fpf-brillo {
+  0%, 100% { box-shadow: 0 6px 16px var(--fpf-sombra), 0 0 0 0 rgba(247,194,27,.75), 0 0 10px 2px rgba(247,194,27,.5); }
+  50% { box-shadow: 0 6px 16px var(--fpf-sombra), 0 0 0 11px rgba(247,194,27,0), 0 0 22px 6px rgba(247,194,27,.9); }
+}
+
+/* Cambio de modo con colores que se mezclan suave */
+html.fpf-cambiando *, html.fpf-cambiando *::before, html.fpf-cambiando *::after {
+  transition: background-color .45s ease, color .45s ease, border-color .45s ease, fill .45s ease !important;
+}
+
+/* ---------- Botones de colores según lo que hacen ---------- */
+button[data-fpf-accion]:not(:disabled), a[data-fpf-accion] { color: #fff !important; border-color: transparent !important; }
+button[data-fpf-accion] *, a[data-fpf-accion] * { color: inherit !important; }
+button[data-fpf-accion] svg { color: inherit; fill: currentColor; }
+button[data-fpf-accion='publicar']:not(:disabled) { background: #2f8a4a !important; }
+button[data-fpf-accion='publicar']:not(:disabled):hover { background: #256f3b !important; }
+button[data-fpf-accion='guardar']:not(:disabled) { background: #6e3fb0 !important; }
+button[data-fpf-accion='guardar']:not(:disabled):hover { background: #55308c !important; }
+button[data-fpf-accion='crear']:not(:disabled), a[data-fpf-accion='crear'] { background: #0f8896 !important; }
+button[data-fpf-accion='crear']:not(:disabled):hover, a[data-fpf-accion='crear']:hover { background: #0b6b77 !important; }
+button[data-fpf-accion='despublicar']:not(:disabled) { background: #d9690f !important; }
+button[data-fpf-accion='despublicar']:not(:disabled):hover { background: #b2550b !important; }
+button[data-fpf-accion='borrar']:not(:disabled) { background: #d12f2f !important; }
+button[data-fpf-accion='borrar']:not(:disabled):hover { background: #aa2424 !important; }
+button[data-fpf-accion]:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 8px 18px var(--fpf-sombra); }
+/* Cancelar y volver quedan tranquilos, sin color fuerte */
+button[data-fpf-accion='cancelar'] { background: var(--fpf-superficie) !important; color: var(--fpf-texto) !important; border: 2px solid var(--fpf-borde-campo) !important; }
 
 /* ---------- Panel de ayuda ---------- */
 .fpf-ayuda__panel {
-  position: fixed; right: 20px; bottom: 88px; z-index: 2147482000; width: min(420px, calc(100vw - 32px));
-  max-height: min(640px, calc(100vh - 112px)); overflow: auto; background: var(--fpf-superficie); color: var(--fpf-texto);
+  position: fixed; left: 74px; bottom: 16px; z-index: 2147482000; width: min(420px, calc(100vw - 90px));
+  max-height: min(640px, calc(100vh - 32px)); overflow: auto; background: var(--fpf-superficie); color: var(--fpf-texto);
   border-radius: 22px; box-shadow: 0 24px 60px var(--fpf-sombra);
-  opacity: 0; visibility: hidden; transform: translateY(14px) scale(.97); transform-origin: bottom right;
+  opacity: 0; visibility: hidden; transform: translateY(14px) scale(.97); transform-origin: bottom left;
   transition: opacity .25s ease, transform .25s ease, visibility .25s;
 }
 .fpf-ayuda__panel[data-abierto='true'] { opacity: 1; visibility: visible; transform: none; }
@@ -182,14 +220,23 @@ html[data-fpf-pagina='entrada'] .fpf-hojas { display: block; }
 .fpf-ayuda__cerrar:hover { background: #55308c; }
 html[data-fpf-pagina='entrada'] .fpf-flotante, html[data-fpf-pagina='entrada'] .fpf-ayuda__panel { display: none; }
 
-@media (max-width: 600px) {
-  .fpf-flotante { right: 12px; bottom: 12px; gap: 8px; }
-  .fpf-modo, .fpf-ayuda__boton { height: 48px; font-size: 15px; }
-  .fpf-modo { padding: 0 14px; }
-  .fpf-modo__texto { display: none; }
-  .fpf-ayuda__panel { right: 12px; left: 12px; bottom: 72px; width: auto; max-height: calc(100vh - 92px); }
+/* Celulares y tabletas: el menú pasa arriba, los botones van abajo a la derecha y se deja espacio al final */
+@media (max-width: 1023px) {
+  .fpf-flotante { left: auto; right: 12px; bottom: 12px; flex-direction: row; }
+  .fpf-modo__texto, .fpf-ayuda__texto { display: none; }
+  #strapi { padding-bottom: 72px; }
+  .fpf-ayuda__panel { left: 12px; right: 12px; bottom: 66px; width: auto; max-height: calc(100vh - 86px); transform-origin: bottom right; }
   .fpf-ayuda__titulo { font-size: 23px; }
 }
+/* Ninguna letra se monta sobre otra */
+h1, h2, h3, label, td, th { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  main h1 { font-size: 26px !important; line-height: 1.2 !important; }
+  button { max-width: 100%; }
+}
+/* Casillas: el texto de ayuda se corta con "…" en vez de pisar las flechitas, y los números dejan sitio */
+input[name]::placeholder { text-overflow: ellipsis; }
+input[type='number'][name] { padding-right: 36px !important; }
 
 /* Para quien prefiere menos movimiento */
 @media (prefers-reduced-motion: reduce) {
