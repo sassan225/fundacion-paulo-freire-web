@@ -77,7 +77,7 @@
 }
 
 @media (max-width: 900px) {
-  .method-story { grid-template-columns: 1fr; gap: 0; }
+  .method-story { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .method-story__stage { top: 96px; z-index: 2; height: 40svh; padding-block: 12px 28px; margin-inline: calc(-1 * var(--gutter)); background: linear-gradient(var(--fpf-fondo-marca) 82%, transparent); }
   .method-story__counter { bottom: 4px; }
   .method-story__steps { padding-block: 4vh 24vh; }

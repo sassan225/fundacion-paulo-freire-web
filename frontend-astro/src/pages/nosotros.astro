@@ -125,23 +125,23 @@ const datos = [
 </BaseLayout>
 
 <style>
-  .hist { display: grid; grid-template-columns: 1fr 520px; gap: 80px; align-items: center; }
+  .hist { display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 80px; align-items: center; }
   .hist__t { margin: 4px 0 24px; max-width: 620px; }
   .hist__p { margin-bottom: 20px; }
   .hist__p2 { color: var(--fpf-texto-secundario); font-size: 1rem; }
   .hist :global(.hist__foto) { aspect-ratio: 1.17; border-radius: var(--r-xl); }
-  .mvo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start; }
+  .mvo { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
   .mvo__c { padding: 36px; border-radius: var(--r-xl); background: color-mix(in srgb, var(--t) 12%, white); }
   .mvo__ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #fff; margin-bottom: 14px; }
   .mvo__c h3 { margin-bottom: 14px; }
   .mvo__c p { line-height: 1.6; }
   .esp__h { margin: 48px 0 16px; }
-  .esp { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .esp { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .esp__i { padding: 16px; border-radius: var(--r-md); display: flex; flex-direction: column; gap: 10px; }
   .esp__i p { font-size: 0.8125rem; line-height: 1.55; color: var(--fpf-texto-secundario); }
   .pil__sub, .pol__sub { margin: 12px 0 40px; }
   .pil ~ *, section h2.h2 { max-width: 660px; }
-  .pil { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .pil { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
   .pil__c { padding: 28px; border-radius: var(--r-lg); box-shadow: none; }
   .pil__n { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 16px; border-radius: 50%; font-family: var(--fpf-font-display); font-weight: 700; font-size: 1.0625rem; }
   .pil__c h3 { margin-bottom: 10px; }
@@ -149,12 +149,12 @@ const datos = [
   .pil__q { display: flex; align-items: center; padding: 28px; background: var(--fpf-fondo-marca); border-radius: var(--r-lg); }
   .pil__q blockquote { font-family: var(--fpf-font-display); font-weight: 700; font-size: 1.375rem; line-height: 1.25; color: #fff; }
   .pol { display: flex; flex-direction: column; gap: 12px; }
-  .pol__f { display: grid; grid-template-columns: 44px 288px 1fr; align-items: center; gap: 24px; padding: 22px 32px; background: var(--fpf-fondo-superficie); border-radius: var(--r-md); }
+  .pol__f { display: grid; grid-template-columns: 44px 288px minmax(0, 1fr); align-items: center; gap: 24px; padding: 22px 32px; background: var(--fpf-fondo-superficie); border-radius: var(--r-md); }
   .pol__n { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--fpf-fondo-acento); color: var(--fpf-texto-marca); font-family: var(--fpf-font-display); font-weight: 700; }
   .pol__t h3 { font-size: 1.125rem; line-height: 1.25; }
   .pol__l { font-size: 1.375rem; margin-top: 2px; }
   .pol__d { color: var(--fpf-texto-secundario); font-size: 0.9375rem; }
-  .fort { display: grid; grid-template-columns: 1fr 360px; gap: 80px; align-items: start; }
+  .fort { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 80px; align-items: start; }
   .fort__l { display: flex; flex-direction: column; gap: 20px; margin-top: 28px; }
   .fort__l li { display: flex; gap: 14px; }
   .fort__ic { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--fpf-fondo-acento); color: var(--fpf-texto-marca); }
@@ -168,15 +168,15 @@ const datos = [
   .datos dt { font-size: 0.6875rem; color: var(--fpf-texto-secundario); margin-bottom: 4px; }
   .datos dd { margin: 0; font-weight: 700; font-size: 0.9375rem; line-height: 1.4; }
   @media (max-width: 1100px) {
-    .hist { grid-template-columns: 1fr; gap: 40px; }
-    .mvo { grid-template-columns: 1fr; }
-    .esp, .pil { grid-template-columns: repeat(2, 1fr); }
-    .pol__f { grid-template-columns: 44px 1fr; }
+    .hist { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .mvo { grid-template-columns: minmax(0, 1fr); }
+    .esp, .pil { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .pol__f { grid-template-columns: 44px minmax(0, 1fr); }
     .pol__d { grid-column: 2; }
-    .fort { grid-template-columns: 1fr; gap: 48px; }
+    .fort { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   }
   @media (max-width: 720px) {
-    .esp, .pil { grid-template-columns: 1fr; }
+    .esp, .pil { grid-template-columns: minmax(0, 1fr); }
     .mvo__c { padding: 24px; border-radius: var(--r-lg); }
   }
 </style>

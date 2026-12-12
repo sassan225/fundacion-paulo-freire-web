@@ -101,7 +101,7 @@ const anios = [...new Set(documentos.map((d) => d.anio).filter((a): a is number 
 </script>
 
 <style>
-  .tr { display: grid; grid-template-columns: 380px 1fr; gap: 48px; align-items: start; }
+  .tr { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 48px; align-items: start; }
   .id { padding: 24px; border-radius: var(--r-xl); box-shadow: var(--elev-2); position: sticky; top: 120px; }
   .id__t { display: flex; align-items: center; gap: 10px; font-family: var(--fpf-font-display); font-weight: 700; font-size: 1.25rem; margin-bottom: 16px; }
   .id__t :global(svg) { color: var(--fpf-estado-exito); }
@@ -134,7 +134,7 @@ const anios = [...new Set(documentos.map((d) => d.anio).filter((a): a is number 
   .doc :global(.btn[aria-disabled='true']) { cursor: not-allowed; }
   .vacio { padding: 24px; color: var(--fpf-texto-secundario); }
   @media (max-width: 1100px) {
-    .tr { grid-template-columns: 1fr; }
+    .tr { grid-template-columns: minmax(0, 1fr); }
     .id { position: static; }
   }
   @media (max-width: 720px) {
