@@ -66,46 +66,62 @@ const [marca1, ...resto] = sitio.nombre.split(' ');
 </header>
 
 <style>
-  .header { position: sticky; top: 0; z-index: 100; background: var(--fpf-fondo-superficie); border-bottom: 1px solid var(--fpf-borde-sutil); }
-  .header__in { display: flex; align-items: center; justify-content: space-between; height: 95px; }
-  .brand { display: inline-flex; align-items: center; gap: 15px; }
-  .brand__logo { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; }
-  .brand__txt { display: flex; flex-direction: column; gap: 2px; }
+  /* Contenedor de consulta: mide el ancho real del header en rem, así el cambio a menú móvil
+     también respeta el tamaño de texto elegido (A− / A / A+). */
+  .header { position: sticky; top: 0; z-index: 100; background: var(--fpf-fondo-superficie); border-bottom: 1px solid var(--fpf-borde-sutil); container: header / inline-size; }
+  .header__in { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-md); min-height: 95px; padding-inline: clamp(24px, 5.9vw, var(--gutter-wide)); }
+  .brand { display: inline-flex; align-items: center; gap: 15px; min-width: 0; flex: 0 1 auto; }
+  .brand__logo { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; flex: none; }
+  .brand__txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .brand__name { font-family: var(--fpf-font-display); font-weight: 700; font-size: 1.3125rem; line-height: 1.15; color: var(--fpf-texto-principal); white-space: nowrap; }
   .brand__tag { font-size: var(--fs-cuerpo-s); color: var(--fpf-texto-secundario); line-height: 1.3; }
+  .nav { flex: 0 1 auto; min-width: 0; }
   .nav ul { display: flex; align-items: center; gap: 27px; }
-  .nav__link { position: relative; display: inline-block; padding: 8px 0; font-weight: 700; font-size: 1.0625rem; line-height: 1.3; color: var(--fpf-texto-principal); }
+  .nav__link { position: relative; display: inline-block; padding: 8px 0; font-weight: 700; font-size: 1.0625rem; line-height: 1.3; color: var(--fpf-texto-principal); white-space: nowrap; }
   .nav__link:hover { color: var(--fpf-accion-primaria); }
   .nav__link.is-active { color: var(--fpf-texto-marca); }
   .nav__link.is-active::after { content: ''; position: absolute; left: 50%; bottom: -2px; width: 24px; height: 4px; margin-left: -12px; border-radius: 4px; background: var(--fpf-accion-primaria); }
+  .header__cta { flex: none; }
   .menu-btn { display: none; }
 
   /* Menú móvil a pantalla completa */
   .menu { position: fixed; inset: 0; z-index: 120; display: flex; flex-direction: column; background: var(--fpf-fondo-marca); color: var(--fpf-texto-invertido); padding: 14px 20px 28px; overflow-y: auto; }
   .menu[hidden] { display: none; }
-  .menu__top { display: flex; align-items: center; justify-content: space-between; height: 44px; margin-bottom: 36px; }
+  .menu__top { display: flex; align-items: center; justify-content: space-between; height: 44px; margin-bottom: 36px; flex: none; }
   .menu__logo img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
   .menu__close { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--fpf-texto-invertido); color: var(--fpf-fondo-marca); display: grid; place-items: center; }
   .menu__list { margin-bottom: 28px; }
-  .menu__link { display: flex; align-items: center; gap: 14px; padding: 15px 4px; border-bottom: 1px solid rgb(255 255 255 / 0.16); font-family: var(--fpf-font-display); font-weight: 600; font-size: 1.75rem; line-height: 1.2; }
+  .menu__link { display: flex; align-items: center; gap: 14px; padding: 15px 4px; border-bottom: 1px solid rgb(255 255 255 / 0.16); font-family: var(--fpf-font-display); font-weight: 600; font-size: clamp(1.375rem, 6.4vw, 1.75rem); line-height: 1.2; }
   .menu__dot { width: 8px; height: 22px; border-radius: 50% / 50%; flex: none; }
-  .menu__txt { flex: 1; }
-  .menu__link :global(svg) { color: var(--manos-300); }
-  .menu__a11y { display: flex; flex-wrap: nowrap; align-items: center; gap: 4px; margin-top: 20px; font-size: 0.75rem; white-space: nowrap; }
+  .menu__txt { flex: 1; min-width: 0; }
+  .menu__link :global(svg) { color: var(--manos-300); flex: none; }
+  .menu__a11y { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 20px; font-size: 0.75rem; }
   .menu__a11y :global(svg) { color: var(--manos-300); }
-  .menu__a11y button { background: none; border: 0; padding: 6px 4px; color: var(--fpf-texto-invertido); font-weight: 700; font-size: 0.75rem; min-width: 28px; min-height: 32px; }
+  .menu__a11y button { background: none; border: 0; padding: 6px 4px; color: var(--fpf-texto-invertido); font-weight: 700; font-size: 0.75rem; min-width: 28px; min-height: 32px; white-space: nowrap; }
   .menu__a11y button[aria-pressed='true'] { text-decoration: underline; }
   .menu :focus-visible { outline-color: var(--manos-300); }
 
-  @media (max-width: 1100px) {
+  /* Escritorio compacto: ajusta tamaños de forma fluida para que nada se pise */
+  @container header (max-width: 90rem) {
+    .header__in { gap: clamp(12px, 1.4vw, 24px); }
+    .brand { gap: 12px; }
+    .brand__logo { width: 52px; height: 52px; }
+    .brand__name { font-size: clamp(1.0625rem, 1.55vw, 1.3125rem); }
+    .brand__tag { display: none; }
+    .nav ul { gap: clamp(14px, 1.6vw, 27px); }
+    .nav__link { font-size: clamp(0.9375rem, 1.2vw, 1.0625rem); }
+  }
+
+  /* Tablet y móvil: menú hamburguesa (el umbral crece con el tamaño de texto) */
+  @container header (max-width: 72rem) {
     .nav, .header__cta { display: none; }
-    .header__in { height: 72px; }
+    .header__in { min-height: 72px; padding-block: 8px; padding-inline: clamp(20px, 4vw, var(--gutter-wide)); }
     .brand__logo { width: 44px; height: 44px; }
     .brand__txt { gap: 0; }
-    .brand__name { display: flex; flex-direction: column; font-size: 1.375rem; line-height: 1.05; }
+    .brand__name { display: flex; flex-direction: column; font-size: clamp(1.125rem, 5.4vw, 1.375rem); line-height: 1.05; white-space: normal; }
     .brand__name-top { font-family: var(--fpf-font-texto); font-weight: 400; font-size: 0.875rem; color: var(--fpf-texto-secundario); line-height: 1.2; }
     .brand__tag { display: none; }
     .brand { gap: 10px; }
-    .menu-btn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--fpf-fondo-acento); color: var(--fpf-texto-marca); }
+    .menu-btn { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--fpf-fondo-acento); color: var(--fpf-texto-marca); }
   }
 </style>
