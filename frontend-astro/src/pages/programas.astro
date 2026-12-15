@@ -5,6 +5,7 @@ import CtaBanner from '../components/layout/CtaBanner.astro';
 import Icon from '../components/ui/Icon.astro';
 import Chip from '../components/ui/Chip.astro';
 import Foto from '../components/ui/Foto.astro';
+import { colorCss } from '../lib/colors';
 import { getProgramas } from '../lib/api/programas';
 import type { IconName } from '../components/ui/icons';
 
@@ -27,7 +28,7 @@ const fondos = ['section--pagina', 'section--superficie', 'section--pagina', 'se
     <section id={p.ancla} class:list={['section prog', i % 2 === 0 ? 'section--pagina' : 'section--superficie', i % 2 === 1 && 'prog--inv']}>
       <div class="container prog__in">
         <div class="prog__txt" data-motion="reveal">
-          <p class="prog__k"><span class="prog__ic" style={`background: var(--hoja-${p.color})`}><Icon name={p.icono} size={20} /></span><span class="etiqueta">Programa {p.numero}</span></p>
+          <p class="prog__k"><span class="prog__ic" style={`background: ${colorCss(p.color)}`}><Icon name={p.icono} size={20} /></span><span class="etiqueta">Programa {p.numero}</span></p>
           <h2 class="h2 prog__t">{p.nombre}</h2>
           <p class="cuerpo-l">{p.objetivo}</p>
           {p.publico && <p class="prog__para"><Icon name="personas" size={16} />Para: {p.publico}</p>}
@@ -36,7 +37,7 @@ const fondos = ['section--pagina', 'section--superficie', 'section--pagina', 'se
               <h3 class="prog__h">{p.lineasAccion.length} líneas de acción</h3>
               <ul class="lineas" data-motion-stagger>
                 {p.lineasAccion.map((l, k) => (
-                  <li class="linea card" data-motion="reveal" style={`--c: var(--hoja-${p.color})`}><Icon name={iconosLinea[k % 4]} size={20} /><h4>{l.titulo}</h4><p>{l.descripcion}</p></li>
+                  <li class="linea card" data-motion="reveal" style={`--c: ${colorCss(p.color)}`}><Icon name={iconosLinea[k % 4]} size={20} /><h4>{l.titulo}</h4><p>{l.descripcion}</p></li>
                 ))}
               </ul>
             </>
@@ -45,14 +46,14 @@ const fondos = ['section--pagina', 'section--superficie', 'section--pagina', 'se
               <h3 class="prog__h">Acciones clave</h3>
               <ul class="acc" data-motion-stagger>
                 {p.acciones.map((a) => (
-                  <li data-motion="reveal" style={`--c: var(--hoja-${p.color})`}><span class="acc__ck"><Icon name="check" size={13} strokeWidth={3} /></span>{a}</li>
+                  <li data-motion="reveal" style={`--c: ${colorCss(p.color)}`}><span class="acc__ck"><Icon name="check" size={13} strokeWidth={3} /></span>{a}</li>
                 ))}
               </ul>
             </>
           )}
           {p.proyectos?.length ? <p class="prog__rel"><strong>Proyectos vinculados:</strong> {p.proyectos.join(' · ')}</p> : null}
         </div>
-        <div class="prog__fig" data-motion="swing" style={`--c: var(--hoja-${p.color})`}>
+        <div class="prog__fig" data-motion="swing" style={`--c: ${colorCss(p.color)}`}>
           <Foto imagen={p.imagen} class="prog__foto" />
         </div>
       </div>

@@ -31,7 +31,7 @@ function decorar(p: Base, i: number): Programa {
   };
 }
 
-function mapear(raw: ProgramaRaw, i: number): Base & { colorCms?: ColorHoja; imagenCms?: ReturnType<typeof mediaToImagen> } {
+function mapear(raw: ProgramaRaw, i: number): Base & { colorCms?: string; imagenCms?: ReturnType<typeof mediaToImagen> } {
   const items = blocksToItems(raw.acciones_clave);
   // Regla de contenido: si TODAS las acciones empiezan con un texto en negrita, se muestran
   // como tarjetas "título + descripción" (así se ve el Programa 4); si no, como viñetas.

@@ -1,9 +1,9 @@
 import { safe, strapiList } from '../strapi';
-import type { FinanciadorRaw, ColorHoja } from '../types';
+import type { FinanciadorRaw } from '../types';
 import { FINANCIADORES } from '../../data/estatico';
 
 /** GET /api/financiadores?populate=*&sort=orden */
-export async function getFinanciadores(): Promise<{ nombre: string; color: ColorHoja }[]> {
+export async function getFinanciadores(): Promise<{ nombre: string; color: string }[]> {
   const raw = await safe('financiadores', () => strapiList<FinanciadorRaw>('/api/financiadores?populate=*&sort=orden'));
   if (raw && raw.length) {
     return raw

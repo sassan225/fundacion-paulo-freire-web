@@ -47,7 +47,7 @@ export interface Aliado {
   logo?: string;
   /** Si no hay logo: sigla sobre un recuadro de color */
   sigla?: string;
-  color?: ColorHoja;
+  color?: string;
   vigente: boolean;
 }
 export const ALIADOS: Aliado[] = [

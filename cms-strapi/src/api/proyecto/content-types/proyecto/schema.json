@@ -24,10 +24,6 @@
       "required": true,
       "maxLength": 300
     },
-    "periodo": {
-      "type": "string",
-      "required": true
-    },
     "anio_inicio": {
       "type": "integer",
       "required": true

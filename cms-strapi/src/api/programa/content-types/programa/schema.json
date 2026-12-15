@@ -35,17 +35,7 @@
       ]
     },
     "color": {
-      "type": "enumeration",
-      "enum": [
-        "rojo",
-        "naranja",
-        "amarillo",
-        "verde",
-        "turquesa",
-        "azul",
-        "morado",
-        "rosa"
-      ]
+      "type": "string"
     },
     "proyectos": {
       "type": "relation",

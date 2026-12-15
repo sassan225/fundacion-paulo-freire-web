@@ -491,18 +491,7 @@ export interface ApiAliadoAliado extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
-    color: Schema.Attribute.Enumeration<
-      [
-        'rojo',
-        'naranja',
-        'amarillo',
-        'verde',
-        'turquesa',
-        'azul',
-        'morado',
-        'rosa',
-      ]
-    >;
+    color: Schema.Attribute.String;
     convenio_vigente: Schema.Attribute.Boolean &
       Schema.Attribute.DefaultTo<false>;
     createdAt: Schema.Attribute.DateTime;
@@ -627,18 +616,7 @@ export interface ApiFinanciadorFinanciador extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
-    color: Schema.Attribute.Enumeration<
-      [
-        'rojo',
-        'naranja',
-        'amarillo',
-        'verde',
-        'turquesa',
-        'azul',
-        'morado',
-        'rosa',
-      ]
-    >;
+    color: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -819,18 +797,7 @@ export interface ApiProgramaPrograma extends Struct.CollectionTypeSchema {
   };
   attributes: {
     acciones_clave: Schema.Attribute.Blocks;
-    color: Schema.Attribute.Enumeration<
-      [
-        'rojo',
-        'naranja',
-        'amarillo',
-        'verde',
-        'turquesa',
-        'azul',
-        'morado',
-        'rosa',
-      ]
-    >;
+    color: Schema.Attribute.String;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -891,7 +858,6 @@ export interface ApiProyectoProyecto extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private;
     nombre: Schema.Attribute.String & Schema.Attribute.Required;
     orden: Schema.Attribute.Integer;
-    periodo: Schema.Attribute.String & Schema.Attribute.Required;
     programas: Schema.Attribute.Relation<
       'manyToMany',
       'api::programa.programa'

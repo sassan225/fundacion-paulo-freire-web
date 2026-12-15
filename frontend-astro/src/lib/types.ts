@@ -44,7 +44,7 @@ export interface ProgramaRaw extends StrapiBase {
   objetivo?: string | null;
   acciones_clave?: BlockNode[] | null;
   orden?: number | null;
-  color?: ColorHoja | null;
+  color?: string | null;
   imagen?: StrapiMedia | null;
   proyectos?: ProyectoRaw[] | null;
 }
@@ -73,7 +73,6 @@ export interface ProyectoRaw extends StrapiBase {
   nombre: string;
   localizacion: string;
   concepto: string;
-  periodo: string;
   anio_inicio?: number | null;
   anio_fin?: number | null;
   estado?: EstadoProyecto | null;
@@ -108,7 +107,7 @@ export interface AliadoRaw extends StrapiBase {
   convenio_vigente?: boolean | null;
   orden?: number | null;
   sigla?: string | null;
-  color?: ColorHoja | null;
+  color?: string | null;
 }
 
 export type CategoriaDocumentoRaw = 'institucional' | 'informes' | 'financiero' | 'convenios';
@@ -124,7 +123,7 @@ export interface DocumentoRaw extends StrapiBase {
 
 export interface FinanciadorRaw extends StrapiBase {
   nombre: string;
-  color?: ColorHoja | null;
+  color?: string | null;
   orden?: number | null;
 }
 
@@ -177,7 +176,7 @@ export interface Programa {
   objetivo: string;
   /** Campo "publico_objetivo" */
   publico: string;
-  color: ColorHoja;
+  color: string;
   icono: IconoPrograma;
   /** "Acciones clave" tal como las carga el CMS (lista de viñetas) */
   acciones: string[];
@@ -216,7 +215,6 @@ export interface Proyecto {
   nombre: string;
   localizacion: string;
   concepto: string;
-  periodo: string;
   anioInicio: number | null;
   anioFin: number | null;
   estado: EstadoProyecto | null;

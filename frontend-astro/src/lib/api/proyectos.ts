@@ -19,7 +19,6 @@ function mapear(r: ProyectoRaw): Proyecto {
     nombre: r.nombre,
     localizacion: r.localizacion,
     concepto: r.concepto,
-    periodo: r.periodo,
     anioInicio: r.anio_inicio ?? null,
     anioFin: r.anio_fin ?? null,
     estado: r.estado ?? null,
