@@ -509,7 +509,13 @@ export interface ApiAliadoAliado extends Struct.CollectionTypeSchema {
     >;
     nombre: Schema.Attribute.String & Schema.Attribute.Required;
     nombre_completo: Schema.Attribute.String;
-    orden: Schema.Attribute.Integer;
+    orden: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
     publishedAt: Schema.Attribute.DateTime;
     sigla: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
@@ -569,7 +575,14 @@ export interface ApiDocumentoDocumento extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
-    anio: Schema.Attribute.Integer & Schema.Attribute.Required;
+    anio: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
     archivo: Schema.Attribute.Media<'files'> & Schema.Attribute.Required;
     categoria: Schema.Attribute.Enumeration<
       ['institucional', 'informes', 'financiero', 'convenios']
@@ -627,7 +640,13 @@ export interface ApiFinanciadorFinanciador extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Private;
     nombre: Schema.Attribute.String & Schema.Attribute.Required;
-    orden: Schema.Attribute.Integer;
+    orden: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
     publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -660,7 +679,13 @@ export interface ApiImagenImagen extends Struct.CollectionTypeSchema {
       'api::imagen.imagen'
     > &
       Schema.Attribute.Private;
-    orden: Schema.Attribute.Integer;
+    orden: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
     pie: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
@@ -692,7 +717,13 @@ export interface ApiItemInstitucionalItemInstitucional
       'api::item-institucional.item-institucional'
     > &
       Schema.Attribute.Private;
-    orden: Schema.Attribute.Integer;
+    orden: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
     publishedAt: Schema.Attribute.DateTime;
     seccion: Schema.Attribute.Relation<
       'manyToOne',
@@ -766,7 +797,13 @@ export interface ApiNoticiaNoticia extends Struct.CollectionTypeSchema {
       'api::noticia.noticia'
     > &
       Schema.Attribute.Private;
-    orden: Schema.Attribute.Integer;
+    orden: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
     publishedAt: Schema.Attribute.DateTime;
     resumen: Schema.Attribute.Text &
       Schema.Attribute.Required &
@@ -810,7 +847,13 @@ export interface ApiProgramaPrograma extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private;
     nombre: Schema.Attribute.String & Schema.Attribute.Required;
     objetivo: Schema.Attribute.Text;
-    orden: Schema.Attribute.Integer;
+    orden: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
     proyectos: Schema.Attribute.Relation<
       'manyToMany',
       'api::proyecto.proyecto'
@@ -834,8 +877,21 @@ export interface ApiProyectoProyecto extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
-    anio_fin: Schema.Attribute.Integer;
-    anio_inicio: Schema.Attribute.Integer & Schema.Attribute.Required;
+    anio_fin: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    anio_inicio: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
     concepto: Schema.Attribute.Text &
       Schema.Attribute.Required &
       Schema.Attribute.SetMinMaxLength<{
@@ -857,7 +913,13 @@ export interface ApiProyectoProyecto extends Struct.CollectionTypeSchema {
     > &
       Schema.Attribute.Private;
     nombre: Schema.Attribute.String & Schema.Attribute.Required;
-    orden: Schema.Attribute.Integer;
+    orden: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
     programas: Schema.Attribute.Relation<
       'manyToMany',
       'api::programa.programa'
@@ -895,7 +957,13 @@ export interface ApiSeccionInstitucionalSeccionInstitucional
       'api::seccion-institucional.seccion-institucional'
     > &
       Schema.Attribute.Private;
-    orden: Schema.Attribute.Integer;
+    orden: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
     publishedAt: Schema.Attribute.DateTime;
     slug: Schema.Attribute.UID<'titulo'>;
     titulo: Schema.Attribute.String & Schema.Attribute.Required;

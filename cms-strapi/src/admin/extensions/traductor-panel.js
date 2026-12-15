@@ -58,6 +58,16 @@ function traducirTexto(textoOriginal, elementoPadre) {
   const texto = textoOriginal.trim();
   if (!texto) return null;
 
+  const etiqueta = elementoPadre.closest('label');
+  if (etiqueta && /api::imagen\.imagen/.test(window.location.pathname)) {
+    const control = (etiqueta.htmlFor && document.getElementById(etiqueta.htmlFor))
+      || etiqueta.querySelector('input, textarea, select');
+    const nombreCampo = control && (control.dataset.fpfNombreCampo || control.name || '').split('.').pop();
+    if (nombreCampo === 'categoria' && /^(?:category|categoría)(?:\s*\*)?$/i.test(texto)) {
+      return texto.endsWith('*') ? 'Dónde aparecerá la foto *' : 'Dónde aparecerá la foto';
+    }
+  }
+
   const opcionDeFiltro = elementoPadre.closest('[role="option"]');
   const selectorCampo = elementoPadre.closest('[role="combobox"][name="name"]');
   if (opcionDeFiltro && valoresDeFiltro[texto]) return valoresDeFiltro[texto];
@@ -193,7 +203,12 @@ const NOMBRE_GENERICO_ENTRADA =
 // Evita que los botones y títulos de creación muestren el nombre genérico de Strapi.
 function nombrarBotonDeCreacion(raiz) {
   const tipo = window.location.pathname.match(/collection-types\/api::([a-z-]+)\./);
-  const nombre = tipo && nombresDeCreacion[tipo[1]];
+  let nombre = tipo && nombresDeCreacion[tipo[1]];
+  if (tipo && tipo[1] === 'imagen') {
+    const categoria = categoriaDeFotoPorDefecto();
+    if (categoria === 'nosotros') nombre = 'nueva foto de Nosotros';
+    else if (categoria === 'galeria') nombre = 'nueva foto de Inicio';
+  }
   if (!nombre) return;
 
   elementosEn(raiz, 'button, a[href$="/create"], h1, h2').forEach((boton) => {
@@ -450,13 +465,23 @@ function ponerIconosDeAyuda(raiz) {
 
     const control = (etiqueta.htmlFor && document.getElementById(etiqueta.htmlFor))
       || etiqueta.parentElement.querySelector('input, textarea, select, [role="combobox"], [role="checkbox"], [role="radio"]');
-    const nombreCampo = control && (control.name || control.id || '').split('.').pop();
+    const nombreCampo = control && (control.dataset.fpfNombreCampo || control.name || control.id || '').split('.').pop();
     const textoEtiqueta = etiqueta.textContent.replace(/\s+/g, ' ').replace(/\s*\*$/, '').trim();
     if (!textoEtiqueta) return;
 
     const nombrePorEtiqueta = Object.keys(etiquetasCampos).find((campo) =>
       etiquetasCampos[campo].toLocaleLowerCase() === textoEtiqueta.toLocaleLowerCase());
-    const descripcion = descripcionesCampos[nombreCampo] || descripcionesCampos[nombrePorEtiqueta]
+    const esDestinoDeFoto = nombreCampo === 'categoria'
+      && /api::imagen\.imagen/.test(window.location.pathname);
+    const descripcion = esDestinoDeFoto
+      ? categoriaDeFotoPorDefecto() === 'nosotros'
+        ? 'Esta foto se guardará únicamente en Nosotros.'
+        : categoriaDeFotoPorDefecto() === 'galeria'
+          ? 'Esta foto se guardará únicamente en Inicio.'
+          : 'El destino de la foto se define desde el apartado del menú.'
+      : nombreCampo === 'orden' && /api::imagen\.imagen/.test(window.location.pathname)
+        ? 'Indica el lugar de esta foto en la sección. Usa un número entero desde 1: 1 aparece primero y no repitas el mismo número en esta sección.'
+      : descripcionesCampos[nombreCampo] || descripcionesCampos[nombrePorEtiqueta]
       || (control && control.type === 'file'
         ? `Elige un archivo para ${textoEtiqueta.toLowerCase()}.`
         : control && (control.tagName === 'SELECT' || control.getAttribute('role') === 'combobox')
@@ -513,6 +538,120 @@ function ponerNotasDeAyuda(raiz) {
       caja.appendChild(aviso);
     });
   });
+}
+
+const REGLAS_ENTERAS = {
+  orden: { minimo: 1, mensaje: 'Escribe un número entero igual o mayor que 1.' },
+  anio: { minimo: 1, mensaje: 'Escribe un año entero mayor que cero.' },
+  anio_inicio: { minimo: 1, mensaje: 'Escribe un año de inicio entero mayor que cero.' },
+  anio_fin: { minimo: 1, mensaje: 'Escribe un año de fin entero mayor que cero.' },
+  descargas: { minimo: 0, mensaje: 'Escribe cero o un número entero positivo.' },
+};
+
+function nombreDeCampo(campo) {
+  return (campo.name || '').split('.').pop();
+}
+
+function controlesEnteros(raiz) {
+  return elementosEn(raiz, 'input[name]').filter((campo) =>
+    Object.prototype.hasOwnProperty.call(REGLAS_ENTERAS, nombreDeCampo(campo)));
+}
+
+function establecerErrorNumerico(campo, mensaje) {
+  campo.setCustomValidity(mensaje);
+  if (mensaje) {
+    campo.dataset.fpfValidacionNumerica = 'si';
+    campo.setAttribute('aria-invalid', 'true');
+  } else if (campo.dataset.fpfValidacionNumerica === 'si') {
+    campo.removeAttribute('aria-invalid');
+  }
+}
+
+function validarCamposNumericos(raiz = document) {
+  const campos = controlesEnteros(raiz);
+  const porNombre = new Map();
+  campos.forEach((campo) => {
+    const nombre = nombreDeCampo(campo);
+    const regla = REGLAS_ENTERAS[nombre];
+    campo.min = String(regla.minimo);
+    campo.step = '1';
+    campo.dataset.fpfValidacionNumerica = 'si';
+    if (!porNombre.has(nombre)) porNombre.set(nombre, campo);
+
+    const valor = campo.value.trim();
+    let mensaje = '';
+    if (valor && !Number.isInteger(Number(valor))) mensaje = 'Escribe un número entero.';
+    else if (valor && Number(valor) < regla.minimo) mensaje = regla.mensaje;
+    establecerErrorNumerico(campo, mensaje);
+  });
+
+  const inicio = porNombre.get('anio_inicio');
+  const fin = porNombre.get('anio_fin');
+  if (inicio && fin && inicio.value.trim() && fin.value.trim()
+    && Number.isInteger(Number(inicio.value)) && Number.isInteger(Number(fin.value))
+    && Number(fin.value) < Number(inicio.value)
+    && !fin.validationMessage) {
+    establecerErrorNumerico(fin, 'El año de fin no puede ser anterior al año de inicio.');
+  }
+
+  return campos.find((campo) => !campo.disabled && campo.validationMessage) || null;
+}
+
+function prepararValidacionesNumericas(raiz) {
+  controlesEnteros(raiz).forEach((campo) => {
+    if (campo.dataset.fpfEscuchaValidacion === 'si') return;
+    campo.dataset.fpfEscuchaValidacion = 'si';
+    const revisar = () => validarCamposNumericos(campo.form || document);
+    campo.addEventListener('input', revisar);
+    campo.addEventListener('change', revisar);
+  });
+  validarCamposNumericos(raiz);
+}
+
+function bloquearGuardadoInvalido(evento) {
+  const objetivo = evento.target instanceof Element ? evento.target : null;
+  const boton = objetivo && objetivo.closest(
+    'button[data-fpf-accion="guardar"], button[data-fpf-accion="publicar"]',
+  );
+  if (!boton) return;
+
+  const invalido = validarCamposNumericos(boton.closest('form') || document);
+  if (!invalido) return;
+  evento.preventDefault();
+  evento.stopImmediatePropagation();
+  invalido.focus();
+  invalido.reportValidity();
+}
+
+let temporizadorAvisoConexion;
+
+function mostrarAvisoConexion(mensaje, estado) {
+  let aviso = document.querySelector('.fpf-estado-conexion');
+  if (!aviso) {
+    aviso = document.createElement('div');
+    aviso.className = 'fpf-estado-conexion';
+    document.body.appendChild(aviso);
+  }
+  aviso.dataset.estado = estado;
+  aviso.setAttribute('role', estado === 'sin-conexion' ? 'alert' : 'status');
+  aviso.setAttribute('aria-live', 'polite');
+  aviso.textContent = mensaje;
+  return aviso;
+}
+
+function avisarSinConexion() {
+  window.clearTimeout(temporizadorAvisoConexion);
+  mostrarAvisoConexion(
+    'Sin conexión. No cierres el formulario; al volver la conexión podrás intentar guardar nuevamente.',
+    'sin-conexion',
+  );
+}
+
+function avisarConexionRestablecida() {
+  const aviso = document.querySelector('.fpf-estado-conexion');
+  if (!aviso) return;
+  mostrarAvisoConexion('Conexión restablecida. Puedes continuar.', 'restablecida');
+  temporizadorAvisoConexion = window.setTimeout(() => aviso.remove(), 5000);
 }
 
 // Marca cada aviso (arriba de la pantalla) como error, éxito o información para pintarlo bien
@@ -717,6 +856,81 @@ function pintarColorElegido(selector, campo) {
   if (leyenda.textContent !== texto) leyenda.textContent = texto;
 }
 
+const DESTINOS_DE_FOTO = [
+  ['', 'Elige dónde aparecerá'],
+  ['galeria', 'Inicio'],
+  ['nosotros', 'Nosotros'],
+];
+
+function categoriaDeFotoPorDefecto() {
+  const parametros = new URLSearchParams(window.location.search);
+  const categoriaFiltrada = parametros.get('filters[$and][0][categoria][$eq]');
+  const guardada = window.sessionStorage.getItem('fpf-destino-foto');
+  const categoria = categoriaFiltrada || guardada;
+  return categoria === 'galeria' || categoria === 'nosotros' ? categoria : '';
+}
+
+function actualizarCampoDeTexto(campo, valor) {
+  const descriptor = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+  if (descriptor && descriptor.set) descriptor.set.call(campo, valor);
+  else campo.value = valor;
+  campo.dispatchEvent(new Event('input', { bubbles: true }));
+  campo.dispatchEvent(new Event('change', { bubbles: true }));
+}
+
+function montarSelectorDestinoFoto(raiz) {
+  if (!/collection-types\/api::imagen\.imagen/.test(window.location.pathname)) return;
+
+  elementosEn(raiz, 'input[name="categoria"]').forEach((campo) => {
+    if (campo.type !== 'text') return;
+
+    const categoriaContexto = categoriaDeFotoPorDefecto();
+    let selector = campo.parentElement.querySelector('.fpf-destino-foto');
+    if (!selector) {
+      selector = document.createElement('select');
+      selector.className = 'fpf-destino-foto';
+      selector.id = `${campo.id}-destino`;
+      selector.dataset.fpfNombreCampo = 'categoria';
+      const opciones = categoriaContexto
+        ? DESTINOS_DE_FOTO.filter(([valor]) => valor === categoriaContexto)
+        : DESTINOS_DE_FOTO;
+      opciones.forEach(([valor, texto]) => {
+        const opcion = document.createElement('option');
+        opcion.value = valor;
+        opcion.textContent = texto;
+        selector.appendChild(opcion);
+      });
+      selector.addEventListener('change', () => {
+        if (selector.value) actualizarCampoDeTexto(campo, selector.value);
+      });
+      campo.insertAdjacentElement('afterend', selector);
+
+      Array.from(document.querySelectorAll('label')).forEach((etiqueta) => {
+        if (etiqueta.htmlFor === campo.id) etiqueta.htmlFor = selector.id;
+      });
+    }
+
+    campo.style.setProperty('display', 'none', 'important');
+    campo.setAttribute('aria-hidden', 'true');
+    campo.tabIndex = -1;
+    selector.disabled = campo.disabled || campo.readOnly || Boolean(categoriaContexto);
+    const valorActual = campo.value.trim().toLowerCase();
+    const valorGuardado = ['inicio', 'galeria', 'galería'].includes(valorActual)
+      ? 'galeria'
+      : valorActual === 'nosotros' ? 'nosotros' : valorActual;
+    const valorDestino = valorGuardado || categoriaContexto || 'galeria';
+
+    if (valorDestino && !Array.from(selector.options).some((opcion) => opcion.value === valorDestino)) {
+      const opcionAnterior = document.createElement('option');
+      opcionAnterior.value = valorDestino;
+      opcionAnterior.textContent = 'Otro destino guardado';
+      selector.appendChild(opcionAnterior);
+    }
+    selector.value = valorDestino;
+    if (valorDestino !== valorActual) actualizarCampoDeTexto(campo, valorDestino);
+  });
+}
+
 const temporizadoresBusqueda = new WeakMap();
 
 function activarBusquedaAutomatica(raiz) {
@@ -759,6 +973,7 @@ function revisarTodo(raiz) {
   ocultarFiltrosSinOpciones(raiz);
   activarBusquedaAutomatica(raiz);
   ponerAyudasEnCasillas(raiz);
+  montarSelectorDestinoFoto(raiz);
   esconderRecorridoGuiado(raiz);
   marcarBotones(raiz);
   nombrarBotonDeCreacion(raiz);
@@ -766,6 +981,7 @@ function revisarTodo(raiz) {
   ocultarVolverCircularDeLaColeccion(raiz);
   ponerIconosDeAyuda(raiz);
   ponerNotasDeAyuda(raiz);
+  prepararValidacionesNumericas(raiz);
   marcarAvisos(raiz);
   cerrarSubidasCompletadas(raiz);
   montarSelectorDeColor(raiz);
@@ -1138,6 +1354,13 @@ export function iniciarTraductor() {
     document.addEventListener('click', escucharEventosDeFiltro, true);
     document.addEventListener('change', escucharEventosDeFiltro, true);
     document.documentElement.dataset.fpfFiltroSimpleEscuchado = 'si';
+  }
+  if (document.documentElement.dataset.fpfValidacionesEscuchadas !== 'si') {
+    document.addEventListener('click', bloquearGuardadoInvalido, true);
+    window.addEventListener('offline', avisarSinConexion);
+    window.addEventListener('online', avisarConexionRestablecida);
+    document.documentElement.dataset.fpfValidacionesEscuchadas = 'si';
+    if (!navigator.onLine) avisarSinConexion();
   }
 
   // Revisamos solo los elementos que cambiaron, no todo el panel con cada actualización.

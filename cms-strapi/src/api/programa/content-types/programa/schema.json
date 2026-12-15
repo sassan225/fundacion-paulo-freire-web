@@ -25,7 +25,8 @@
       "type": "blocks"
     },
     "orden": {
-      "type": "integer"
+      "type": "integer",
+      "min": 1
     },
     "imagen": {
       "type": "media",

@@ -59,8 +59,8 @@ button:not(:disabled):active { transform: scale(.97); }
 main { animation: fpf-entrada .4s ease both; }
 @keyframes fpf-entrada { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-/* Anillo amarillo bien visible al moverse con el teclado */
-:focus-visible { outline: 3px solid #f7c21b !important; outline-offset: 2px; }
+/* Indicador de foco en el color de la Fundación, sin resaltes amarillos en los formularios. */
+:focus-visible { outline: 2px solid var(--fpf-acento) !important; outline-offset: 2px; }
 #strapi input[type='search']:focus-visible { outline: none !important; outline-offset: 0 !important; }
 
 /* ---------- Campos claros, espaciados y fáciles de reconocer ---------- */
@@ -131,6 +131,22 @@ label { font-weight: 700; }
   box-shadow: 0 6px 18px var(--fpf-sombra); font-size: 14px; font-weight: 400;
   line-height: 1.4; text-align: left; white-space: normal; overflow-wrap: anywhere;
 }
+.fpf-estado-conexion {
+  position: fixed; top: max(16px, env(safe-area-inset-top)); left: 50%; z-index: 2147483001;
+  width: min(560px, calc(100vw - 32px)); padding: 14px 18px; transform: translateX(-50%);
+  border: 2px solid var(--fpf-borde-campo); border-radius: 12px;
+  background: var(--fpf-superficie); color: var(--fpf-texto);
+  box-shadow: 0 8px 24px var(--fpf-sombra); font-size: 15px; font-weight: 700; text-align: center;
+}
+.fpf-estado-conexion[data-estado='sin-conexion'] {
+  border-color: #b42318; background: #fff1f0; color: #7a1712;
+}
+.fpf-estado-conexion[data-estado='restablecida'] {
+  border-color: #27864a; background: #effaf2; color: #155b2c;
+}
+input[aria-invalid='true'] {
+  border-color: #b42318 !important; box-shadow: 0 0 0 2px rgba(180, 35, 24, .2) !important;
+}
 
 /* Botones con esquinas suaves (los de tipo casilla, pestaña o lista quedan igual) */
 button:not([role]):not([class*='fpf']) { border-radius: 12px; }
@@ -194,6 +210,50 @@ html[data-fpf-pagina='entrada'] .fpf-hojas { display: block; }
 [data-fpf-menu-contenido='si'] ul,
 [data-fpf-menu-contenido='si'] li { list-style: none !important; }
 [data-fpf-menu-contenido='si'] ul { padding-inline-start: 0 !important; }
+.fpf-menu-paginas {
+  display: block !important; visibility: visible !important; opacity: 1 !important;
+  width: 100%; padding: 8px 0;
+}
+.fpf-menu-paginas__grupo {
+  display: block; margin: 5px 8px; overflow: hidden;
+  border: 1px solid var(--fpf-borde-campo); border-radius: 10px;
+  background: var(--fpf-superficie);
+}
+.fpf-menu-paginas__grupo[hidden],
+[data-fpf-menu-original-oculto='si'],
+[data-fpf-menu-original-titulo='si'] { display: none !important; }
+.fpf-menu-paginas__grupo > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 42px;
+  padding: 9px 12px; border-left: 4px solid var(--fpf-acento);
+  color: var(--fpf-texto); font-weight: 700;
+  cursor: pointer; list-style: none;
+}
+.fpf-menu-paginas__grupo > summary::-webkit-details-marker { display: none; }
+.fpf-menu-paginas__grupo > summary::after { content: '+'; color: var(--fpf-acento); font-size: 19px; line-height: 1; }
+.fpf-menu-paginas__grupo[open] > summary::after { content: '−'; }
+.fpf-menu-paginas__grupo > summary:hover { background: var(--fpf-acento-suave); }
+.fpf-menu-paginas__grupo ul {
+  display: block; margin: 0; padding: 2px 8px 8px 12px !important;
+  list-style: none !important;
+}
+.fpf-menu-paginas__grupo li {
+  display: block; margin: 3px 0; padding: 0; list-style: none !important; list-style-type: none !important;
+}
+.fpf-menu-paginas__grupo a {
+  display: block; min-height: 40px; padding: 9px 10px; border-radius: 8px;
+  color: var(--fpf-texto); line-height: 1.35; text-decoration: none;
+}
+.fpf-menu-paginas__grupo a:hover,
+.fpf-menu-paginas__grupo a[aria-current='page'] {
+  background: var(--fpf-acento-suave); color: var(--fpf-acento-fuerte) !important;
+}
+.fpf-destino-foto {
+  display: block; width: 100%; min-height: 48px; margin-top: 8px; padding: 10px 14px;
+  border: 2px solid var(--fpf-borde-campo) !important; border-radius: 10px !important;
+  background: var(--fpf-fondo-campo) !important; color: var(--fpf-texto) !important;
+  font-size: 16px; line-height: 1.4;
+}
+.fpf-destino-foto:focus-visible { outline: 2px solid var(--fpf-acento) !important; outline-offset: 2px; }
 .fpf-modo, .fpf-ayuda__boton {
   position: relative; display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; padding: 0;
   border-radius: 50%; cursor: pointer; font-size: 15px; font-weight: 700; line-height: 1; box-shadow: 0 6px 16px var(--fpf-sombra);

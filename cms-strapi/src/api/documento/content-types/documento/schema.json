@@ -31,7 +31,8 @@
     },
     "anio": {
       "type": "integer",
-      "required": true
+      "required": true,
+      "min": 1
     },
     "archivo": {
       "type": "media",

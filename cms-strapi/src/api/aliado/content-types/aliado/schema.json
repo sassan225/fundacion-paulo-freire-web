@@ -39,7 +39,8 @@
       "default": false
     },
     "orden": {
-      "type": "integer"
+      "type": "integer",
+      "min": 1
     },
     "nombre_completo": {
       "type": "string"

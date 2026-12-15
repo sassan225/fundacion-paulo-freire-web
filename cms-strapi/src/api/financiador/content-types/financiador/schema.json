@@ -19,7 +19,8 @@
       "type": "string"
     },
     "orden": {
-      "type": "integer"
+      "type": "integer",
+      "min": 1
     }
   }
 }
