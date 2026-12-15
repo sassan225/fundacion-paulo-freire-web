@@ -1,15 +1,15 @@
 ---
 import Icon from '../ui/Icon.astro';
 import type { DatosSitio } from '../../lib/types';
-interface Props { sitio: DatosSitio }
+interface Props { sitio: DatosSitio | null }
 const { sitio } = Astro.props;
 ---
 <div class="topbar">
   <div class="container container--wide topbar__in">
     <ul class="topbar__info">
-      <li><a href={sitio.telefonoHref}><Icon name="telefono" size={14} />{sitio.telefono}</a></li>
-      <li><a href={`mailto:${sitio.correo}`}><Icon name="correo" size={14} />{sitio.correo}</a></li>
-      <li class="topbar__dir"><Icon name="ubicacion" size={14} />{sitio.direccionCorta}</li>
+      {sitio?.telefono && <li><a href={sitio.telefonoHref}><Icon name="telefono" size={14} />{sitio.telefono}</a></li>}
+      {sitio?.correo && <li><a href={`mailto:${sitio.correo}`}><Icon name="correo" size={14} />{sitio.correo}</a></li>}
+      {sitio?.direccionCorta && <li class="topbar__dir"><Icon name="ubicacion" size={14} />{sitio.direccionCorta}</li>}
     </ul>
     <div class="topbar__tools">
       <div class="a11y" role="group" aria-label="Tamaño de texto">
@@ -21,11 +21,13 @@ const { sitio } = Astro.props;
       <button type="button" class="a11y__contrast" data-a11y="contrast" aria-pressed="false">
         <Icon name="accesible" size={15} />Alto contraste
       </button>
-      <span class="topbar__sep" aria-hidden="true"></span>
-      <ul class="topbar__social">
-        <li><a href={sitio.facebookUrl} aria-label="Facebook de la Fundación"><Icon name="facebook" size={16} /></a></li>
-        <li><a href={sitio.instagramUrl} aria-label="Instagram de la Fundación"><Icon name="instagram" size={16} /></a></li>
-      </ul>
+      {(sitio?.facebookUrl || sitio?.instagramUrl) && <>
+        <span class="topbar__sep" aria-hidden="true"></span>
+        <ul class="topbar__social">
+          {sitio?.facebookUrl && <li><a href={sitio.facebookUrl} aria-label="Facebook de la Fundación"><Icon name="facebook" size={16} /></a></li>}
+          {sitio?.instagramUrl && <li><a href={sitio.instagramUrl} aria-label="Instagram de la Fundación"><Icon name="instagram" size={16} /></a></li>}
+        </ul>
+      </>}
     </div>
   </div>
 </div>

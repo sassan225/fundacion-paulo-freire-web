@@ -32,6 +32,7 @@ const { eyebrow, title, text, align = 'left', tag: Tag = 'h2', inverted = false,
   .sh--inv .sh__p { color: rgb(255 255 255 / 0.88); }
   @media (max-width: 720px) {
     .sh { flex-direction: column; align-items: flex-start; gap: var(--sp-md); margin-bottom: var(--sp-xl); }
-    .sh--center { align-items: flex-start; text-align: left; }
+    .sh--center { align-items: stretch; text-align: left; }
+    .sh__text { width: 100%; min-width: 0; }
   }
 </style>

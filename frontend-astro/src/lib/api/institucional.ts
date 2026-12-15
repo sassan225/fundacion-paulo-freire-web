@@ -1,5 +1,6 @@
 import { safe, strapiList } from '../strapi';
 import { blocksToHtml, blocksToText } from '../blocks';
+import { mediaToImagen } from '../media';
 import { SECCIONES, type SeccionKey } from '../../config/site';
 import type { ItemInstitucionalRaw, SeccionInst, SeccionInstitucionalRaw } from '../types';
 import { SECCIONES_RESPALDO, type SeccionRespaldo } from '../../data/respaldo';
@@ -20,21 +21,23 @@ function mapItem(it: ItemInstitucionalRaw & { lema?: string | null }, i: number)
   };
 }
 
-function mapSeccion(s: SeccionInstitucionalRaw): SeccionConLema {
+function mapSeccion(s: SeccionInstitucionalRaw, i: number): SeccionConLema {
   return {
     titulo: s.titulo,
     slug: s.slug ?? norm(s.titulo).replace(/[^a-z0-9]+/g, '-'),
+    orden: s.orden ?? i + 1,
     contenidoHtml: blocksToHtml(s.contenido),
     contenidoTexto: blocksToText(s.contenido),
+    imagen: mediaToImagen(s.imagen, s.titulo),
     items: (s.items ?? []).map(mapItem).sort((a, b) => a.orden - b.orden),
   };
 }
 
 export interface Institucional {
-  /** Secciones tal como vienen del CMS (o vacío si se usa respaldo) */
+  /** Secciones tal como vienen del CMS. */
   crudas: SeccionConLema[];
   get(key: SeccionKey): SeccionConLema;
-  /** true si la sección salió del CMS; false si se usó el respaldo del prototipo */
+  /** Indica si la sección viene del CMS. */
   esCms(key: SeccionKey): boolean;
 }
 
@@ -46,13 +49,13 @@ function buscar(crudas: SeccionConLema[], key: SeccionKey): SeccionConLema | und
 }
 
 /**
- * GET /api/seccion-institucionales?populate=items        (secciones + sus ítems)
+ * GET /api/seccion-institucionales?populate[0]=items&populate[1]=imagen
  * GET /api/items-institucionales?populate=*              (ítems con su sección; se usa para
  *                                                         completar secciones sin ítems anidados)
  */
-export async function getInstitucional(): Promise<Institucional> {
+export async function getInstitucional(usarRespaldoDeInicio = false): Promise<Institucional> {
   const secciones = await safe('seccion-institucionales', () =>
-    strapiList<SeccionInstitucionalRaw>('/api/seccion-institucionales?populate=items'),
+    strapiList<SeccionInstitucionalRaw>('/api/seccion-institucionales?populate[0]=items&populate[1]=imagen'),
   );
   const items = await safe('items-institucionales', () =>
     strapiList<ItemInstitucionalRaw>('/api/items-institucionales?populate=*'),
@@ -77,12 +80,15 @@ export async function getInstitucional(): Promise<Institucional> {
     get(key) {
       const encontrada = buscar(crudas, key);
       if (encontrada) return encontrada;
-      if (crudas.length) {
+      if (crudas.length && !usarRespaldoDeInicio) {
         console.warn(
-          `\x1b[33m[strapi] sección institucional "${key}" no encontrada en el CMS (slugs: ${crudas.map((c) => c.slug).join(', ')}). Se usa el respaldo del prototipo.\x1b[0m`,
+          `\x1b[33m[strapi] sección institucional "${key}" no encontrada en el CMS (slugs: ${crudas.map((c) => c.slug).join(', ')}).\x1b[0m`,
         );
       }
-      return SECCIONES_RESPALDO[key as keyof typeof SECCIONES_RESPALDO] as SeccionRespaldo as SeccionConLema;
+      if (usarRespaldoDeInicio) {
+        return SECCIONES_RESPALDO[key as keyof typeof SECCIONES_RESPALDO] as SeccionRespaldo as SeccionConLema;
+      }
+      return { titulo: '', slug: key, contenidoHtml: '', contenidoTexto: '', items: [] };
     },
   };
 }

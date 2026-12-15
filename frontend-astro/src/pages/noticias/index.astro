@@ -6,7 +6,7 @@ import { getNoticias } from '../../lib/api/noticias';
 const noticias = await getNoticias();
 ---
 <BaseLayout title="Noticias">
-  <PageHero title="Noticias y actividades" trail="Noticias" text="Novedades de los programas y comunidades de la Fundación Paulo Freire." />
+  <PageHero title="Noticias" trail="Noticias" />
   <section class="section section--pagina">
     <div class="container">
       {noticias.length ? (

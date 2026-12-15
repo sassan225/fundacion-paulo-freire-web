@@ -63,6 +63,7 @@ export interface SeccionInstitucionalRaw extends StrapiBase {
   slug?: string | null;
   contenido?: BlockNode[] | null;
   orden?: number | null;
+  imagen?: StrapiMedia | null;
   items?: ItemInstitucionalRaw[] | null;
 }
 
@@ -108,6 +109,17 @@ export interface AliadoRaw extends StrapiBase {
   orden?: number | null;
   sigla?: string | null;
   color?: string | null;
+}
+
+export interface Aliado {
+  nombre: string;
+  nombreCorto?: string;
+  zona: string;
+  municipio: string;
+  logo?: string;
+  sigla?: string;
+  color?: string;
+  vigente: boolean;
 }
 
 export type CategoriaDocumentoRaw = 'institucional' | 'informes' | 'financiero' | 'convenios';
@@ -165,6 +177,7 @@ export type IconoPrograma = 'megafono' | 'personas' | 'libro' | 'accesible';
 export interface Imagen {
   src: string;
   alt: string;
+  orden?: number;
   /** Pie de foto (p. ej. "Estimulación sensorial · Foto: Unsplash") */
   caption?: string;
 }
@@ -182,7 +195,7 @@ export interface Programa {
   acciones: string[];
   /** Si una acción empieza en negrita en el CMS, se muestra como tarjeta (título + descripción) */
   lineasAccion: { titulo: string; descripcion: string }[];
-  imagen: Imagen;
+  imagen: Imagen | null;
   proyectos?: string[];
   /** Ancla de la sección dentro de /programas */
   ancla: string;
@@ -206,8 +219,10 @@ export interface ItemInst {
 export interface SeccionInst {
   titulo: string;
   slug: string;
+  orden?: number;
   contenidoHtml: string;
   contenidoTexto: string;
+  imagen?: Imagen | null;
   items: ItemInst[];
 }
 

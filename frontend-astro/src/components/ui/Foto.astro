@@ -16,9 +16,9 @@ const { imagen, class: cls = '', loading = 'lazy', width, height } = Astro.props
   .foto img { width: 100%; height: 100%; object-fit: cover; }
   .foto__cap {
     position: absolute; left: 20px; bottom: 20px; max-width: calc(100% - 40px);
-    display: inline-flex; align-items: center; gap: 8px;
+    display: inline-flex; align-items: center; gap: 8px; min-width: 0;
     padding: 8px 14px; background: var(--fpf-fondo-superficie); color: var(--fpf-texto-principal);
-    border-radius: var(--r-pill); font-size: 0.8125rem; line-height: 1.2; color: var(--fpf-texto-principal);
+    border-radius: var(--r-pill); font-size: 0.875rem; line-height: 1.35; color: var(--fpf-texto-principal); overflow-wrap: anywhere;
   }
   .foto__cap :global(svg) { color: var(--fpf-texto-marca); flex: none; }
   @media (max-width: 720px) { .foto__cap { left: 12px; bottom: 12px; max-width: calc(100% - 24px); } }

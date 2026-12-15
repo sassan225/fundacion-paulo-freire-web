@@ -3,6 +3,7 @@
  * (programa.acciones_clave, seccion-institucional.contenido).
  */
 import type { BlockNode } from './types';
+import { mediaUrl } from './media';
 
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -42,6 +43,13 @@ export function blocksToHtml(blocks?: BlockNode[] | null): string {
           return `<h${b.level}>${inline(b.children)}</h${b.level}>`;
         case 'quote':
           return `<blockquote>${inline(b.children)}</blockquote>`;
+        case 'image': {
+          if (!b.image?.url) return '';
+          const src = esc(mediaUrl(b.image.url));
+          const alt = esc(b.image.alternativeText || b.image.caption || '');
+          const caption = b.image.caption ? `<figcaption>${esc(b.image.caption)}</figcaption>` : '';
+          return `<figure><img src="${src}" alt="${alt}">${caption}</figure>`;
+        }
         case 'list': {
           const tag = b.format === 'ordered' ? 'ol' : 'ul';
           return `<${tag}>${b.children.map((li) => `<li>${inline((li as { children: BlockNode[] }).children)}</li>`).join('')}</${tag}>`;

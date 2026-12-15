@@ -50,6 +50,18 @@ dd {
   margin: 0;
 }
 
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  overflow-wrap: break-word;
+}
+
 ul,
 ol {
   padding: 0;
@@ -122,6 +134,11 @@ button {
 .container--wide {
   max-width: calc(var(--container-wide) + var(--gutter-wide) * 2);
   padding-inline: var(--gutter-wide);
+}
+
+.container > *,
+.container--wide > * {
+  min-width: 0;
 }
 
 .section {
@@ -318,15 +335,28 @@ button {
 
 /* ---------- Tarjeta ---------- */
 .card {
+  min-width: 0;
   background: var(--fpf-fondo-superficie);
   border: 1px solid var(--fpf-borde-sutil);
   border-radius: var(--r-lg);
   box-shadow: var(--elev-1);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--fpf-borde-fuerte);
+    box-shadow: var(--elev-2);
+  }
 }
 
 /* ---------- Texto enriquecido (bloques de Strapi) ---------- */
 .richtext > * + * {
   margin-top: 1em;
+}
+.richtext {
+  overflow-wrap: anywhere;
 }
 .richtext strong {
   font-weight: 700;
@@ -348,5 +378,18 @@ button {
 @media (max-width: 720px) {
   body {
     padding-bottom: 72px;
+  }
+}
+
+@media (max-width: 360px) {
+  :root {
+    --gutter: 16px;
+    --gutter-wide: 16px;
+    --section-y: 2.5rem;
+  }
+
+  .btn {
+    white-space: normal;
+    text-align: center;
   }
 }

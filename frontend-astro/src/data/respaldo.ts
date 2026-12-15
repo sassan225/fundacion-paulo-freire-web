@@ -1,9 +1,8 @@
 /**
- * CONTENIDO DE RESPALDO (tomado literalmente del prototipo).
- * Se usa SOLO si Strapi no responde o devuelve vacío (y STRICT_API=false).
- * Sirve para desarrollar el diseño sin backend. En producción debe usarse STRICT_API=true.
+ * Contenido de respaldo exclusivo de la página de Inicio.
+ * Las demás páginas solo muestran contenido publicado desde Strapi.
  */
-import type { Programa, ProyectoRaw, SeccionInst, ItemInst } from '../lib/types';
+import type { Aliado, Programa, ProyectoRaw, SeccionInst, ItemInst } from '../lib/types';
 
 export const SITIO_RESPALDO = {
   nombre: 'Fundación Paulo Freire',
@@ -114,6 +113,17 @@ export const PROYECTOS_RESPALDO: ProyectoRaw[] = [
     concepto: 'Desarrollo integral y ejercicio de derechos mediante estrategias comunitarias, familiares y de incidencia en políticas públicas inclusivas.',
     anio_inicio: null, anio_fin: null, estado: 'en_diseno', entidad_aliada: 'Por definir — buscamos aliados',
   },
+];
+
+export const ALIADOS_RESPALDO: Aliado[] = [
+  { nombre: 'Asociación Virgen Niña', zona: 'Zona Los Andes · El Alto', municipio: 'El Alto', logo: '/img/aliado-virgen-nina.png', vigente: true },
+  { nombre: 'ASISDIS · Asociación de Inclusión Social para Personas con Discapacidad', zona: 'Zona San Pedro · La Paz', municipio: 'La Paz', logo: '/img/aliado-asisdis.png', vigente: true },
+  { nombre: 'Comunidad Autogestión Área CEDIN II y III', zona: 'Pampahasi · La Paz', municipio: 'La Paz', sigla: 'CEDIN', color: 'turquesa', vigente: true },
+  { nombre: 'Centro Cultural Motivación Artística', zona: 'Zona Castillo · El Alto', municipio: 'El Alto', sigla: 'CCMA', color: 'naranja', vigente: true },
+  { nombre: 'Cada Persona es Importante · FUCAPI', zona: 'Coroico · Nor Yungas', municipio: 'Coroico', logo: '/img/aliado-fucapi.png', vigente: true },
+  { nombre: 'Mujeres en Comunidad', zona: 'Zona San Jorge · La Paz', municipio: 'La Paz', sigla: 'MC', color: 'rosa', vigente: true },
+  { nombre: 'Fundación Down Bolivia', zona: 'Zona Pura Pura · La Paz', municipio: 'La Paz', logo: '/img/aliado-down-bolivia.png', vigente: true },
+  { nombre: 'Centro Voluntario de Cooperación al Desarrollo · CVCS / CESC Project', zona: 'Zona Sopocachi · La Paz', municipio: 'La Paz', logo: '/img/aliado-cesc.png', vigente: true },
 ];
 
 const item = (orden: number, titulo: string, descripcion: string, lema?: string): ItemInst & { lema?: string } => ({

@@ -2,6 +2,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(32px, 6vw, 96px);
+  min-width: 0;
   timeline-scope: --method-story;
 }
 
@@ -77,11 +78,13 @@
 }
 
 @media (max-width: 900px) {
-  .method-story { grid-template-columns: 1fr; gap: 0; }
-  .method-story__stage { top: 96px; z-index: 2; height: 40svh; padding-block: 12px 28px; margin-inline: calc(-1 * var(--gutter)); background: linear-gradient(var(--fpf-fondo-marca) 82%, transparent); }
+  .method-story { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .method-story__stage { top: 96px; z-index: 2; height: min(40svh, 84vw); padding: 8px; margin-inline: calc(-1 * var(--gutter)); overflow: hidden; background: linear-gradient(var(--fpf-fondo-marca) 82%, transparent); }
+  .method-story__svg { width: auto; max-width: 100%; }
   .method-story__counter { bottom: 4px; }
-  .method-story__steps { padding-block: 4vh 24vh; }
-  .method-story__step { min-height: 55svh; }
+  .method-story__steps { min-width: 0; padding-block: 4vh 24vh; }
+  .method-story__step { min-width: 0; min-height: 55svh; }
+  .method-story__step figure { min-width: 0; }
   .method-story__text { max-width: none; font-size: 1.125rem; }
 }
 
