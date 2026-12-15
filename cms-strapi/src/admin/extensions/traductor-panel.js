@@ -59,12 +59,17 @@ function traducirTexto(textoOriginal, elementoPadre) {
   if (!texto) return null;
 
   const etiqueta = elementoPadre.closest('label');
-  if (etiqueta && /api::imagen\.imagen/.test(window.location.pathname)) {
+  if (etiqueta) {
     const control = (etiqueta.htmlFor && document.getElementById(etiqueta.htmlFor))
       || etiqueta.querySelector('input, textarea, select');
     const nombreCampo = control && (control.dataset.fpfNombreCampo || control.name || '').split('.').pop();
-    if (nombreCampo === 'categoria' && /^(?:category|categoría)(?:\s*\*)?$/i.test(texto)) {
+    if (nombreCampo === 'categoria' && /api::imagen\.imagen/.test(window.location.pathname)
+      && /^(?:category|categoría)(?:\s*\*)?$/i.test(texto)) {
       return texto.endsWith('*') ? 'Dónde aparecerá la foto *' : 'Dónde aparecerá la foto';
+    }
+    if (nombreCampo === 'orden'
+      && /api::seccion-institucional\.seccion-institucional/.test(window.location.pathname)) {
+      return 'Orden del bloque';
     }
   }
 
@@ -253,6 +258,68 @@ function ocultarVolverCircularDeLaColeccion(raiz) {
     enlace.setAttribute('aria-hidden', 'true');
     enlace.setAttribute('tabindex', '-1');
   });
+}
+
+function ocultarCamposSeparadosDeNosotros() {
+  const ruta = window.location.pathname.replace(/%3A/gi, ':');
+  if (!/collection-types\/api::seccion-institucional\.seccion-institucional/.test(ruta)) return;
+
+  const normalizarEtiqueta = (etiqueta) => etiqueta.textContent
+    .replace(/\s+/g, ' ')
+    .replace(/i\s*$/, '')
+    .replace(/\s*\*$/, '')
+    .trim()
+    .toLocaleLowerCase();
+  const campoDeEtiqueta = (etiqueta) => {
+    const texto = normalizarEtiqueta(etiqueta);
+    if (texto === 'listas de esta sección' || texto === 'items') return 'items';
+    if (texto === 'slug' || texto.startsWith('enlace corto')) return 'slug';
+    return '';
+  };
+  const etiquetas = Array.from(document.querySelectorAll('label'))
+    .map((etiqueta) => ({ etiqueta, campo: campoDeEtiqueta(etiqueta) }))
+    .filter(({ campo }) => campo);
+  const campos = new Set(['items', 'slug']);
+  const controles = Array.from(document.querySelectorAll('[name]'))
+    .filter((control) => campos.has((control.getAttribute('name') || '').split('.').pop()));
+
+  const ocultar = (contenedor) => {
+    contenedor.dataset.fpfOculto = 'si';
+    contenedor.setAttribute('aria-hidden', 'true');
+  };
+
+  controles.forEach((control) => {
+    const nombre = (control.getAttribute('name') || '').split('.').pop();
+    let contenedor = control.parentElement;
+    for (let nivel = 0; contenedor && nivel < 10; nivel += 1) {
+      if (etiquetas.some(({ etiqueta, campo }) => campo === nombre && contenedor.contains(etiqueta))) {
+        ocultar(contenedor);
+        break;
+      }
+      contenedor = contenedor.parentElement;
+    }
+  });
+
+  etiquetas.forEach(({ etiqueta, campo }) => {
+    let contenedor = etiqueta.parentElement;
+    for (let nivel = 0; contenedor && nivel < 8; nivel += 1) {
+      const selector = campo === 'items'
+        ? 'input[type="relation"], [name="items"], [role="combobox"], button:not(.fpf-campo-ayuda)'
+        : '[name="slug"], input, textarea';
+      if (contenedor.querySelector(selector)) {
+        ocultar(contenedor);
+        break;
+      }
+      contenedor = contenedor.parentElement;
+    }
+  });
+}
+
+// Se conservan las relaciones antiguas para el sitio, sin mostrarlas en el formulario simple.
+function ocultarCamposTecnicosDeNosotros() {
+  const ruta = window.location.pathname.replace(/%3A/gi, ':');
+  if (!/collection-types\/api::seccion-institucional\.seccion-institucional/.test(ruta)) return;
+  ocultarCamposSeparadosDeNosotros();
 }
 
 let menuContenidoActual;
@@ -473,12 +540,18 @@ function ponerIconosDeAyuda(raiz) {
       etiquetasCampos[campo].toLocaleLowerCase() === textoEtiqueta.toLocaleLowerCase());
     const esDestinoDeFoto = nombreCampo === 'categoria'
       && /api::imagen\.imagen/.test(window.location.pathname);
+    const esFotoDeBloqueNosotros = nombreCampo === 'imagen'
+      && /api::seccion-institucional\.seccion-institucional/.test(window.location.pathname);
     const descripcion = esDestinoDeFoto
       ? categoriaDeFotoPorDefecto() === 'nosotros'
         ? 'Esta foto se guardará únicamente en Nosotros.'
         : categoriaDeFotoPorDefecto() === 'galeria'
           ? 'Esta foto se guardará únicamente en Inicio.'
           : 'El destino de la foto se define desde el apartado del menú.'
+      : esFotoDeBloqueNosotros
+        ? 'Sube o elige aquí la foto que acompañará a este texto en Nosotros.'
+      : nombreCampo === 'orden' && /api::seccion-institucional\.seccion-institucional/.test(window.location.pathname)
+        ? 'Este número ordena los bloques completos de Nosotros: el 1 aparece primero. No ordena la foto dentro del bloque.'
       : nombreCampo === 'orden' && /api::imagen\.imagen/.test(window.location.pathname)
         ? 'Indica el lugar de esta foto en la sección. Usa un número entero desde 1: 1 aparece primero y no repitas el mismo número en esta sección.'
       : descripcionesCampos[nombreCampo] || descripcionesCampos[nombrePorEtiqueta]
@@ -979,6 +1052,7 @@ function revisarTodo(raiz) {
   nombrarBotonDeCreacion(raiz);
   ocultarUsuariosDeLaApi(raiz);
   ocultarVolverCircularDeLaColeccion(raiz);
+  ocultarCamposTecnicosDeNosotros();
   ponerIconosDeAyuda(raiz);
   ponerNotasDeAyuda(raiz);
   prepararValidacionesNumericas(raiz);

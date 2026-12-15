@@ -141,6 +141,38 @@ async function validarPosicionDeFoto(event, strapi) {
   }
 }
 
+async function validarOrdenDeBloqueNosotros(event, strapi) {
+  if (event.model?.uid !== 'api::seccion-institucional.seccion-institucional') return;
+
+  const data = event.params.data || {};
+  const where = event.params.where || {};
+  const actual = await consultaFilaActual(
+    strapi,
+    'seccion_institucionales',
+    where,
+    ['id', 'document_id', 'orden'],
+  );
+  const tieneOrden = Object.prototype.hasOwnProperty.call(data, 'orden');
+  const orden = tieneOrden ? data.orden : actual?.orden;
+  if (orden === undefined || orden === null || orden === '') return;
+  if (!Number.isInteger(orden) || orden < 1) {
+    throw new ValidationError('La posición del bloque debe ser un número entero igual o mayor que 1.');
+  }
+  if (!tieneOrden) return;
+
+  let consulta = strapi.db.connection('seccion_institucionales')
+    .select('id')
+    .where({ orden });
+  const documentId = actual?.document_id || where.documentId || data.documentId;
+  if (documentId) consulta = consulta.whereNot('document_id', documentId);
+  else if (actual?.id !== undefined) consulta = consulta.whereNot('id', actual.id);
+  consulta = usarTransaccion(consulta, event);
+
+  if (await consulta.first()) {
+    throw new ValidationError('Ya existe otro bloque de Nosotros con esa posición. Elige un número diferente.');
+  }
+}
+
 async function validarAniosDeProyecto(event, strapi) {
   if (event.model?.uid !== 'api::proyecto.proyecto') return;
 
@@ -200,10 +232,12 @@ module.exports = {
     strapi.db.lifecycles.subscribe({
       beforeCreate: (event) => Promise.all([
         validarPosicionDeFoto(event, strapi),
+        validarOrdenDeBloqueNosotros(event, strapi),
         validarAniosDeProyecto(event, strapi),
       ]),
       beforeUpdate: (event) => Promise.all([
         validarPosicionDeFoto(event, strapi),
+        validarOrdenDeBloqueNosotros(event, strapi),
         validarAniosDeProyecto(event, strapi),
       ]),
       afterCreate: avisar,

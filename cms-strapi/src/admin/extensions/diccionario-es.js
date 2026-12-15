@@ -252,7 +252,7 @@ export const nombresDeTipos = {
   'Noticia': 'Noticias',
   'Programa': 'Programas',
   'Proyecto': 'Proyectos',
-  'Seccion Institucional': 'Nosotros: textos y listas',
+  'Seccion Institucional': 'Bloques de Nosotros',
   'Suscriptor Boletin': 'Personas suscritas al boletín',
   'User': 'Usuarios de la API',
   'Configuracion Sitio': 'Datos de la Fundación',
@@ -269,7 +269,7 @@ export const nombresDeCreacion = {
   noticia: 'nueva noticia',
   programa: 'nuevo programa',
   proyecto: 'nuevo proyecto',
-  'seccion-institucional': 'nuevo contenido de Nosotros',
+  'seccion-institucional': 'nuevo bloque de Nosotros',
   'suscriptor-boletin': 'nueva persona suscrita al boletín',
 };
 

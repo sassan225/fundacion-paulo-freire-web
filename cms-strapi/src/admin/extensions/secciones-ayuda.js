@@ -51,10 +51,10 @@ export const ayudaPorSeccion = {
     seVe: 'Nosotros e Inicio',
   },
   'seccion-institucional': {
-    nombre: 'Nosotros: textos y listas',
-    sirve: 'Aquí editas los apartados de la página Nosotros: historia, misión, visión y más.',
-    puedes: ['Escribir o corregir el texto del apartado', 'Añadir listas como principios o pasos en "Listas de esta sección"', 'Elegir el orden en que aparece'],
-    seVe: 'Nosotros; algunos textos también aparecen en Inicio',
+    nombre: 'Bloques de Nosotros',
+    sirve: 'Cada bloque reúne en un solo formulario su título, texto y foto.',
+    puedes: ['Escribir o corregir el título y el texto', 'Subir o elegir la foto que irá junto al texto', 'Ordenar los bloques: el 1 aparece primero'],
+    seVe: 'En la página Nosotros',
   },
   'mensaje-contacto': {
     nombre: 'Mensajes recibidos',

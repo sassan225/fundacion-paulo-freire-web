@@ -935,7 +935,7 @@ export interface ApiSeccionInstitucionalSeccionInstitucional
   extends Struct.CollectionTypeSchema {
   collectionName: 'seccion_institucionales';
   info: {
-    displayName: 'Seccion Institucional';
+    displayName: 'Bloque de Nosotros';
     pluralName: 'seccion-institucionales';
     singularName: 'seccion-institucional';
   };
@@ -947,6 +947,7 @@ export interface ApiSeccionInstitucionalSeccionInstitucional
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    imagen: Schema.Attribute.Media<'images'>;
     items: Schema.Attribute.Relation<
       'oneToMany',
       'api::item-institucional.item-institucional'

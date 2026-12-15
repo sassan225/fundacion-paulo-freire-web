@@ -5,8 +5,7 @@ const GRUPOS = [
     { tipo: 'noticia' },
   ] },
   { titulo: 'Nosotros', tipos: [
-    { tipo: 'seccion-institucional' },
-    { tipo: 'imagen', etiqueta: 'Fotos de Nosotros', categoria: 'nosotros' },
+    { tipo: 'seccion-institucional', etiqueta: 'Bloques de Nosotros' },
   ] },
   { titulo: 'Programas', tipos: [{ tipo: 'programa' }] },
   { titulo: 'Proyectos', tipos: [{ tipo: 'proyecto' }] },
@@ -19,7 +18,7 @@ const GRUPOS = [
 const ETIQUETAS = {
   'configuracion-sitio': 'Datos de la Fundación',
   noticia: 'Noticias',
-  'seccion-institucional': 'Nosotros: textos y listas',
+  'seccion-institucional': 'Bloques de Nosotros',
   programa: 'Programas',
   proyecto: 'Proyectos',
   aliado: 'Organizaciones aliadas',
