@@ -6,6 +6,7 @@ import { iniciarVigilante } from './extensions/vigilante-panel.js';
 import { iniciarTraductor } from './extensions/traductor-panel.js';
 import { montarHojasDeEntrada } from './extensions/hojas-entrada.js';
 import { montarAyudaGuiada } from './extensions/ayuda-guiada.js';
+import { ocultarOpcionesTecnicas } from './extensions/opciones-avanzadas.js';
 import { apagarRecorridosGuiados } from './extensions/sin-recorridos.js';
 import logoEntrada from './extensions/logo-entrada.png';
 import logoMenu from './extensions/logo-menu.png';
@@ -40,6 +41,7 @@ const bootstrap = () => {
   iniciarVigilante(); // sabe en qué pantalla estamos y si el modo es claro u oscuro
   iniciarTraductor(); // pasa al español lo que Strapi dejó en inglés
   montarHojasDeEntrada(); // hojas de colores en la entrada
+  ocultarOpcionesTecnicas(); // quita llaves de la API, constructor, extensiones y ajustes técnicos
   montarAyudaGuiada(); // botón "¿Cómo se usa?" y botón de modo claro / oscuro
 };
 
