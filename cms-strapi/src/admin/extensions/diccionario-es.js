@@ -89,6 +89,26 @@ export const textosExactos = {
   'System': 'Igual que mi equipo',
   'Light': 'Claro',
   'Dark': 'Oscuro',
+  // Palabras sueltas que faltaban (sin spanglish)
+  'Confirmed': 'Confirmada',
+  'Blocked': 'Bloqueado',
+  'Role': 'Rol',
+  'Remove': 'Eliminar',
+  'Retry': 'Reintentar',
+  'Upload failed': 'Falló la carga',
+  'Upload failed.': 'Falló la carga',
+  'Internal Server Error': 'Error del servidor',
+  'Forbidden': 'No tienes permiso para esto',
+  'Not Found': 'No se encontró',
+  'Bad Request': 'La solicitud no es correcta',
+  'Unauthorized': 'Necesitas iniciar sesión',
+  'Email or Username are already taken': 'Ese correo o ese usuario ya existe',
+  'Email already taken': 'Ese correo ya existe',
+  'Username already taken': 'Ese usuario ya existe',
+  'This attribute must be unique': 'Este dato ya existe, escribe otro',
+  'An error occurred': 'Ocurrió un error',
+  'Something went wrong': 'Algo salió mal',
+
   // Más textos que aparecen en distintas pantallas
   'Close the banner.': 'Cerrar el aviso.',
   'No assets yet': 'Todavía no hay archivos',
@@ -150,6 +170,10 @@ export const textosExactos = {
 // ---------- 2. Frases con números o variables ----------
 // Cada regla: [cómo se reconoce, cómo queda]. $1, $2 son las partes que cambian.
 export const patrones = [
+  // "role is a required field" → "Falta llenar: Rol"
+  [/^([a-z][a-z0-9_]*) is a required field$/, (_todo, campo) => `Falta llenar: ${etiquetasCampos[campo] || campo.replace(/_/g, ' ')}`],
+  [/^([a-z][a-z0-9_]*) must be at least (\d+) characters?$/, (_todo, campo, n) => `${etiquetasCampos[campo] || campo} debe tener al menos ${n} letras`],
+  [/^([a-z][a-z0-9_]*) must be a valid email$/, 'Escribe un correo válido'],
   [/^Home \((\d+) items?\)$/, 'Inicio ($1 elementos)'],
   [/^(.+) \((\d+) items?\)$/, '$1 ($2 elementos)'],
   [/^(\d+) assets? selected$/, '$1 archivos elegidos'],
@@ -184,6 +208,12 @@ export const nombresDeTipos = {
 
 // ---------- 4. Nombres de los campos (como se escriben en el sistema → como se leen) ----------
 export const etiquetasCampos = {
+  confirmed: 'Confirmada',
+  blocked: 'Bloqueado',
+  role: 'Rol',
+  username: 'Usuario',
+  email: 'Correo',
+  password: 'Contraseña',
   nombre: 'Nombre',
   nombre_completo: 'Nombre completo',
   nombre_institucion: 'Nombre de la institución',
@@ -271,3 +301,25 @@ export const placeholdersCampos = {
   horario_atencion: 'Ejemplo: Lun a vie, 9 a 17',
   resumen: 'La noticia en dos líneas',
 };
+
+// ---------- 4. Campos que apuntan a otro contenido (relaciones) ----------
+// campo → [plural, singular]. Sirve para decir "No hay proyectos disponibles" y "Crear un proyecto"
+export const nombresDeRelaciones = {
+  proyectos: ['proyectos', 'proyecto'],
+  programas: ['programas', 'programa'],
+  items: ['puntos de "Nosotros"', 'punto de "Nosotros"'],
+  seccion: ['textos de "Nosotros"', 'texto de "Nosotros"'],
+  role: ['roles', 'rol'],
+};
+
+// ---------- 5. Notas cortas debajo de algunos campos ----------
+export const notasDeCampos = {
+  blocked: 'Si activas esto, el usuario no podrá iniciar sesión.',
+  confirmed: 'Solo activa esto cuando el usuario haya verificado su correo.',
+};
+
+// ---------- 6. Colores de la Fundación (campo "Color") ----------
+export const coloresFundacion = [
+  ['rojo', '#e23b3b'], ['naranja', '#f27a1a'], ['amarillo', '#f7c21b'], ['verde', '#3fa45b'],
+  ['turquesa', '#16a2b3'], ['azul', '#2c4fa3'], ['morado', '#6e3fb0'], ['rosa', '#d6408a'],
+];
