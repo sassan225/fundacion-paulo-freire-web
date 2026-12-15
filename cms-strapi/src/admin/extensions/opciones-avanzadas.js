@@ -18,6 +18,7 @@ const PAGINAS_ESCONDIDAS = [
 // Dónde mandamos a la persona si entra a una página escondida
 const PAGINA_DE_INICIO = '/admin';
 const PAGINA_DE_AJUSTES = '/admin/settings/users';
+let rutaRevisada = '';
 
 function modoTecnicoActivado() {
   try {
@@ -32,8 +33,13 @@ function esPaginaEscondida(ruta) {
 }
 
 // Esconde los enlaces del menú que llevan a páginas técnicas
-function esconderEnlaces() {
-  document.querySelectorAll('a[href]').forEach((enlace) => {
+function esconderEnlaces(raiz = document.body) {
+  const enlaces = Array.from(raiz.querySelectorAll('a[href]'));
+  if (raiz.matches && raiz.matches('a[href]')) enlaces.unshift(raiz);
+  if (enlaces.length === 0) return;
+
+  let ocultoAlguno = false;
+  enlaces.forEach((enlace) => {
     if (enlace.closest('.fpf-ayuda__panel, .fpf-flotante')) return;
     let ruta = '';
     try {
@@ -44,9 +50,12 @@ function esconderEnlaces() {
     const esExternoDeStrapi = /(^|\.)strapi\.io$/.test(enlace.hostname); // tienda de extensiones, documentación…
     if (!esPaginaEscondida(ruta) && !esExternoDeStrapi) return;
     const caja = enlace.closest('li') || enlace;
-    if (caja.dataset.fpfOculto !== 'si') caja.dataset.fpfOculto = 'si';
+    if (caja.dataset.fpfOculto !== 'si') {
+      caja.dataset.fpfOculto = 'si';
+      ocultoAlguno = true;
+    }
   });
-  esconderTitulosSinEnlaces();
+  if (ocultoAlguno) esconderTitulosSinEnlaces();
 }
 
 // En Ajustes, si un grupo se quedó sin enlaces, escondemos también su título
@@ -61,6 +70,8 @@ function esconderTitulosSinEnlaces() {
 // Si alguien escribe la dirección a mano, lo llevamos a un lugar seguro
 function sacarDePaginasEscondidas() {
   const ruta = window.location.pathname;
+  if (ruta === rutaRevisada) return;
+  rutaRevisada = ruta;
   let destino = '';
   if (/^\/admin\/settings\/?$/.test(ruta) || /\/settings\/application-infos/.test(ruta)) destino = PAGINA_DE_AJUSTES;
   else if (esPaginaEscondida(ruta)) destino = PAGINA_DE_INICIO;
@@ -71,11 +82,22 @@ function sacarDePaginasEscondidas() {
 
 export function ocultarOpcionesTecnicas() {
   if (modoTecnicoActivado()) return;
-  const revisar = () => {
+  const revisarRuta = () => {
     sacarDePaginasEscondidas();
-    esconderEnlaces();
+    esconderEnlaces(document.body);
   };
-  new MutationObserver(revisar).observe(document.body, { childList: true, subtree: true });
-  window.addEventListener('popstate', revisar);
-  revisar();
+  const observarCambios = (registros) => {
+    sacarDePaginasEscondidas();
+    registros.forEach((registro) => {
+      if (registro.type !== 'childList') return;
+      registro.addedNodes.forEach((nodo) => {
+        const elemento = nodo.nodeType === Node.ELEMENT_NODE ? nodo : nodo.parentElement;
+        if (!elemento) return;
+        if (elemento.matches('a[href]') || elemento.querySelector('a[href]')) esconderEnlaces(elemento);
+      });
+    });
+  };
+  new MutationObserver(observarCambios).observe(document.body, { childList: true, subtree: true });
+  window.addEventListener('popstate', revisarRuta);
+  revisarRuta();
 }

@@ -45,13 +45,13 @@ export const ayudaPorSeccion = {
     seVe: 'Inicio y Nosotros',
   },
   'item-institucional': {
-    nombre: 'Puntos de "Nosotros"',
-    sirve: 'Cada punto de las listas de la página Nosotros: principios, políticas, fortalezas y pasos.',
+    nombre: 'Elementos de Nosotros',
+    sirve: 'Cada elemento de las listas de la página Nosotros: principios, políticas, fortalezas y pasos.',
     puedes: ['Cambiar el título y la descripción de un punto', 'Elegir a qué sección pertenece', 'Cambiar el orden en que salen'],
     seVe: 'Nosotros e Inicio',
   },
   'seccion-institucional': {
-    nombre: 'Textos de "Nosotros"',
+    nombre: 'Textos de la sección Nosotros',
     sirve: 'Los textos grandes de la página Nosotros: historia, misión, visión y más.',
     puedes: ['Corregir un texto', 'Cambiar el orden de las secciones'],
     seVe: 'Nosotros, Inicio y Proyectos',
