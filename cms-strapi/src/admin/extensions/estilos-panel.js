@@ -222,10 +222,10 @@ html[data-fpf-pagina='entrada'] .fpf-flotante, html[data-fpf-pagina='entrada'] .
 
 /* Celulares y tabletas: el menú pasa arriba, los botones van abajo a la derecha y se deja espacio al final */
 @media (max-width: 1023px) {
-  .fpf-flotante { left: auto; right: 12px; bottom: 12px; flex-direction: row; }
+  .fpf-flotante { left: auto; right: 12px; bottom: 84px; flex-direction: row; } /* arriba de la barra Guardar / Publicar */
   .fpf-modo__texto, .fpf-ayuda__texto { display: none; }
   #strapi { padding-bottom: 72px; }
-  .fpf-ayuda__panel { left: 12px; right: 12px; bottom: 66px; width: auto; max-height: calc(100vh - 86px); transform-origin: bottom right; }
+  .fpf-ayuda__panel { left: 12px; right: 12px; bottom: 138px; width: auto; max-height: calc(100vh - 160px); transform-origin: bottom right; }
   .fpf-ayuda__titulo { font-size: 23px; }
 }
 /* Ninguna letra se monta sobre otra */
@@ -237,6 +237,52 @@ h1, h2, h3, label, td, th { overflow-wrap: anywhere; }
 /* Casillas: el texto de ayuda se corta con "…" en vez de pisar las flechitas, y los números dejan sitio */
 input[name]::placeholder { text-overflow: ellipsis; }
 input[type='number'][name] { padding-right: 36px !important; }
+
+/* ---------- Opciones técnicas escondidas ---------- */
+[data-fpf-oculto='si'] { display: none !important; }
+
+/* ---------- Notas cortas debajo de los campos ---------- */
+.fpf-nota {
+  margin: 6px 0 0; padding: 8px 12px; border-radius: 10px; font-size: 14px; line-height: 1.4;
+  background: var(--fpf-aviso); color: var(--fpf-texto); border-left: 4px solid #f7c21b;
+}
+
+/* ---------- Selector de colores ---------- */
+.fpf-color-oculto { position: absolute !important; width: 1px !important; height: 1px !important; min-height: 0 !important; opacity: 0 !important; overflow: hidden !important; pointer-events: none !important; }
+.fpf-eligiendo [role='listbox'], .fpf-eligiendo [data-radix-popper-content-wrapper] { opacity: 0 !important; pointer-events: none !important; }
+.fpf-colores { padding: 10px 0 2px; }
+.fpf-colores__fila { display: flex; flex-wrap: wrap; gap: 8px; }
+.fpf-color {
+  width: 34px; height: 34px; padding: 0; border-radius: 50%; cursor: pointer; background: var(--c);
+  border: 3px solid var(--fpf-superficie); box-shadow: 0 0 0 2px var(--fpf-borde-campo); position: relative;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.fpf-color:hover:not(:disabled) { transform: scale(1.15); box-shadow: 0 0 0 3px var(--c), 0 6px 14px var(--fpf-sombra); }
+.fpf-color[aria-checked='true'] { transform: scale(1.06); box-shadow: 0 0 0 4px var(--fpf-texto), 0 6px 14px var(--fpf-sombra); }
+.fpf-color[aria-checked='true']::after {
+  content: ''; position: absolute; left: 9px; top: 4px; width: 7px; height: 14px; border: solid #fff; border-width: 0 3px 3px 0;
+  rotate: 45deg; filter: drop-shadow(0 1px 1px rgba(0,0,0,.5));
+}
+.fpf-color:disabled { opacity: .5; cursor: not-allowed; }
+.fpf-colores__leyenda { margin: 8px 0 0; font-size: 14px; color: var(--fpf-texto-suave); }
+
+/* ---------- Avisos de arriba (guardado, errores) ---------- */
+[data-sonner-toaster] { --offset-top: 76px !important; --width: min(440px, calc(100vw - 32px)) !important; }
+[data-sonner-toast] {
+  background: var(--fpf-superficie) !important; color: var(--fpf-texto) !important;
+  border: 2px solid var(--fpf-borde-campo) !important; border-left-width: 8px !important;
+  border-radius: 14px !important; box-shadow: 0 14px 34px var(--fpf-sombra) !important; padding: 0 !important;
+}
+[data-sonner-toast] div { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+[data-sonner-toast] p, [data-sonner-toast] span, [data-sonner-toast] [role='alert'] { color: var(--fpf-texto) !important; font-size: 15.5px !important; line-height: 1.4 !important; }
+[data-sonner-toast] svg { flex: none; }
+[data-sonner-toast][data-fpf-aviso='error'] { border-color: #e23b3b !important; }
+[data-sonner-toast][data-fpf-aviso='error'] svg { color: #e23b3b !important; }
+[data-sonner-toast][data-fpf-aviso='ok'] { border-color: #3fa45b !important; }
+[data-sonner-toast][data-fpf-aviso='ok'] svg { color: #3fa45b !important; }
+[data-sonner-toast][data-fpf-aviso='info'] { border-color: #16a2b3 !important; }
+[data-sonner-toast] button { border-radius: 50% !important; background: transparent !important; color: var(--fpf-texto) !important; border: 0 !important; }
+[data-sonner-toast] button svg { color: var(--fpf-texto) !important; }
 
 /* Para quien prefiere menos movimiento */
 @media (prefers-reduced-motion: reduce) {
