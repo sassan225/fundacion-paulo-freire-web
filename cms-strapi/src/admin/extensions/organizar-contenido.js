@@ -199,6 +199,16 @@ function ocultarTitulosNativos(raiz) {
 }
 
 function montarMenu() {
+  if (!rutaActualDelPanel().includes('/content-manager')) {
+    if (menuPersonalizado?.isConnected) menuPersonalizado.remove();
+    restaurarEnlacesOriginales();
+    menuPersonalizado = null;
+    raizActual = null;
+    firmaActual = '';
+    window.sessionStorage.removeItem('fpf-destino-foto');
+    return;
+  }
+
   if (!rutaActualDelPanel().includes('api::imagen.imagen')) {
     window.sessionStorage.removeItem('fpf-destino-foto');
   }
