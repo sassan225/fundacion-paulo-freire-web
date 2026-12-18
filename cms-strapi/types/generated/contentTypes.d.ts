@@ -521,6 +521,10 @@ export interface ApiAliadoAliado extends Struct.CollectionTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    voluntarios: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::voluntario.voluntario'
+    >;
     zona: Schema.Attribute.String;
   };
 }
@@ -552,6 +556,24 @@ export interface ApiConfiguracionSitioConfiguracionSitio
     > &
       Schema.Attribute.Private;
     logo: Schema.Attribute.Media<'images'>;
+    mostrar_actividades: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<true>;
+    mostrar_aliados: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<true>;
+    mostrar_como_ayudar: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<true>;
+    mostrar_contacto: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<true>;
+    mostrar_nosotros: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<true>;
+    mostrar_programas: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<true>;
+    mostrar_proyectos: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<true>;
+    mostrar_transparencia: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<true>;
+    mostrar_voluntarios: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<true>;
     nit: Schema.Attribute.String;
     nombre_institucion: Schema.Attribute.String & Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
@@ -633,12 +655,14 @@ export interface ApiFinanciadorFinanciador extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    descripcion: Schema.Attribute.Text;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::financiador.financiador'
     > &
       Schema.Attribute.Private;
+    logo: Schema.Attribute.Media<'images'>;
     nombre: Schema.Attribute.String & Schema.Attribute.Required;
     orden: Schema.Attribute.Integer &
       Schema.Attribute.SetMinMax<
@@ -647,7 +671,9 @@ export interface ApiFinanciadorFinanciador extends Struct.CollectionTypeSchema {
         },
         number
       >;
+    pais: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
+    sitio_web: Schema.Attribute.String;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -998,6 +1024,64 @@ export interface ApiSuscriptorBoletinSuscriptorBoletin
       'api::suscriptor-boletin.suscriptor-boletin'
     > &
       Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiVoluntarioVoluntario extends Struct.CollectionTypeSchema {
+  collectionName: 'voluntarios';
+  info: {
+    displayName: 'Voluntario';
+    pluralName: 'voluntarios';
+    singularName: 'voluntario';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    aliado: Schema.Attribute.Relation<'manyToOne', 'api::aliado.aliado'>;
+    anio_fin: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 2100;
+          min: 1990;
+        },
+        number
+      >;
+    anio_inicio: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 2100;
+          min: 1990;
+        },
+        number
+      >;
+    area_o_rol: Schema.Attribute.String;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    descripcion: Schema.Attribute.Text;
+    estado: Schema.Attribute.Enumeration<['actual', 'pasado']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'actual'>;
+    foto: Schema.Attribute.Media<'images'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::voluntario.voluntario'
+    > &
+      Schema.Attribute.Private;
+    nombre: Schema.Attribute.String & Schema.Attribute.Required;
+    orden: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
     publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -1552,6 +1636,7 @@ declare module '@strapi/strapi' {
       'api::proyecto.proyecto': ApiProyectoProyecto;
       'api::seccion-institucional.seccion-institucional': ApiSeccionInstitucionalSeccionInstitucional;
       'api::suscriptor-boletin.suscriptor-boletin': ApiSuscriptorBoletinSuscriptorBoletin;
+      'api::voluntario.voluntario': ApiVoluntarioVoluntario;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

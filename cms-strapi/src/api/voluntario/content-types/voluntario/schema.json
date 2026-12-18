@@ -1,0 +1,61 @@
+{
+  "kind": "collectionType",
+  "collectionName": "voluntarios",
+  "info": {
+    "singularName": "voluntario",
+    "pluralName": "voluntarios",
+    "displayName": "Voluntario"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "nombre": {
+      "type": "string",
+      "required": true
+    },
+    "estado": {
+      "type": "enumeration",
+      "enum": [
+        "actual",
+        "pasado"
+      ],
+      "default": "actual",
+      "required": true
+    },
+    "area_o_rol": {
+      "type": "string"
+    },
+    "descripcion": {
+      "type": "text"
+    },
+    "anio_inicio": {
+      "type": "integer",
+      "min": 1990,
+      "max": 2100
+    },
+    "anio_fin": {
+      "type": "integer",
+      "min": 1990,
+      "max": 2100
+    },
+    "foto": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "aliado": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::aliado.aliado",
+      "inversedBy": "voluntarios"
+    },
+    "orden": {
+      "type": "integer",
+      "min": 1
+    }
+  }
+}
