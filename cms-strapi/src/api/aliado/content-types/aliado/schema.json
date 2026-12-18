@@ -45,6 +45,15 @@
     "nombre_completo": {
       "type": "string"
     },
+    "objetivo": {
+      "type": "text"
+    },
+    "centros_servicio": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::centro-servicio.centro-servicio",
+      "mappedBy": "aliados"
+    },
     "sigla": {
       "type": "string"
     },

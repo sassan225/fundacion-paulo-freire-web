@@ -73,7 +73,7 @@ const filtros = ['Todos', ...municipios];
   .cabecera { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
   .filtros { display: flex; flex-wrap: wrap; gap: 8px; }
   .filtros button { min-height: 42px; padding: 8px 16px; border: 1px solid var(--fpf-borde-fuerte); border-radius: var(--r-pill); background: var(--fpf-fondo-superficie); color: var(--fpf-texto-principal); font-weight: 700; }
-  .filtros button[aria-pressed='true'] { border-color: var(--fpf-accion-primaria); background: var(--fpf-fondo-acento); color: var(--fpf-texto-marca); }
+  .filtros button[aria-pressed='true'] { border-color: transparent; background: var(--brand-gradient); color: var(--fpf-texto-invertido); }
   .rej { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
   .vacio { padding: 24px; color: var(--fpf-texto-secundario); }
   .financiadores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }

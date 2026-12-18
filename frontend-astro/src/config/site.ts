@@ -6,24 +6,22 @@
 export const NAV = [
   { id: 'inicio', label: 'Inicio', href: '/' },
   { id: 'nosotros', label: 'Nosotros', href: '/nosotros' },
-  { id: 'programas', label: 'Programas', href: '/programas' },
-  { id: 'proyectos', label: 'Proyectos', href: '/proyectos' },
+  { id: 'programas-proyectos', label: 'Programas y proyectos', href: '/programas' },
   { id: 'aliados', label: 'Aliados', href: '/aliados' },
+  { id: 'voluntarios', label: 'Voluntariado', href: '/voluntarios' },
+  { id: 'actualidad', label: 'Noticias y actividades', href: '/noticias' },
   { id: 'transparencia', label: 'Transparencia', href: '/transparencia' },
   { id: 'contacto', label: 'Contacto', href: '/contacto' },
 ] as const;
 export type NavId = (typeof NAV)[number]['id'];
 
-/** Hojas de color del menú móvil (en el orden del mockup). */
-export const NAV_COLORS = ['rojo', 'naranja', 'amarillo', 'verde', 'turquesa', 'azul', 'rosa'] as const;
-
 export const FOOTER_NAV = [
   { label: 'Nosotros', href: '/nosotros' },
-  { label: 'Programas', href: '/programas' },
-  { label: 'Proyectos', href: '/proyectos' },
+  { label: 'Programas y proyectos', href: '/programas' },
   { label: 'Aliados y convenios', href: '/aliados' },
+  { label: 'Voluntariado', href: '/voluntarios' },
   { label: 'Transparencia', href: '/transparencia' },
-  { label: 'Noticias', href: '/noticias' },
+  { label: 'Noticias y actividades', href: '/noticias' },
 ];
 
 // TODO(backend): las rutas de Participa aún no existen como páginas en el diseño.
@@ -32,7 +30,7 @@ export const FOOTER_PARTICIPA = [
   { label: 'Voluntariado', href: '/contacto' },
   { label: 'Donaciones', href: '/contacto' },
   { label: 'Alianzas institucionales', href: '/contacto' },
-  { label: 'Noticias', href: '/noticias' },
+  { label: 'Noticias y actividades', href: '/noticias' },
 ];
 
 /** Respaldo visual si todavía no se cargaron redes sociales reales en el CMS. */

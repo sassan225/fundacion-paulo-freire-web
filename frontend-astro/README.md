@@ -76,7 +76,7 @@ Si Strapi no está disponible, el sitio igual se ve (usa el contenido de respald
 - Base de datos (Supabase → Connect → *Session pooler*): `DATABASE_HOST` (`aws-…pooler.supabase.com`), `DATABASE_PORT=5432`, `DATABASE_NAME=postgres`, `DATABASE_USERNAME` (`postgres.<ref-proyecto>`), `DATABASE_PASSWORD`, `DATABASE_SSL=true`.
 - Archivos (Supabase → Storage → S3 connection): `SUPABASE_S3_ACCESS_KEY_ID`, `SUPABASE_S3_SECRET_ACCESS_KEY`, `SUPABASE_S3_REGION`, `SUPABASE_S3_ENDPOINT`, `SUPABASE_S3_BUCKET` y `SUPABASE_STORAGE_PUBLIC_URL` (`https://<ref>.supabase.co/storage/v1/object/public/<bucket>`).
 - Estos valores te los da quien administra Supabase; **no se suben al repositorio**.
-- Las rutas públicas del sitio permiten lectura para visitantes. Si cambias la configuración de autenticación, revisa *Settings → Users & Permissions → Roles → Public* para `find` de programas, proyectos, secciones/items institucionales, configuración del sitio, aliados, documentos, financiadores, imágenes y noticias. Publica los registros que quieras mostrar.
+- Las rutas públicas del sitio permiten lectura para visitantes. Si cambias la configuración de autenticación, revisa *Settings → Users & Permissions → Roles → Public* para `find` de programas, proyectos, secciones/items institucionales, configuración del sitio, aliados, voluntarios, centros de servicio, documentos, financiadores, imágenes y noticias. Publica los registros que quieras mostrar.
 - Para recibir formularios, revisa `create` en Mensaje Contacto y Suscriptor Boletín. Ambos endpoints son públicos y tienen límite de envíos en el backend. Un envío válido crea un registro en la base de Strapi.
 - Para ensayar los formularios, usa una base local o de prueba. No los envíes con una configuración que apunte a la base compartida.
 
@@ -87,13 +87,14 @@ Si Strapi no está disponible, el sitio igual se ve (usa el contenido de respald
 | `/api/programas?populate=*&sort=orden` | `getProgramas()` | Inicio (tarjetas), Programas |
 | `/api/seccion-institucionales?populate=items` | `getInstitucional()` | Inicio (misión/visión, metodología), Nosotros, Proyectos (trayectoria) |
 | `/api/items-institucionales?populate=*` | `getInstitucional()` (completa secciones sin ítems) | ídem |
-| `/api/proyectos?populate=*` | `getProyectos()` | Inicio (2 recientes), Proyectos |
+| `/api/proyectos?populate=*` | `getProyectos()` | Inicio, Programas y proyectos, Historial |
 | `/api/configuracion-sitio?populate=*` | `getSitio()` | Barra superior, header, footer, Nosotros, Transparencia, Contacto |
 | `/api/imagenes?populate=*&sort=orden:asc` | `getImagenes()` | Portada y Nosotros (solo imágenes consentidas) |
 | `/api/aliados?populate=*&sort=orden` | `getAliados()` | Aliados y portada |
+| `/api/voluntarios?populate=*&sort=orden` | `getVoluntarios()` | Voluntariado y vínculos con centros/aliados |
 | `/api/documentos?populate=*&sort=anio:desc` | `getDocumentos()` | Transparencia |
 | `/api/financiadores?populate=*&sort=orden` | `getFinanciadores()` | Aliados |
-| `/api/noticias?populate=*&sort=fecha_publicacion:desc` | `getNoticias()` | Noticias y páginas de detalle |
+| `/api/noticias?populate=*&sort=fecha_publicacion:desc` | `getNoticias()` | Noticias, talleres, actividades, portada y detalle |
 | `POST /api/mensajes-contacto` | Formulario con `{ data: ... }` | Contacto |
 | `POST /api/suscriptores-boletin` | Formulario con `{ data: { correo } }` | Pie de página |
 
@@ -110,7 +111,7 @@ const programas = await getProgramas();      // se ejecuta en el servidor / buil
 Reglas que el frontend deriva (porque el modelo no tiene esos campos): color/ícono del programa por `orden`; "Recientes" = `anio_inicio` en los últimos 5 años; chip de estado por `estado`; "líneas de acción" del Programa 4 = viñetas que empiezan en **negrita**.
 
 ## 5. Probar cada página
-`npm run dev` y abrir: `/` · `/nosotros` · `/programas` · `/proyectos` · `/aliados` · `/transparencia` · `/contacto` · `/noticias`.
+`npm run dev` y abrir: `/` · `/nosotros` · `/programas` (incluye proyectos) · `/proyectos` (historial) · `/aliados` · `/voluntarios` · `/noticias` · `/transparencia` · `/contacto`.
 - Responsive: DevTools → 1440 / 768 / 390 px. En móvil: menú hamburguesa, barra fija "Escríbenos / Súmate".
 - Accesibilidad: A− / A / A+ y Alto contraste (se recuerdan al recargar), teclado (Tab) y "Saltar al contenido".
 - Proyectos: buscador y filtros Todos/Recientes/Histórico. Aliados: filtro por municipio. Transparencia: buscador, año, categorías. Contacto: validación del formulario.

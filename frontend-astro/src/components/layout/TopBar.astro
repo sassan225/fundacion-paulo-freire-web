@@ -32,16 +32,16 @@ const { sitio } = Astro.props;
   </div>
 </div>
 <style>
-  .topbar { background: var(--fpf-fondo-marca); color: var(--fpf-texto-invertido); font-size: var(--fs-cuerpo-s); height: 43px; }
+  .topbar { background: var(--brand-gradient-dark); color: var(--fpf-texto-invertido); font-size: var(--fs-cuerpo-s); height: 43px; }
   .topbar__in { display: flex; align-items: center; justify-content: space-between; height: 100%; gap: var(--sp-lg); }
   .topbar__info, .topbar__tools, .topbar__social, .a11y { display: flex; align-items: center; }
   .topbar__info { gap: 24px; }
   .topbar__info a, .topbar__dir { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-  .topbar__info :global(svg) { color: var(--manos-300); }
+  .topbar__info :global(svg) { color: var(--brand-fuchsia-light); }
   .topbar__info a:hover { text-decoration: underline; }
   .topbar__tools { gap: 16px; }
   .a11y { gap: 8px; }
-  .a11y__label { color: var(--manos-300); margin-right: 8px; white-space: nowrap; }
+  .a11y__label { color: var(--brand-fuchsia-light); margin-right: 8px; white-space: nowrap; }
   .a11y__btn {
     width: 36px; height: 26px; border-radius: 6px; padding: 0;
     background: transparent; border: 1px solid rgb(255 255 255 / 0.45); color: var(--fpf-texto-invertido);

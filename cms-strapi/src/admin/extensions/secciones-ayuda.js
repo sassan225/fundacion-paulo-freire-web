@@ -23,8 +23,20 @@ export const ayudaPorSeccion = {
   aliado: {
     nombre: 'Aliados',
     sirve: 'Las organizaciones con las que la Fundación tiene un convenio.',
-    puedes: ['Agregar una organización nueva con su logo', 'Elegir el municipio donde trabaja', 'Marcar si el convenio sigue vigente'],
+    puedes: ['Agregar una organización nueva con su logo', 'Describir el objetivo de la organización', 'Vincular centros de servicio y voluntarios'],
     seVe: 'Aliados e Inicio',
+  },
+  voluntario: {
+    nombre: 'Voluntarios',
+    sirve: 'Perfiles de las personas voluntarias que colaboran con la Fundación.',
+    puedes: ['Añadir foto, formación y experiencia', 'Vincular a cada persona con uno o varios centros de servicio', 'Publicar el perfil cuando esté listo'],
+    seVe: 'Voluntariado',
+  },
+  'centro-servicio': {
+    nombre: 'Centros de servicio',
+    sirve: 'Lugares y organizaciones donde se realiza el servicio de voluntariado.',
+    puedes: ['Registrar el nombre y descripción del centro', 'Relacionar el centro con organizaciones aliadas', 'Vincular a las personas voluntarias que colaboran allí'],
+    seVe: 'Voluntariado y Organizaciones aliadas',
   },
   financiador: {
     nombre: 'Organizaciones que apoyan',
@@ -69,10 +81,10 @@ export const ayudaPorSeccion = {
     seVe: 'No se ven en la página: son privados',
   },
   noticia: {
-    nombre: 'Noticias',
-    sirve: 'Las noticias de la Fundación.',
-    puedes: ['Escribir una noticia nueva', 'Corregir una noticia ya escrita'],
-    seVe: 'Noticias',
+    nombre: 'Noticias, talleres y actividades',
+    sirve: 'Aquí publicas las novedades recientes, talleres y actividades en las que participa la Fundación.',
+    puedes: ['Escribir el título, resumen y detalle', 'Elegir el tipo, fecha e imagen', 'Destacar una publicación vigente en la portada'],
+    seVe: 'Portada y Noticias y actividades',
   },
   'configuracion-sitio': {
     nombre: 'Datos de la Fundación',

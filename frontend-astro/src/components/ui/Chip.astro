@@ -3,4 +3,4 @@ import { colorCss } from '../../lib/colors';
 interface Props { color?: string; solido?: boolean; class?: string }
 const { color = 'morado', solido = false, class: cls = '' } = Astro.props;
 ---
-<span class:list={['chip', solido && 'chip--solido', cls]} style={`--chip-color: ${colorCss(color)}`}><slot /></span>
+<span class:list={['chip', solido && 'chip--solido', color === 'morado' && 'chip--marca', cls]} style={`--chip-color: ${colorCss(color)}`}><slot /></span>

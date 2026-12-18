@@ -154,7 +154,7 @@ button {
   background: var(--fpf-fondo-suave);
 }
 .section--marca {
-  background: var(--fpf-fondo-marca);
+  background: var(--brand-gradient-dark);
   color: var(--fpf-texto-invertido);
 }
 
@@ -240,7 +240,7 @@ button {
   line-height: 1;
   white-space: nowrap;
   transition:
-    background-color 0.15s ease,
+    background 0.15s ease,
     color 0.15s ease,
     border-color 0.15s ease,
     box-shadow 0.15s ease;
@@ -249,26 +249,28 @@ button {
   min-height: 44px;
 }
 .btn--primario {
-  background: var(--fpf-accion-primaria);
+  background: var(--brand-gradient);
   color: var(--fpf-texto-invertido);
 }
 .btn--primario:hover {
-  background: var(--fpf-accion-primaria-hover);
+  background: var(--brand-gradient-diag);
 }
 .btn--secundario {
-  background: transparent;
-  border-color: var(--fpf-accion-primaria);
+  border: 1px solid transparent;
+  background: linear-gradient(var(--fpf-fondo-pagina), var(--fpf-fondo-pagina)) padding-box, var(--brand-gradient) border-box;
   color: var(--fpf-texto-marca);
 }
 .btn--secundario:hover {
-  background: var(--fpf-fondo-acento);
+  border-color: transparent;
+  background: var(--brand-gradient);
+  color: var(--fpf-texto-invertido);
 }
 .btn--calido {
-  background: var(--fpf-accion-secundaria);
-  color: var(--fpf-texto-principal);
+  background: var(--brand-gradient);
+  color: var(--fpf-texto-invertido);
 }
 .btn--calido:hover {
-  background: var(--fpf-texto-calido);
+  background: var(--brand-gradient-diag);
   color: var(--fpf-texto-invertido);
 }
 .btn--enlace {
@@ -307,6 +309,11 @@ button {
   text-transform: uppercase;
   white-space: nowrap;
 }
+.chip--marca {
+  background: var(--brand-gradient);
+  color: var(--fpf-texto-invertido);
+}
+.chip--marca::before { background: var(--brand-gradient-diag); }
 .chip::before {
   content: '';
   width: 6px;

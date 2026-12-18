@@ -2,14 +2,14 @@ const GRUPOS = [
   { titulo: 'Inicio', tipos: [
     { tipo: 'configuracion-sitio' },
     { tipo: 'imagen', etiqueta: 'Fotos del Inicio', categoria: 'galeria' },
-    { tipo: 'noticia' },
   ] },
+  { titulo: 'Actualidad', tipos: [{ tipo: 'noticia', etiqueta: 'Noticias, talleres y actividades' }] },
   { titulo: 'Nosotros', tipos: [
     { tipo: 'seccion-institucional', etiqueta: 'Bloques de Nosotros' },
   ] },
-  { titulo: 'Programas', tipos: [{ tipo: 'programa' }] },
-  { titulo: 'Proyectos', tipos: [{ tipo: 'proyecto' }] },
+  { titulo: 'Programas y proyectos', tipos: [{ tipo: 'programa' }, { tipo: 'proyecto' }] },
   { titulo: 'Aliados', tipos: [{ tipo: 'aliado' }, { tipo: 'financiador' }] },
+  { titulo: 'Voluntariado', tipos: [{ tipo: 'voluntario' }, { tipo: 'centro-servicio' }] },
   { titulo: 'Transparencia', tipos: [{ tipo: 'documento' }] },
   { titulo: 'Contacto', tipos: [{ tipo: 'mensaje-contacto' }] },
   { titulo: 'Súmate', tipos: [{ tipo: 'suscriptor-boletin' }] },
@@ -17,10 +17,12 @@ const GRUPOS = [
 
 const ETIQUETAS = {
   'configuracion-sitio': 'Datos de la Fundación',
-  noticia: 'Noticias',
+  noticia: 'Noticias, talleres y actividades',
   'seccion-institucional': 'Bloques de Nosotros',
   programa: 'Programas',
   proyecto: 'Proyectos',
+  voluntario: 'Voluntarios',
+  'centro-servicio': 'Centros de servicio',
   aliado: 'Organizaciones aliadas',
   financiador: 'Organizaciones que apoyan',
   documento: 'Documentos y archivos PDF',

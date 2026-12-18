@@ -33,6 +33,12 @@
       "type": "datetime",
       "required": true
     },
+    "tipo": {
+      "type": "enumeration",
+      "enum": ["noticia", "taller", "actividad"],
+      "default": "noticia",
+      "required": true
+    },
     "imagen_destacada": {
       "type": "media",
       "multiple": false,
@@ -43,6 +49,36 @@
     "destacada": {
       "type": "boolean",
       "default": false
+    },
+    "mostrar_en_portada": {
+      "type": "boolean",
+      "default": false
+    },
+    "vigente_desde": {
+      "type": "datetime"
+    },
+    "vigente_hasta": {
+      "type": "datetime"
+    },
+    "programas": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::programa.programa"
+    },
+    "proyectos": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::proyecto.proyecto"
+    },
+    "aliados": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::aliado.aliado"
+    },
+    "voluntarios": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::voluntario.voluntario"
     },
     "orden": {
       "type": "integer",

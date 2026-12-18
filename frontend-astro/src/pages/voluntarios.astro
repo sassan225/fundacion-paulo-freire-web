@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/layout/PageHero.astro';
+import { getVoluntarios } from '../lib/api/voluntarios';
+
+const voluntarios = await getVoluntarios();
+---
+<BaseLayout title="Voluntariado" activo="voluntarios">
+  <PageHero title="Voluntariado" trail="Voluntariado" text="Conoce a las personas que aportan su experiencia y trabajan junto a nuestros centros y organizaciones aliadas." />
+  <section class="section section--pagina">
+    <div class="container">
+      {voluntarios.length ? (
+        <div class="rejilla">
+          {voluntarios.map((v) => (
+            <article class="vol card" data-motion="reveal">
+              {v.foto && <img class="vol__foto" src={v.foto.src} alt={v.foto.alt} loading="lazy" />}
+              <div class="vol__cuerpo">
+                <p class="vol__periodo">{v.periodo}</p>
+                <h2 class="h3">{v.nombre}</h2>
+                {v.profesion && <p class="vol__profesion">{v.profesion}</p>}
+                {v.centros.length > 0 && (
+                  <div class="vol__centros"><h3>Centros de servicio y aliados</h3>
+                    {v.centros.map((centro) => <p><strong>{centro.nombre}</strong>{centro.aliados.length > 0 && <span> · {centro.aliados.join(', ')}</span>}</p>)}
+                  </div>
+                )}
+                {v.experienciaHtml && <details><summary>Experiencia y actividades</summary><div class="vol__experiencia" set:html={v.experienciaHtml} /></details>}
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : <p role="status">Aún no hay perfiles de voluntariado publicados.</p>}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .rejilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .vol { display: grid; grid-template-columns: minmax(120px, 180px) minmax(0, 1fr); gap: 20px; padding: 20px; overflow: hidden; }
+  .vol__foto { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-md); }
+  .vol__periodo { color: var(--fpf-texto-marca); font-size: var(--fs-etiqueta); font-weight: 700; }
+  .vol h2 { margin: 5px 0 8px; }
+  .vol__profesion { color: var(--fpf-texto-secundario); line-height: 1.5; }
+  .vol__centros { margin-top: 18px; padding: 12px; background: var(--fpf-fondo-acento); border-radius: var(--r-sm); font-size: 0.875rem; }
+  .vol__centros h3 { margin-bottom: 8px; font-weight: 700; }
+  .vol__centros p + p { margin-top: 6px; }
+  .vol__centros span { color: var(--fpf-texto-secundario); }
+  .vol details { margin-top: 16px; }
+  .vol summary { color: var(--fpf-texto-marca); font-weight: 700; cursor: pointer; }
+  .vol__experiencia { margin-top: 12px; font-size: 0.9rem; line-height: 1.55; }
+  @media (max-width: 1000px) { .rejilla { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .vol { grid-template-columns: minmax(0, 1fr); } .vol__foto { max-height: 300px; object-position: center 30%; } }
+</style>

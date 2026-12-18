@@ -109,6 +109,25 @@ export interface AliadoRaw extends StrapiBase {
   orden?: number | null;
   sigla?: string | null;
   color?: string | null;
+  objetivo?: string | null;
+  centros_servicio?: CentroServicioRaw[] | null;
+}
+
+export interface CentroServicioRaw extends StrapiBase {
+  nombre: string;
+  descripcion?: string | null;
+  aliados?: AliadoRaw[] | null;
+  voluntarios?: VoluntarioRaw[] | null;
+}
+
+export interface VoluntarioRaw extends StrapiBase {
+  nombre: string;
+  foto?: StrapiMedia | null;
+  profesion?: string | null;
+  experiencia?: BlockNode[] | null;
+  periodo?: string | null;
+  orden?: number | null;
+  centros_servicio?: CentroServicioRaw[] | null;
 }
 
 export interface Aliado {
@@ -120,6 +139,17 @@ export interface Aliado {
   sigla?: string;
   color?: string;
   vigente: boolean;
+  objetivo?: string;
+  centros?: { nombre: string; voluntarios: string[] }[];
+}
+
+export interface Voluntario {
+  nombre: string;
+  profesion: string;
+  experienciaHtml: string;
+  periodo: string;
+  foto: Imagen | null;
+  centros: { nombre: string; aliados: string[] }[];
 }
 
 export type CategoriaDocumentoRaw = 'institucional' | 'informes' | 'financiero' | 'convenios';
@@ -153,8 +183,16 @@ export interface NoticiaRaw extends StrapiBase {
   resumen: string;
   contenido: BlockNode[];
   fecha_publicacion: string;
+  tipo?: 'noticia' | 'taller' | 'actividad' | null;
   imagen_destacada?: StrapiMedia | null;
   destacada?: boolean | null;
+  mostrar_en_portada?: boolean | null;
+  vigente_desde?: string | null;
+  vigente_hasta?: string | null;
+  programas?: ProgramaRaw[] | null;
+  proyectos?: ProyectoRaw[] | null;
+  aliados?: AliadoRaw[] | null;
+  voluntarios?: VoluntarioRaw[] | null;
   orden?: number | null;
 }
 
@@ -207,7 +245,11 @@ export interface Noticia {
   resumen: string;
   contenidoHtml: string;
   fechaPublicacion: string;
+  tipo: 'noticia' | 'taller' | 'actividad';
   destacada: boolean;
+  mostrarEnPortada: boolean;
+  vigenteDesde?: string | null;
+  vigenteHasta?: string | null;
   imagen: Imagen | null;
 }
 

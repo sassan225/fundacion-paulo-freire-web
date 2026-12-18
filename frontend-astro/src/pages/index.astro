@@ -17,10 +17,11 @@ import { getInstitucional } from '../lib/api/institucional';
 import { HERO, STATS, CITA, GALERIA as GALERIA_RESPALDO } from '../data/estatico';
 import { getAliados } from '../lib/api/aliados';
 import { getImagenes } from '../lib/api/imagenes';
+import { getActualidadPortada } from '../lib/api/noticias';
 import { HOME_MISION_VISION_RESPALDO } from '../data/respaldo';
 import type { ColorHoja } from '../lib/types';
 
-const [programas, proyectos, inst, aliados, galeriaCms] = await Promise.all([getProgramas(true), getProyectos(true), getInstitucional(true), getAliados(true), getImagenes('galeria')]);
+const [programas, proyectos, inst, aliados, galeriaCms, actualidadPortada] = await Promise.all([getProgramas(true), getProyectos(true), getInstitucional(true), getAliados(true), getImagenes('galeria'), getActualidadPortada()]);
 const galeria = galeriaCms.length ? galeriaCms.map((g, i) => ({ ...g, clase: GALERIA_RESPALDO[i]?.clase ?? '' })) : GALERIA_RESPALDO;
 const mision = inst.esCms('mision') ? inst.get('mision').contenidoTexto : HOME_MISION_VISION_RESPALDO.mision;
 const vision = inst.esCms('vision') ? inst.get('vision').contenidoTexto : HOME_MISION_VISION_RESPALDO.vision;
@@ -28,6 +29,7 @@ const pasos = inst.get('metodologia');
 const recientes = proyectos.filter((p) => p.esReciente).slice(0, 2);
 const aliadosPortada = aliados.filter((a) => a.vigente && a.logo).slice(0, 5);
 const stats = STATS.map((s, i) => (i === 1 ? { ...s, valor: String(programas.length) } : s));
+const actualidadDestacada = actualidadPortada[0];
 ---
 <BaseLayout title="Inicio" description="Fundación Paulo Freire: programas, proyectos y trabajo comunitario." activo="inicio">
   <!-- HERO -->
@@ -59,12 +61,26 @@ const stats = STATS.map((s, i) => (i === 1 ? { ...s, valor: String(programas.len
     </div>
   </section>
 
+  {actualidadDestacada && (
+    <section class="actualidad-portada" aria-label="Actividad reciente">
+      <div class:list={['container actualidad-portada__in', !actualidadDestacada.imagen && 'actualidad-portada__in--sin-imagen']}>
+        {actualidadDestacada.imagen && <img src={actualidadDestacada.imagen.src} alt={actualidadDestacada.imagen.alt} loading="lazy" />}
+        <div class="actualidad-portada__texto">
+          <p class="actualidad-portada__tipo">{actualidadDestacada.tipo === 'taller' ? 'Taller' : actualidadDestacada.tipo === 'actividad' ? 'Actividad reciente' : 'Noticia'}</p>
+          <h2>{actualidadDestacada.titulo}</h2>
+          <p>{actualidadDestacada.resumen}</p>
+          <a href={`/noticias/${actualidadDestacada.slug}`}>Conoce más <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  )}
+
   <!-- PEDAGOGÍA / MISIÓN Y VISIÓN -->
   <section class="section section--superficie">
     <div class="container">
       <SectionHeading eyebrow="lo que nos mueve" title="Una pedagogía que libera" text="Concebimos a cada persona como sujeto histórico, capaz de leer el mundo, cuestionarlo y actuar para transformarlo." />
       <div class="mv">
-        <article class="mv__c mv__c--m" data-motion="reveal"><span class="mv__ic" style="background: var(--hoja-morado)"><Icon name="brote" size={24} /></span><h3 class="h3">Misión</h3><p class="cuerpo-l mv__p">{mision}</p></article>
+        <article class="mv__c mv__c--m" data-motion="reveal"><span class="mv__ic" style="background: var(--brand-gradient-diag)"><Icon name="brote" size={24} /></span><h3 class="h3">Misión</h3><p class="cuerpo-l mv__p">{mision}</p></article>
         <article class="mv__c mv__c--v" data-motion="reveal"><span class="mv__ic" style="background: var(--hoja-naranja)"><Icon name="mundo" size={24} /></span><h3 class="h3">Visión</h3><p class="cuerpo-l mv__p">{vision}</p></article>
       </div>
     </div>
@@ -130,6 +146,16 @@ const stats = STATS.map((s, i) => (i === 1 ? { ...s, valor: String(programas.len
 </BaseLayout>
 
 <style>
+  .actualidad-portada { position: relative; padding-block: 26px; background: var(--fpf-fondo-marca); color: var(--fpf-texto-invertido); }
+  .actualidad-portada::after { content: ''; position: absolute; inset: auto 0 0; height: 5px; background: var(--brand-gradient); }
+  .actualidad-portada__in { display: grid; grid-template-columns: minmax(180px, 0.36fr) minmax(0, 1fr); gap: 26px; align-items: center; }
+  .actualidad-portada__in--sin-imagen { grid-template-columns: minmax(0, 1fr); }
+  .actualidad-portada__in > img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-md); }
+  .actualidad-portada__tipo { color: #e6a5c2; font-size: var(--fs-etiqueta); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+  .actualidad-portada h2 { margin: 4px 0 8px; font-size: var(--fs-h3); }
+  .actualidad-portada__texto > p:not(.actualidad-portada__tipo) { max-width: 760px; color: rgb(255 255 255 / 0.86); }
+  .actualidad-portada a { display: inline-block; margin-top: 12px; color: #f0b7d0; font-weight: 700; }
+  @media (max-width: 720px) { .actualidad-portada__in { grid-template-columns: minmax(0, 1fr); } }
   .only-sm { display: none; }
   .p-sm { display: none; }
 

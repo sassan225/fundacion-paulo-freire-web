@@ -30,6 +30,11 @@ export async function getAliados(usarRespaldoDeInicio = false): Promise<Aliado[]
           sigla: a.sigla || undefined,
           color: a.color || 'morado',
           vigente: !!a.convenio_vigente,
+          objetivo: a.objetivo?.trim() || undefined,
+          centros: (a.centros_servicio ?? []).map((centro) => ({
+            nombre: centro.nombre,
+            voluntarios: (centro.voluntarios ?? []).map((v) => v.nombre),
+          })),
         } satisfies Aliado;
       });
   }

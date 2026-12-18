@@ -6,6 +6,16 @@
    ========================================================================== */
 
 :root {
+  /* Marca Fundación Paulo Freire */
+  --brand-black: #0D0D10;
+  --brand-black-soft: #141418;
+  --brand-fuchsia-dark: #6B2453;
+  --brand-fuchsia-mid: #963476;
+  --brand-fuchsia-light: #B84B93;
+  --brand-gradient: linear-gradient(90deg, #6B2453 0%, #963476 55%, #B84B93 100%);
+  --brand-gradient-diag: linear-gradient(135deg, #6B2453 0%, #963476 50%, #B84B93 100%);
+  --brand-gradient-dark: linear-gradient(135deg, #0D0D10 0%, #141418 42%, #6B2453 100%);
+
   /* ---------- Primitivos · Hojas (acento de marca) ---------- */
   --hoja-rojo: #e23b3b;
   --hoja-naranja: #f27a1a;
@@ -13,8 +23,8 @@
   --hoja-verde: #3fa45b;
   --hoja-turquesa: #16a2b3;
   --hoja-azul: #2c4fa3;
-  --hoja-morado: #6e3fb0;
-  --hoja-rosa: #d6408a;
+  --hoja-morado: var(--brand-fuchsia-mid);
+  --hoja-rosa: var(--brand-fuchsia-light);
 
   /* ---------- Primitivos · Manos (calidez) ---------- */
   --manos-100: #ffe9dd;
@@ -22,11 +32,11 @@
   --manos-500: #ee9a72;
   --manos-700: #b9613b;
 
-  /* ---------- Primitivos · Morado (acción y profundidad) ---------- */
-  --morado-50: #f3edfb;
-  --morado-100: #e4d7f6;
-  --morado-700: #55308c;
-  --morado-900: #2e1a4d;
+  /* ---------- Primitivos · Negro y fucsia de marca ---------- */
+  --morado-50: #fbf0f6;
+  --morado-100: #f0d5e5;
+  --morado-700: var(--brand-fuchsia-dark);
+  --morado-900: var(--brand-black);
 
   /* ---------- Primitivos · Arena y Tinta (neutros) ---------- */
   --arena-50: #fffbf5;
@@ -35,8 +45,8 @@
   --arena-300: #e4d3bf;
   --tinta-300: #a8a3af;
   --tinta-500: #5e5b68;
-  --tinta-700: #3a3842;
-  --tinta-900: #1b1a1f;
+  --tinta-700: var(--brand-black-soft);
+  --tinta-900: var(--brand-black);
   --blanco: #ffffff;
 
   /* ---------- Semánticos · alias de uso ---------- */
@@ -44,19 +54,21 @@
   --fpf-fondo-superficie: var(--blanco);
   --fpf-fondo-suave: var(--arena-100);
   --fpf-fondo-calido: var(--manos-100);
-  --fpf-fondo-marca: var(--morado-900);
+  --fpf-fondo-marca: var(--brand-black);
   --fpf-fondo-acento: var(--morado-50);
 
   --fpf-texto-principal: var(--tinta-900);
   --fpf-texto-secundario: var(--tinta-500);
   --fpf-texto-invertido: var(--blanco);
-  --fpf-texto-marca: var(--morado-700);
+  --fpf-texto-marca: var(--brand-fuchsia-dark);
   --fpf-texto-calido: var(--manos-700);
 
-  --fpf-accion-primaria: var(--hoja-morado);
-  --fpf-accion-primaria-hover: var(--morado-700);
-  --fpf-accion-secundaria: var(--manos-500);
-  --fpf-accion-foco: var(--hoja-turquesa);
+  --fpf-accion-primaria: var(--brand-fuchsia-mid);
+  --fpf-accion-primaria-hover: var(--brand-fuchsia-dark);
+  --fpf-fondo-degradado: var(--brand-gradient);
+  --fpf-fondo-degradado-hover: var(--brand-gradient-diag);
+  --fpf-accion-secundaria: var(--brand-fuchsia-dark);
+  --fpf-accion-foco: var(--brand-fuchsia-light);
 
   --fpf-borde-sutil: var(--arena-200);
   --fpf-borde-fuerte: var(--arena-300);
@@ -168,9 +180,9 @@
   --fpf-fondo-acento: #ffffff;
   --fpf-texto-secundario: var(--tinta-900);
   --fpf-texto-calido: #7a3a17;
-  --fpf-texto-marca: var(--morado-900);
-  --fpf-accion-primaria: var(--morado-900);
-  --fpf-accion-primaria-hover: #000000;
+  --fpf-texto-marca: var(--brand-fuchsia-dark);
+  --fpf-accion-primaria: var(--brand-fuchsia-dark);
+  --fpf-accion-primaria-hover: var(--brand-black);
   --fpf-borde-sutil: var(--tinta-700);
   --fpf-borde-fuerte: var(--tinta-900);
 }

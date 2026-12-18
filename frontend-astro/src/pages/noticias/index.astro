@@ -5,8 +5,8 @@ import { getNoticias } from '../../lib/api/noticias';
 
 const noticias = await getNoticias();
 ---
-<BaseLayout title="Noticias">
-  <PageHero title="Noticias" trail="Noticias" />
+<BaseLayout title="Noticias y actividades" activo="actualidad">
+  <PageHero title="Noticias, talleres y actividades" trail="Actualidad" text="Conoce las novedades, talleres y actividades recientes de la Fundación y sus organizaciones aliadas." />
   <section class="section section--pagina">
     <div class="container">
       {noticias.length ? (
@@ -15,13 +15,14 @@ const noticias = await getNoticias();
             <li class="card noticia" data-motion="reveal">
               {n.imagen && <img src={n.imagen.src} alt={n.imagen.alt} loading="lazy" />}
               <div><p class="manuscrita">{new Date(n.fechaPublicacion).toLocaleDateString('es-BO', { dateStyle: 'long' })}</p>
+                <p class="tipo">{n.tipo === 'taller' ? 'Taller' : n.tipo === 'actividad' ? 'Actividad' : 'Noticia'}</p>
                 <h2 class="h3"><a href={`/noticias/${n.slug}`}>{n.titulo}</a></h2><p>{n.resumen}</p>
-                <a class="leer" href={`/noticias/${n.slug}`}>Leer noticia<span class="sr-only">: {n.titulo}</span></a>
+                <a class="leer" href={`/noticias/${n.slug}`}>Conoce más<span class="sr-only">: {n.titulo}</span></a>
               </div>
             </li>
           ))}
         </ul>
-      ) : <p role="status">Aún no hay noticias publicadas.</p>}
+      ) : <p role="status">Aún no hay noticias, talleres ni actividades publicados.</p>}
     </div>
   </section>
 </BaseLayout>
@@ -31,6 +32,7 @@ const noticias = await getNoticias();
   .noticia img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
   .noticia > div { padding: 24px; }
   .noticia h2 { margin: 8px 0; }
+  .tipo { color: var(--fpf-texto-marca); font-size: var(--fs-etiqueta); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
   .noticia h2 a:hover, .leer:hover { text-decoration: underline; }
   .leer { display: inline-block; margin-top: 16px; font-weight: 700; color: var(--fpf-texto-marca); }
   @media (max-width: 720px) { .lista { grid-template-columns: 1fr; } }
