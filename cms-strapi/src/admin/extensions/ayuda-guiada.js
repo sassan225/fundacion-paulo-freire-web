@@ -31,11 +31,14 @@ export function montarAyudaGuiada() {
 
   const boton = crear('button', 'fpf-ayuda__boton');
   boton.type = 'button';
+  boton.setAttribute('aria-label', '¿Cómo se usa?');
   boton.setAttribute('aria-expanded', 'false');
   boton.setAttribute('aria-controls', 'fpf-ayuda-panel');
   const signo = crear('span', 'fpf-ayuda__signo', '?'); // cambia a × cuando el panel está abierto
   signo.setAttribute('aria-hidden', 'true');
-  boton.append(signo, crear('span', 'fpf-ayuda__texto', '¿Cómo se usa?'));
+  const pista = crear('span', 'fpf-ayuda__texto', '¿Cómo se usa?');
+  pista.dataset.visible = 'false';
+  boton.append(signo, pista);
   boton.title = '¿Cómo se usa?';
   flotante.appendChild(boton);
 
@@ -53,6 +56,13 @@ export function montarAyudaGuiada() {
 
   // Zona que cambia según la pantalla (para qué sirve, qué puedes hacer)
   const zonaSeccion = crear('div', 'fpf-ayuda__seccion');
+  let seccionActual = '';
+  let temporizadorPista;
+
+  function ocultarPista() {
+    pista.dataset.visible = 'false';
+    window.clearTimeout(temporizadorPista);
+  }
 
   const subtitulo = crear('h3', 'fpf-ayuda__subtitulo', 'Cómo cambiar algo, paso a paso');
   const lista = crear('ol', 'fpf-ayuda__pasos');
@@ -75,6 +85,15 @@ export function montarAyudaGuiada() {
   // --- Ayuda de la sección actual ---
   function pintarSeccion(ruta) {
     const ayuda = buscarAyudaDeLaRuta(ruta);
+    if (ayuda.nombre !== seccionActual) {
+      seccionActual = ayuda.nombre;
+      ocultarPista();
+      if (panel.dataset.abierto !== 'true') {
+        void pista.offsetWidth;
+        pista.dataset.visible = 'true';
+        temporizadorPista = window.setTimeout(ocultarPista, 7000);
+      }
+    }
     zonaSeccion.replaceChildren();
 
     zonaSeccion.appendChild(crear('p', 'fpf-ayuda__donde', 'Estás en'));
@@ -97,6 +116,7 @@ export function montarAyudaGuiada() {
 
   // --- Abrir y cerrar ---
   function cambiarPanel(abrir) {
+    if (abrir) ocultarPista();
     panel.dataset.abierto = String(abrir);
     boton.setAttribute('aria-expanded', String(abrir));
     signo.textContent = abrir ? '×' : '?';

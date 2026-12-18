@@ -1,15 +1,18 @@
 ---
 import Icon from '../ui/Icon.astro';
-import type { Aliado } from '../../data/estatico';
+import { colorCss } from '../../lib/colors';
+import type { Aliado } from '../../lib/types';
 interface Props { aliado: Aliado }
 const { aliado: a } = Astro.props;
 ---
 <li class="ali card" data-municipio={a.municipio} data-motion="reveal">
-  <div class="ali__logo" style={a.sigla ? `background: var(--hoja-${a.color})` : ''}>
+  <div class="ali__logo" style={a.sigla ? `background: ${colorCss(a.color)}` : ''}>
     {a.logo ? <img src={a.logo} alt={`Logo de ${a.nombre}`} loading="lazy" /> : <span class="ali__sigla" aria-hidden="true">{a.sigla}</span>}
   </div>
   <h3 class="h4 ali__n">{a.nombre}</h3>
   <p class="ali__z"><Icon name="ubicacion" size={15} />{a.zona}</p>
+  {a.objetivo && <details class="ali__objetivo"><summary>Conoce su objetivo</summary><p>{a.objetivo}</p></details>}
+  {a.voluntarios?.length ? <div class="ali__centros"><strong>Voluntariado con esta organización</strong><ul>{a.voluntarios.map((nombre) => <li>{nombre}</li>)}</ul></div> : null}
   {a.vigente && <p class="ali__badge chip chip--solido" style="--chip-color: var(--hoja-verde)">Convenio vigente</p>}
 </li>
 <style>
@@ -21,6 +24,13 @@ const { aliado: a } = Astro.props;
   .ali__n { padding-inline: 4px; margin-bottom: 14px; }
   .ali__z { display: flex; align-items: flex-start; gap: 6px; padding-inline: 4px; margin-bottom: 14px; font-size: 0.8125rem; color: var(--fpf-texto-secundario); line-height: 1.4; }
   .ali__z :global(svg) { flex: none; margin-top: 1px; }
+  .ali__objetivo { padding-inline: 4px; margin-bottom: 18px; color: var(--fpf-texto-secundario); font-size: 0.9rem; line-height: 1.55; }
+  .ali__objetivo summary { color: var(--fpf-texto-marca); font-weight: 700; cursor: pointer; }
+  .ali__objetivo p { margin-top: 8px; }
+  .ali__centros { padding: 12px 12px 12px 16px; width: 100%; margin-top: auto; border: 0; border-radius: var(--r-sm); background: linear-gradient(var(--fpf-fondo-acento), var(--fpf-fondo-acento)) padding-box, var(--brand-gradient-diag) border-box; border-left: 4px solid transparent; font-size: 0.82rem; }
+  .ali__centros ul { margin-top: 6px; }
+  .ali__centros li + li { margin-top: 5px; }
+  .ali__centros span { color: var(--fpf-texto-secundario); }
   .ali__badge { margin-left: 4px; margin-top: auto; }
   .ali[hidden] { display: none; }
 </style>

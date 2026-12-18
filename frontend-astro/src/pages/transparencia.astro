@@ -4,57 +4,81 @@ import PageHero from '../components/layout/PageHero.astro';
 import Icon from '../components/ui/Icon.astro';
 import Chip from '../components/ui/Chip.astro';
 import { getSitio } from '../lib/api/sitio';
-import { CATEGORIAS_DOC } from '../data/estatico';
 import { getDocumentos } from '../lib/api/documentos';
-const documentos = await getDocumentos();
-const sitio = await getSitio();
-const anios = [...new Set(documentos.map((d) => d.anio).filter((a): a is number => a != null))].sort((a, b) => b - a);
+import type { CategoriaDoc } from '../lib/types';
+
+const [documentos, sitio] = await Promise.all([getDocumentos(), getSitio()]);
+const etiquetasCategoria: Record<CategoriaDoc, string> = {
+  institucional: 'Institucional',
+  informes: 'Informes',
+  financiero: 'Financiero y convenios',
+};
+const categorias = [...new Set(documentos.map((documento) => documento.categoria))];
+const anios = [...new Set(documentos.map((documento) => documento.anio).filter((anio): anio is number => anio != null))].sort((a, b) => b - a);
+const identidad = sitio
+  ? [
+      ['Nombre', sitio.nombre],
+      ['Sigla', sitio.sigla],
+      ['Sede', sitio.sedeCentral],
+      ['NIT', sitio.nit],
+    ].filter(([, valor]) => Boolean(valor))
+  : [];
 ---
 <BaseLayout title="Transparencia" activo="transparencia">
-  <PageHero title="Transparencia y rendición de cuentas" trail="Transparencia" text="Democracia del día a día también es mostrar con claridad quiénes somos, qué hacemos y con qué recursos. Todo documento se publica y actualiza desde el CMS." />
+  <PageHero title="Transparencia" trail="Transparencia" />
 
   <section class="section section--pagina" data-docs>
-    <div class="container tr">
-      <aside class="id card">
-        <h2 class="id__t"><Icon name="escudo" size={22} />Identidad legal</h2>
-        <dl>
-          <div><dt class="etiqueta">Razón social</dt><dd>{sitio.nombre} ({sitio.sigla})</dd></div>
-          <div><dt class="etiqueta">Forma jurídica</dt><dd>Organización privada sin fines de lucro</dd></div>
-          <div><dt class="etiqueta">NIT</dt><dd>{sitio.nit}</dd></div>
-          <div><dt class="etiqueta">Fundación</dt><dd>2002 · El Alto</dd></div>
-          <div><dt class="etiqueta">Sede</dt><dd>{sitio.sedeCentral}</dd></div>
-        </dl>
-        <p class="id__ayuda"><Icon name="dialogo" size={18} />¿Necesitas un documento que no está aquí? <a href="/contacto">Escríbenos y lo publicamos.</a></p>
-      </aside>
+    <div class:list={['container', identidad.length > 0 && 'tr']}>
+      {identidad.length > 0 && (
+        <aside class="identidad card">
+          <h2 class="h3">Datos institucionales</h2>
+          <dl>
+            {identidad.map(([etiqueta, valor]) => <div><dt>{etiqueta}</dt><dd>{valor}</dd></div>)}
+          </dl>
+        </aside>
+      )}
 
-      <div>
-        <div class="tools">
-          <label class="buscar"><Icon name="buscar" size={18} /><span class="sr-only">Buscar documento</span><input type="search" placeholder="Buscar documento…" data-buscar autocomplete="off" /></label>
-          <label class="anio"><Icon name="calendario" size={18} /><span>Año:</span>
-            <select data-anio aria-label="Filtrar por año"><option value="">Todos</option>{anios.map((a) => <option value={String(a)}>{a}</option>)}</select>
-          </label>
-        </div>
-        <ul class="chips" aria-label="Categorías">
-          {CATEGORIAS_DOC.map((c) => <li><button type="button" class="chipbtn" data-cat={c.id} aria-pressed="false"><Chip color={c.color}>{c.chip}</Chip></button></li>)}
-        </ul>
-
-        {CATEGORIAS_DOC.map((c) => (
-          <div class="grupo" data-grupo={c.id}>
-            <h2 class="h3 grupo__t">{c.titulo}</h2>
-            <ul class="docs">
-              {documentos.filter((d) => d.categoria === c.id).map((d) => (
-                <li class="doc card" data-doc data-q={`${d.titulo} ${d.detalle}`.toLowerCase()} data-anio={d.anio ?? ''} data-motion="reveal">
-                  <span class="doc__ic"><Icon name="documento" size={22} /></span>
-                  <div class="doc__t"><h3>{d.titulo}</h3><p>{d.detalle}</p></div>
-                  {d.url
-                    ? <a class="btn btn--secundario btn--sm" href={d.url} download>Descargar<span class="sr-only"> {d.titulo}</span></a>
-                    : <button type="button" class="btn btn--secundario btn--sm" aria-disabled="true" title="Documento por cargar" aria-label={`Descargar ${d.titulo} (aún no disponible)`}>Descargar</button>}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-        <p class="vacio" data-vacio hidden role="status">No hay documentos que coincidan con la búsqueda.</p>
+      <div class="documentos">
+        {documentos.length > 0 ? (
+          <>
+            <div class="tools">
+              <label class="buscar">
+                <Icon name="buscar" size={18} />
+                <span class="sr-only">Buscar documento</span>
+                <input type="search" placeholder="Buscar documentos…" data-buscar autocomplete="off" />
+              </label>
+              {anios.length > 0 && (
+                <label class="anio"><Icon name="calendario" size={18} /><span>Año</span>
+                  <select data-anio aria-label="Filtrar por año">
+                    <option value="">Todos</option>{anios.map((anio) => <option value={String(anio)}>{anio}</option>)}
+                  </select>
+                </label>
+              )}
+            </div>
+            {categorias.length > 1 && (
+              <ul class="chips" aria-label="Categorías de documentos">
+                {categorias.map((categoria) => (
+                  <li><button type="button" class="chipbtn" data-cat={categoria} aria-pressed="false"><Chip color="morado">{etiquetasCategoria[categoria]}</Chip></button></li>
+                ))}
+              </ul>
+            )}
+            {categorias.map((categoria) => (
+              <div class="grupo" data-grupo={categoria}>
+                <h2 class="h3 grupo__t">{etiquetasCategoria[categoria]}</h2>
+                <ul class="docs">
+                  {documentos.filter((documento) => documento.categoria === categoria).map((documento) => (
+                    <li class="doc card" data-doc data-q={`${documento.titulo} ${documento.detalle}`} data-anio={documento.anio ?? ''} data-motion="reveal">
+                      <span class="doc__ic"><Icon name="documento" size={22} /></span>
+                      <div class="doc__t"><h3>{documento.titulo}</h3>{documento.detalle && <p>{documento.detalle}</p>}</div>
+                      {documento.url && <a class="btn btn--secundario btn--sm" href={documento.url} download>Descargar<span class="sr-only"> {documento.titulo}</span></a>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+            <p class="vacio" data-vacio hidden role="status">No hay documentos que coincidan con los filtros.</p>
+          </>
+        ) : <p role="status">No hay documentos publicados.</p>}
       </div>
     </div>
   </section>
@@ -64,35 +88,37 @@ const anios = [...new Set(documentos.map((d) => d.anio).filter((a): a is number 
   function iniciar() {
     const root = document.querySelector('[data-docs]');
     if (!root) return;
-    const q = root.querySelector<HTMLInputElement>('[data-buscar]')!;
-    const anio = root.querySelector<HTMLSelectElement>('[data-anio]')!;
-    const cats = [...root.querySelectorAll<HTMLButtonElement>('[data-cat]')];
+    const buscar = root.querySelector<HTMLInputElement>('[data-buscar]');
+    const anio = root.querySelector<HTMLSelectElement>('[data-anio]');
+    const botones = [...root.querySelectorAll<HTMLButtonElement>('[data-cat]')];
     const grupos = [...root.querySelectorAll<HTMLElement>('[data-grupo]')];
-    const vacio = root.querySelector<HTMLElement>('[data-vacio]')!;
-    let cat = '';
-    let lastClave = '';
-    const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const vacio = root.querySelector<HTMLElement>('[data-vacio]');
+    if (!buscar || !vacio) return;
+    let categoria = '';
+    const normalizar = (texto: string) => texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     function aplicar() {
-      const t = norm(q.value.trim());
+      const termino = normalizar(buscar.value.trim());
       let total = 0;
-      grupos.forEach((g) => {
-        let vis = 0;
-        g.querySelectorAll<HTMLElement>('[data-doc]').forEach((d) => {
-          const ok = (!cat || g.dataset.grupo === cat) && (!t || norm(d.dataset.q || '').includes(t)) && (!anio.value || d.dataset.anio === anio.value);
-          d.hidden = !ok; if (ok) vis++;
+      grupos.forEach((grupo) => {
+        let visibles = 0;
+        grupo.querySelectorAll<HTMLElement>('[data-doc]').forEach((documento) => {
+          const coincide = (!categoria || grupo.dataset.grupo === categoria)
+            && (!termino || normalizar(documento.dataset.q || '').includes(termino))
+            && (!anio?.value || documento.dataset.anio === anio.value);
+          documento.hidden = !coincide;
+          if (coincide) visibles++;
         });
-        g.hidden = vis === 0; total += vis;
+        grupo.hidden = visibles === 0;
+        total += visibles;
       });
       vacio.hidden = total > 0;
     }
-    q.addEventListener('input', aplicar);
-    anio.addEventListener('change', aplicar);
-    cats.forEach((b, i) => b.addEventListener('click', () => {
-      const clave = `${b.dataset.cat}#${i}`;
-      const mismo = cat && lastClave === clave;
-      cat = mismo ? '' : (b.dataset.cat || '');
-      lastClave = mismo ? '' : clave;
-      cats.forEach((x, k) => x.setAttribute('aria-pressed', String(!!cat && `${x.dataset.cat}#${k}` === lastClave)));
+    buscar.addEventListener('input', aplicar);
+    anio?.addEventListener('change', aplicar);
+    botones.forEach((boton) => boton.addEventListener('click', () => {
+      const misma = categoria === boton.dataset.cat;
+      categoria = misma ? '' : (boton.dataset.cat || '');
+      botones.forEach((item) => item.setAttribute('aria-pressed', String(!misma && item === boton)));
       aplicar();
     }));
   }
@@ -101,7 +127,16 @@ const anios = [...new Set(documentos.map((d) => d.anio).filter((a): a is number 
 </script>
 
 <style>
-  .tr { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 48px; align-items: start; }
+  .tr { display: grid; grid-template-columns: minmax(260px, 360px) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .identidad { padding: 24px; border-radius: var(--r-xl); box-shadow: var(--elev-2); }
+  .identidad h2 { margin-bottom: 16px; }
+  .identidad dl > div { padding: 10px 0; border-bottom: 1px solid var(--fpf-borde-sutil); }
+  .identidad dl > div:last-child { border-bottom: 0; }
+  .identidad dt { margin-bottom: 3px; color: var(--fpf-texto-secundario); font-size: 0.75rem; }
+  .identidad dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+  .tools { display: flex; gap: 12px; margin-bottom: 16px; }
+  .buscar { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border: 1px solid var(--fpf-borde-fuerte); border-radius: var(--r-md); background: var(--fpf-fondo-superficie); color: var(--fpf-texto-secundario); }
+.tr { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 48px; align-items: start; }
   .id { padding: 24px; border-radius: var(--r-xl); box-shadow: var(--elev-2); position: sticky; top: 120px; }
   .id__t { display: flex; align-items: center; gap: 10px; font-family: var(--fpf-font-display); font-weight: 700; font-size: 1.25rem; margin-bottom: 16px; }
   .id__t :global(svg) { color: var(--fpf-estado-exito); }
@@ -115,32 +150,33 @@ const anios = [...new Set(documentos.map((d) => d.anio).filter((a): a is number 
   .buscar { flex: 1; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px; background: var(--fpf-fondo-superficie); border: 2px solid var(--fpf-borde-fuerte); border-radius: var(--r-pill); color: var(--fpf-texto-secundario); }
   .buscar:focus-within { border-color: var(--fpf-accion-primaria); }
   .buscar input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 1rem; }
-  .anio { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 16px; background: var(--fpf-fondo-superficie); border: 2px solid var(--fpf-borde-fuerte); border-radius: var(--r-pill); font-weight: 700; font-size: 0.9375rem; }
-  .anio select { border: 0; background: transparent; font-weight: 700; outline: 0; }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-  .chipbtn { background: none; border: 0; padding: 0; border-radius: var(--r-pill); }
-  .chipbtn[aria-pressed='true'] :global(.chip) { outline: 2px solid var(--fpf-accion-primaria); }
+  .anio { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 12px; border: 1px solid var(--fpf-borde-fuerte); border-radius: var(--r-md); background: var(--fpf-fondo-superficie); font-weight: 700; }
+  .anio select { max-width: 110px; border: 0; background: transparent; font-weight: 700; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .chipbtn { padding: 0; border: 0; border-radius: var(--r-pill); background: transparent; }
+  .chipbtn[aria-pressed='true'] :global(.chip) { outline: 2px solid var(--fpf-accion-primaria); outline-offset: 2px; }
   .grupo { margin-bottom: 28px; }
   .grupo[hidden] { display: none; }
-  .grupo__t { font-size: 1.125rem; font-weight: 700; margin-bottom: 12px; }
+  .grupo__t { margin-bottom: 12px; font-size: 1.125rem; }
   .docs { display: flex; flex-direction: column; gap: 12px; }
-  .doc { display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: var(--r-md); box-shadow: none; }
+  .doc { display: flex; align-items: center; gap: 16px; min-width: 0; padding: 16px; border-radius: var(--r-md); box-shadow: none; }
   .doc[hidden] { display: none; }
-  .doc__ic { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 12px; background: color-mix(in srgb, var(--hoja-azul) 14%, white); color: var(--hoja-azul); }
+  .doc__ic { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 12px; background: color-mix(in srgb, var(--hoja-azul) 14%, white); color: var(--hoja-azul); }
   .doc__t { flex: 1; min-width: 0; }
-  .doc__t h3 { font-size: 0.9375rem; font-weight: 700; line-height: 1.35; }
-  .doc__t p { font-size: 0.8125rem; color: var(--fpf-texto-secundario); }
+  .doc__t h3 { font-size: 0.9375rem; line-height: 1.35; overflow-wrap: anywhere; }
+  .doc__t p { margin-top: 4px; color: var(--fpf-texto-secundario); font-size: 0.8125rem; }
   .doc :global(.btn) { flex: none; }
-  .doc :global(.btn[aria-disabled='true']) { cursor: not-allowed; }
   .vacio { padding: 24px; color: var(--fpf-texto-secundario); }
-  @media (max-width: 1100px) {
+  @media (max-width: 900px) { .tr { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) {
+@media (max-width: 1100px) {
     .tr { grid-template-columns: minmax(0, 1fr); }
     .id { position: static; }
   }
   @media (max-width: 720px) {
     .tools { flex-direction: column; }
-    .doc { flex-wrap: wrap; }
-    .doc__t { flex-basis: calc(100% - 64px); }
+    .doc { align-items: flex-start; flex-wrap: wrap; }
+    .doc__t { flex-basis: calc(100% - 60px); }
     .doc :global(.btn) { margin-left: 60px; }
   }
 </style>

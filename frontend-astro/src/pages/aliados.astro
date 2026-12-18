@@ -1,60 +1,55 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/layout/PageHero.astro';
-import CtaBanner from '../components/layout/CtaBanner.astro';
-import Icon from '../components/ui/Icon.astro';
 import Chip from '../components/ui/Chip.astro';
 import AliadoCard from '../components/cards/AliadoCard.astro';
-import { MUNICIPIOS } from '../data/estatico';
 import { getAliados } from '../lib/api/aliados';
 import { getFinanciadores } from '../lib/api/financiadores';
+
 const [aliados, financiadores] = await Promise.all([getAliados(), getFinanciadores()]);
-const vigentes = aliados.filter((a) => a.vigente);
-const filtros = ['Todos', 'La Paz', 'El Alto', 'Coroico', 'Copacabana'];
+const municipios = [...new Set(aliados.map((aliado) => aliado.municipio).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'es'));
+const filtros = ['Todos', ...municipios];
 ---
-<BaseLayout title="Aliados y convenios" activo="aliados">
-  <PageHero title="Caminamos en red" trail="Aliados y convenios" text="Convenios interinstitucionales que articulan esfuerzos, conocimientos y recursos para profundizar nuestro impacto en la ciudadanía activa y la inclusión social." />
+<BaseLayout title="Aliados" activo="aliados">
+  <PageHero title="Organizaciones aliadas" trail="Aliados" />
 
   <section class="section section--pagina" data-aliados>
     <div class="container">
-      <div class="top">
-        <div>
-          <p class="manuscrita">convenios vigentes</p>
-          <h2 class="h2">{vigentes.length} organizaciones aliadas</h2>
-          <p class="cuerpo-l top__p">Sedes donde acompañamos a niñas, niños, jóvenes y familias junto a nuestro voluntariado.</p>
-        </div>
-        <div class="seg" role="group" aria-label="Filtrar por municipio">
-          {filtros.map((f, i) => <button type="button" data-municipio={f} aria-pressed={i === 0 ? 'true' : 'false'}>{f}</button>)}
-        </div>
-      </div>
-      <ul class="rej">{vigentes.map((a) => <AliadoCard aliado={a} />)}</ul>
+      {aliados.length > 0 ? (
+        <>
+          <div class="cabecera">
+            <h2 class="h2">{aliados.length} organizaciones</h2>
+            {municipios.length > 0 && (
+              <div class="filtros" role="group" aria-label="Filtrar por municipio">
+                {filtros.map((municipio, indice) => (
+                  <button type="button" data-municipio={municipio} aria-pressed={String(indice === 0)}>
+                    {municipio}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+          <ul class="rej">{aliados.map((aliado) => <AliadoCard aliado={aliado} />)}</ul>
+          <p class="vacio" data-vacio hidden role="status">No hay organizaciones en este municipio.</p>
+        </>
+      ) : <p role="status">No hay organizaciones aliadas publicadas.</p>}
     </div>
   </section>
 
-  <section class="section section--superficie">
-    <div class="container mapa">
-      <div>
-        <p class="manuscrita">dónde estamos</p>
-        <h2 class="h2 mapa__t">Cuatro municipios, una misma convicción</h2>
-        <p class="mapa__p">Desde nuestra base histórica en El Alto ampliamos el trabajo de fortalecimiento democrático, educación popular y control social a La Paz, Coroico y Copacabana.</p>
+  {financiadores.length > 0 && (
+    <section class="section section--superficie">
+      <div class="container">
+        <h2 class="h2">Entidades financiadoras</h2>
+        <ul class="financiadores">{financiadores.map((f) => <li class="financiador card">
+          {f.logo && <img src={f.logo} alt={`Logo de ${f.nombre}`} loading="lazy" />}
+          <Chip color={f.color}>{f.nombre}</Chip>
+          {f.pais && <span class="financiador__pais">{f.pais}</span>}
+          {f.descripcion && <p>{f.descripcion}</p>}
+          {f.sitioWeb && <a href={f.sitioWeb} target="_blank" rel="noopener noreferrer">Visitar sitio web<span class="sr-only"> de {f.nombre}</span></a>}
+        </li>)}</ul>
       </div>
-      <div class="mapa__fig" role="img" aria-label="Mapa esquemático: Copacabana, Coroico, El Alto y La Paz">
-        <span class="mapa__lago"></span>
-        {MUNICIPIOS.map((m) => (
-          <span class="pin" data-motion="pin" style={`left:${m.x}%; top:${m.y}%`}><span class="pin__ic" style={`background: var(--hoja-${m.color})`}><Icon name="ubicacion" size={14} /></span>{m.nombre}</span>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--pagina conf">
-    <div class="container">
-      <h2 class="h3 conf__t">Han confiado en nuestro trabajo</h2>
-      <ul class="conf__l">{financiadores.map((f) => <li><Chip color={f.color}>{f.nombre}</Chip></li>)}</ul>
-    </div>
-  </section>
-
-  <CtaBanner eyebrow="¿eres una institución?" title="Construyamos juntos un nuevo convenio" text="Si tu organización comparte nuestros principios de reciprocidad e inclusión, conversemos sobre una alianza." />
+    </section>
+  )}
 </BaseLayout>
 
 <script>
@@ -63,10 +58,17 @@ const filtros = ['Todos', 'La Paz', 'El Alto', 'Coroico', 'Copacabana'];
     if (!root) return;
     const botones = [...root.querySelectorAll<HTMLButtonElement>('[data-municipio]')];
     const cards = [...root.querySelectorAll<HTMLElement>('li[data-municipio]')];
-    botones.forEach((b) => b.addEventListener('click', () => {
-      const m = b.dataset.municipio;
-      botones.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      cards.forEach((c) => { c.hidden = m !== 'Todos' && c.dataset.municipio !== m; });
+    const vacio = root.querySelector<HTMLElement>('[data-vacio]');
+    botones.forEach((boton) => boton.addEventListener('click', () => {
+      const municipio = boton.dataset.municipio || 'Todos';
+      botones.forEach((item) => item.setAttribute('aria-pressed', String(item === boton)));
+      let visibles = 0;
+      cards.forEach((card) => {
+        const mostrar = municipio === 'Todos' || card.dataset.municipio === municipio;
+        card.hidden = !mostrar;
+        if (mostrar) visibles++;
+      });
+      if (vacio) vacio.hidden = visibles > 0;
     }));
   }
   iniciar();
@@ -74,7 +76,26 @@ const filtros = ['Todos', 'La Paz', 'El Alto', 'Coroico', 'Copacabana'];
 </script>
 
 <style>
-  .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+  .cabecera { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 32px; }
+  .filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filtros button { min-height: 42px; padding: 8px 16px; border: 1px solid var(--fpf-borde-fuerte); border-radius: var(--r-pill); background: var(--fpf-fondo-superficie); color: var(--fpf-texto-principal); font-weight: 700; }
+  .filtros button[aria-pressed='true'] { border-color: transparent; background: var(--brand-gradient); color: var(--fpf-texto-invertido); }
+  .rej { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+  .vacio { padding: 24px; color: var(--fpf-texto-secundario); }
+  .financiadores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .financiador { display: flex; flex: 1 1 230px; flex-direction: column; align-items: flex-start; gap: 10px; max-width: 360px; padding: 18px; }
+  .financiador img { width: 100%; height: 90px; object-fit: contain; }
+  .financiador p, .financiador__pais { color: var(--fpf-texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+  .financiador a { color: var(--fpf-texto-marca); font-weight: 700; }
+  @media (max-width: 1000px) {
+    .rej { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .cabecera { align-items: flex-start; flex-direction: column; }
+  }
+  @media (max-width: 560px) {
+    .rej { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .filtros { width: 100%; }
+    .filtros button { flex: 1 1 auto; }
+.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
   .top__p { max-width: 480px; margin-top: 14px; }
   .seg { display: inline-flex; padding: 4px; background: var(--fpf-fondo-suave); border-radius: var(--r-pill); flex: none; }
   .seg button { height: 40px; padding: 0 20px; border: 0; border-radius: var(--r-pill); background: transparent; font-weight: 700; font-size: 0.9375rem; }

@@ -25,7 +25,8 @@
       "type": "blocks"
     },
     "orden": {
-      "type": "integer"
+      "type": "integer",
+      "min": 1
     },
     "imagen": {
       "type": "media",
@@ -35,17 +36,7 @@
       ]
     },
     "color": {
-      "type": "enumeration",
-      "enum": [
-        "rojo",
-        "naranja",
-        "amarillo",
-        "verde",
-        "turquesa",
-        "azul",
-        "morado",
-        "rosa"
-      ]
+      "type": "string"
     },
     "proyectos": {
       "type": "relation",

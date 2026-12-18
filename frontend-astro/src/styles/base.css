@@ -50,6 +50,18 @@ dd {
   margin: 0;
 }
 
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+p,
+li {
+  overflow-wrap: break-word;
+}
+
 ul,
 ol {
   padding: 0;
@@ -124,6 +136,11 @@ button {
   padding-inline: var(--gutter-wide);
 }
 
+.container > *,
+.container--wide > * {
+  min-width: 0;
+}
+
 .section {
   padding-block: var(--section-y);
 }
@@ -137,7 +154,7 @@ button {
   background: var(--fpf-fondo-suave);
 }
 .section--marca {
-  background: var(--fpf-fondo-marca);
+  background: var(--brand-gradient-dark);
   color: var(--fpf-texto-invertido);
 }
 
@@ -223,7 +240,7 @@ button {
   line-height: 1;
   white-space: nowrap;
   transition:
-    background-color 0.15s ease,
+    background 0.15s ease,
     color 0.15s ease,
     border-color 0.15s ease,
     box-shadow 0.15s ease;
@@ -232,26 +249,28 @@ button {
   min-height: 44px;
 }
 .btn--primario {
-  background: var(--fpf-accion-primaria);
+  background: var(--brand-gradient);
   color: var(--fpf-texto-invertido);
 }
 .btn--primario:hover {
-  background: var(--fpf-accion-primaria-hover);
+  background: var(--brand-gradient-diag);
 }
 .btn--secundario {
-  background: transparent;
-  border-color: var(--fpf-accion-primaria);
+  border: 1px solid transparent;
+  background: linear-gradient(var(--fpf-fondo-pagina), var(--fpf-fondo-pagina)) padding-box, var(--brand-gradient) border-box;
   color: var(--fpf-texto-marca);
 }
 .btn--secundario:hover {
-  background: var(--fpf-fondo-acento);
+  border-color: transparent;
+  background: var(--brand-gradient);
+  color: var(--fpf-texto-invertido);
 }
 .btn--calido {
-  background: var(--fpf-accion-secundaria);
-  color: var(--fpf-texto-principal);
+  background: var(--brand-gradient);
+  color: var(--fpf-texto-invertido);
 }
 .btn--calido:hover {
-  background: var(--fpf-texto-calido);
+  background: var(--brand-gradient-diag);
   color: var(--fpf-texto-invertido);
 }
 .btn--enlace {
@@ -290,6 +309,11 @@ button {
   text-transform: uppercase;
   white-space: nowrap;
 }
+.chip--marca {
+  background: var(--brand-gradient);
+  color: var(--fpf-texto-invertido);
+}
+.chip--marca::before { background: var(--brand-gradient-diag); }
 .chip::before {
   content: '';
   width: 6px;
@@ -318,15 +342,28 @@ button {
 
 /* ---------- Tarjeta ---------- */
 .card {
+  min-width: 0;
   background: var(--fpf-fondo-superficie);
   border: 1px solid var(--fpf-borde-sutil);
   border-radius: var(--r-lg);
   box-shadow: var(--elev-1);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--fpf-borde-fuerte);
+    box-shadow: var(--elev-2);
+  }
 }
 
 /* ---------- Texto enriquecido (bloques de Strapi) ---------- */
 .richtext > * + * {
   margin-top: 1em;
+}
+.richtext {
+  overflow-wrap: anywhere;
 }
 .richtext strong {
   font-weight: 700;
@@ -351,6 +388,18 @@ button {
   }
 }
 
+@media (max-width: 360px) {
+  :root {
+    --gutter: 16px;
+    --gutter-wide: 16px;
+    --section-y: 2.5rem;
+  }
+
+  .btn {
+    white-space: normal;
+    text-align: center;
+  }
+}
 /* ---------- Robustez responsive ---------- */
 /* Evita que palabras largas o enlaces desborden su contenedor en pantallas angostas o con texto ampliado. */
 h1,

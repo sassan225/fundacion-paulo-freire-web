@@ -44,7 +44,7 @@ export interface ProgramaRaw extends StrapiBase {
   objetivo?: string | null;
   acciones_clave?: BlockNode[] | null;
   orden?: number | null;
-  color?: ColorHoja | null;
+  color?: string | null;
   imagen?: StrapiMedia | null;
   proyectos?: ProyectoRaw[] | null;
 }
@@ -63,6 +63,7 @@ export interface SeccionInstitucionalRaw extends StrapiBase {
   slug?: string | null;
   contenido?: BlockNode[] | null;
   orden?: number | null;
+  imagen?: StrapiMedia | null;
   items?: ItemInstitucionalRaw[] | null;
 }
 
@@ -73,7 +74,6 @@ export interface ProyectoRaw extends StrapiBase {
   nombre: string;
   localizacion: string;
   concepto: string;
-  periodo: string;
   anio_inicio?: number | null;
   anio_fin?: number | null;
   estado?: EstadoProyecto | null;
@@ -96,6 +96,15 @@ export interface ConfiguracionSitioRaw extends StrapiBase {
   horario_atencion?: string | null;
   direccion_corta?: string | null;
   logo?: StrapiMedia | null;
+  mostrar_nosotros?: boolean | null;
+  mostrar_programas?: boolean | null;
+  mostrar_proyectos?: boolean | null;
+  mostrar_voluntarios?: boolean | null;
+  mostrar_actividades?: boolean | null;
+  mostrar_aliados?: boolean | null;
+  mostrar_transparencia?: boolean | null;
+  mostrar_como_ayudar?: boolean | null;
+  mostrar_contacto?: boolean | null;
 }
 
 export type MunicipioClave = 'la_paz' | 'el_alto' | 'coroico' | 'copacabana';
@@ -108,7 +117,63 @@ export interface AliadoRaw extends StrapiBase {
   convenio_vigente?: boolean | null;
   orden?: number | null;
   sigla?: string | null;
-  color?: ColorHoja | null;
+  color?: string | null;
+  objetivo?: string | null;
+  voluntarios?: VoluntarioRaw[] | null;
+  centros_servicio?: CentroServicioRaw[] | null;
+}
+
+export interface CentroServicioRaw extends StrapiBase {
+  nombre: string;
+  descripcion?: string | null;
+  aliados?: AliadoRaw[] | null;
+  voluntarios?: VoluntarioRaw[] | null;
+}
+
+export interface VoluntarioRaw extends StrapiBase {
+  nombre: string;
+  estado?: 'actual' | 'pasado' | null;
+  profesion?: string | null;
+  experiencia?: BlockNode[] | null;
+  periodo?: string | null;
+  centros_servicio?: CentroServicioRaw[] | null;
+  area_o_rol?: string | null;
+  formacion?: string | null;
+  descripcion?: string | null;
+  centro_servicio?: string | null;
+  anio_inicio?: number | null;
+  anio_fin?: number | null;
+  foto?: StrapiMedia | null;
+  orden?: number | null;
+  aliado?: AliadoRaw | null;
+}
+
+export interface Aliado {
+  nombre: string;
+  nombreCorto?: string;
+  zona: string;
+  municipio: string;
+  logo?: string;
+  sigla?: string;
+  color?: string;
+  vigente: boolean;
+  objetivo?: string;
+  voluntarios?: string[];
+}
+
+export interface Voluntario {
+  nombre: string;
+  estado: 'actual' | 'pasado';
+  periodo?: string;
+  areaORol: string;
+  formacion: string;
+  descripcion: string;
+  experienciaHtml?: string;
+  centroServicio: string;
+  anioInicio: number | null;
+  anioFin: number | null;
+  aliado: string;
+  foto: Imagen | null;
 }
 
 export type CategoriaDocumentoRaw = 'institucional' | 'informes' | 'financiero' | 'convenios';
@@ -124,8 +189,21 @@ export interface DocumentoRaw extends StrapiBase {
 
 export interface FinanciadorRaw extends StrapiBase {
   nombre: string;
-  color?: ColorHoja | null;
+  logo?: StrapiMedia | null;
+  descripcion?: string | null;
+  sitio_web?: string | null;
+  pais?: string | null;
+  color?: string | null;
   orden?: number | null;
+}
+
+export interface Financiador {
+  nombre: string;
+  color: string;
+  logo?: string;
+  descripcion?: string;
+  sitioWeb?: string;
+  pais?: string;
 }
 
 export interface ImagenRaw extends StrapiBase {
@@ -142,8 +220,16 @@ export interface NoticiaRaw extends StrapiBase {
   resumen: string;
   contenido: BlockNode[];
   fecha_publicacion: string;
+  tipo?: 'noticia' | 'taller' | 'actividad' | null;
   imagen_destacada?: StrapiMedia | null;
   destacada?: boolean | null;
+  mostrar_en_portada?: boolean | null;
+  vigente_desde?: string | null;
+  vigente_hasta?: string | null;
+  programas?: ProgramaRaw[] | null;
+  proyectos?: ProyectoRaw[] | null;
+  aliados?: AliadoRaw[] | null;
+  voluntarios?: VoluntarioRaw[] | null;
   orden?: number | null;
 }
 
@@ -166,6 +252,7 @@ export type IconoPrograma = 'megafono' | 'personas' | 'libro' | 'accesible';
 export interface Imagen {
   src: string;
   alt: string;
+  orden?: number;
   /** Pie de foto (p. ej. "Estimulación sensorial · Foto: Unsplash") */
   caption?: string;
 }
@@ -177,13 +264,13 @@ export interface Programa {
   objetivo: string;
   /** Campo "publico_objetivo" */
   publico: string;
-  color: ColorHoja;
+  color: string;
   icono: IconoPrograma;
   /** "Acciones clave" tal como las carga el CMS (lista de viñetas) */
   acciones: string[];
   /** Si una acción empieza en negrita en el CMS, se muestra como tarjeta (título + descripción) */
   lineasAccion: { titulo: string; descripcion: string }[];
-  imagen: Imagen;
+  imagen: Imagen | null;
   proyectos?: string[];
   /** Ancla de la sección dentro de /programas */
   ancla: string;
@@ -195,7 +282,11 @@ export interface Noticia {
   resumen: string;
   contenidoHtml: string;
   fechaPublicacion: string;
+  tipo: 'noticia' | 'taller' | 'actividad';
   destacada: boolean;
+  mostrarEnPortada: boolean;
+  vigenteDesde?: string | null;
+  vigenteHasta?: string | null;
   imagen: Imagen | null;
 }
 
@@ -207,8 +298,10 @@ export interface ItemInst {
 export interface SeccionInst {
   titulo: string;
   slug: string;
+  orden?: number;
   contenidoHtml: string;
   contenidoTexto: string;
+  imagen?: Imagen | null;
   items: ItemInst[];
 }
 
@@ -216,7 +309,6 @@ export interface Proyecto {
   nombre: string;
   localizacion: string;
   concepto: string;
-  periodo: string;
   anioInicio: number | null;
   anioFin: number | null;
   estado: EstadoProyecto | null;
@@ -241,4 +333,13 @@ export interface DatosSitio {
   facebookUrl: string;
   instagramUrl: string;
   horarioAtencion: string;
+  mostrarNosotros: boolean;
+  mostrarProgramas: boolean;
+  mostrarProyectos: boolean;
+  mostrarVoluntarios: boolean;
+  mostrarActividades: boolean;
+  mostrarAliados: boolean;
+  mostrarTransparencia: boolean;
+  mostrarComoAyudar: boolean;
+  mostrarContacto: boolean;
 }

@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { steps, quote, quoteAuthor } = Astro.props;
-const colors: ColorHoja[] = ['amarillo', 'turquesa', 'rosa'];
+const colors: ColorHoja[] = ['morado', 'rosa', 'morado'];
 const people = Array.from({ length: 6 }, (_, i) => {
   const angle = (i / 6) * Math.PI * 2 - Math.PI / 2;
   return { x: 300 + Math.cos(angle) * 150, y: 300 + Math.sin(angle) * 150, color: colors[(i * 2 + 1) % colors.length] };
@@ -23,6 +23,11 @@ const total = steps.length + (quote ? 1 : 0);
   <div class="method-story__stage" aria-hidden="true">
     <svg class="method-story__svg" viewBox="0 0 600 600" focusable="false">
       <defs>
+        <linearGradient id="method-story-fuchsia-gradient" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="var(--brand-fuchsia-dark)" />
+          <stop offset="55%" stop-color="var(--brand-fuchsia-mid)" />
+          <stop offset="100%" stop-color="var(--brand-fuchsia-light)" />
+        </linearGradient>
         <clipPath id="method-story-circle"><circle cx="300" cy="300" r="238" /></clipPath>
       </defs>
       <circle cx="300" cy="300" r="238" class="method-story__bg" />
@@ -38,8 +43,8 @@ const total = steps.length + (quote ? 1 : 0);
         <path d="M206 365 Q300 350 394 365" class="method-story__draw method-story__draw--late" pathLength="1" />
         <g class="method-story__sprout">
           <path d="M300 200 V168" class="method-story__stem" />
-          <path d="M300 172 C318 150 336 150 344 136 C324 132 304 146 300 172Z" fill="var(--hoja-verde)" />
-          <path d="M300 180 C284 160 266 160 258 148 C278 144 296 156 300 180Z" fill="var(--hoja-amarillo)" />
+          <path d="M300 172 C318 150 336 150 344 136 C324 132 304 146 300 172Z" fill="var(--brand-fuchsia-light)" />
+          <path d="M300 180 C284 160 266 160 258 148 C278 144 296 156 300 180Z" fill="var(--blanco)" />
         </g>
       </g>
 
@@ -93,7 +98,7 @@ const total = steps.length + (quote ? 1 : 0);
       story.dataset.ready = 'true';
       const steps = [...story.querySelectorAll<HTMLElement>('[data-story-step]')];
       const counter = story.querySelector<HTMLElement>('[data-story-current]');
-      const colors = ['amarillo', 'turquesa', 'rosa'];
+      const colors = ['morado', 'rosa', 'morado'];
       const setActive = (step: HTMLElement) => {
         const index = Number(step.dataset.index);
         const quoteIndex = steps.findIndex((item) => item.classList.contains('method-story__step--quote'));

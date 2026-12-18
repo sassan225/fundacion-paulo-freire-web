@@ -1,0 +1,20 @@
+{
+  "kind": "collectionType",
+  "collectionName": "centros_servicio",
+  "info": { "singularName": "centro-servicio", "pluralName": "centros-servicio", "displayName": "Centro de servicio" },
+  "options": { "draftAndPublish": true },
+  "pluginOptions": {},
+  "attributes": {
+    "nombre": { "type": "string", "required": true },
+    "descripcion": { "type": "text" },
+    "orden": { "type": "integer", "min": 1 },
+    "aliados": {
+      "type": "relation", "relation": "manyToMany",
+      "target": "api::aliado.aliado", "inversedBy": "centros_servicio"
+    },
+    "voluntarios": {
+      "type": "relation", "relation": "manyToMany",
+      "target": "api::voluntario.voluntario", "mappedBy": "centros_servicio"
+    }
+  }
+}

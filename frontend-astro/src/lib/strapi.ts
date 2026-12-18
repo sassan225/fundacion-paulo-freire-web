@@ -100,7 +100,7 @@ export async function strapiSingle<T>(path: string): Promise<T | null> {
 /**
  * Ejecuta una consulta y decide qué hacer si falla:
  *  - STRICT_API=true  → relanza el error (el build/dev se detiene).
- *  - STRICT_API=false → avisa por consola y devuelve `null` (el llamador usa el respaldo).
+ *  - STRICT_API=false → avisa por consola y deja que el llamador aplique su comportamiento.
  */
 const avisados = new Map<string, number>();
 export async function safe<T>(label: string, fn: () => Promise<T>): Promise<T | null> {
@@ -111,7 +111,7 @@ export async function safe<T>(label: string, fn: () => Promise<T>): Promise<T | 
     const msg = err instanceof Error ? err.message : String(err);
     if (Date.now() - (avisados.get(label) ?? 0) > AVISO_MS) {
       avisados.set(label, Date.now());
-      console.warn(`\x1b[33m[strapi] ${label}: ${msg}\n         → se usa contenido de respaldo del prototipo.\x1b[0m`);
+      console.warn(`\x1b[33m[strapi] ${label}: ${msg}\x1b[0m`);
     }
     return null;
   }

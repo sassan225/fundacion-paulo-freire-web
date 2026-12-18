@@ -24,16 +24,14 @@
       "required": true,
       "maxLength": 300
     },
-    "periodo": {
-      "type": "string",
-      "required": true
-    },
     "anio_inicio": {
       "type": "integer",
-      "required": true
+      "required": true,
+      "min": 1
     },
     "anio_fin": {
-      "type": "integer"
+      "type": "integer",
+      "min": 1
     },
     "estado": {
       "type": "enumeration",
@@ -48,7 +46,8 @@
       "required": true
     },
     "orden": {
-      "type": "integer"
+      "type": "integer",
+      "min": 1
     },
     "imagen_destacada": {
       "type": "media",

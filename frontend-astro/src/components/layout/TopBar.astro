@@ -1,15 +1,15 @@
 ---
 import Icon from '../ui/Icon.astro';
 import type { DatosSitio } from '../../lib/types';
-interface Props { sitio: DatosSitio }
+interface Props { sitio: DatosSitio | null }
 const { sitio } = Astro.props;
 ---
 <div class="topbar">
   <div class="container container--wide topbar__in">
     <ul class="topbar__info">
-      <li><a href={sitio.telefonoHref}><Icon name="telefono" size={14} />{sitio.telefono}</a></li>
-      <li><a href={`mailto:${sitio.correo}`}><Icon name="correo" size={14} />{sitio.correo}</a></li>
-      <li class="topbar__dir"><Icon name="ubicacion" size={14} />{sitio.direccionCorta}</li>
+      {sitio?.telefono && <li><a href={sitio.telefonoHref}><Icon name="telefono" size={14} />{sitio.telefono}</a></li>}
+      {sitio?.correo && <li><a href={`mailto:${sitio.correo}`}><Icon name="correo" size={14} />{sitio.correo}</a></li>}
+      {sitio?.direccionCorta && <li class="topbar__dir"><Icon name="ubicacion" size={14} />{sitio.direccionCorta}</li>}
     </ul>
     <div class="topbar__tools">
       <div class="a11y" role="group" aria-label="Tamaño de texto">
@@ -21,25 +21,28 @@ const { sitio } = Astro.props;
       <button type="button" class="a11y__contrast" data-a11y="contrast" aria-pressed="false">
         <Icon name="accesible" size={15} />Alto contraste
       </button>
-      <span class="topbar__sep" aria-hidden="true"></span>
-      <ul class="topbar__social">
-        <li><a href={sitio.facebookUrl} aria-label="Facebook de la Fundación"><Icon name="facebook" size={16} /></a></li>
-        <li><a href={sitio.instagramUrl} aria-label="Instagram de la Fundación"><Icon name="instagram" size={16} /></a></li>
-      </ul>
+      {(sitio?.facebookUrl || sitio?.instagramUrl) && <>
+        <span class="topbar__sep" aria-hidden="true"></span>
+        <ul class="topbar__social">
+          {sitio?.facebookUrl && <li><a href={sitio.facebookUrl} aria-label="Facebook de la Fundación"><Icon name="facebook" size={16} /></a></li>}
+          {sitio?.instagramUrl && <li><a href={sitio.instagramUrl} aria-label="Instagram de la Fundación"><Icon name="instagram" size={16} /></a></li>}
+        </ul>
+      </>}
     </div>
   </div>
 </div>
 <style>
-  .topbar { background: var(--fpf-fondo-marca); color: var(--fpf-texto-invertido); font-size: var(--fs-cuerpo-s); height: 43px; container: topbar / inline-size; }
+  .topbar { background: var(--brand-gradient-dark); color: var(--fpf-texto-invertido); font-size: var(--fs-cuerpo-s); height: 43px; }
+.topbar { background: var(--fpf-fondo-marca); color: var(--fpf-texto-invertido); font-size: var(--fs-cuerpo-s); height: 43px; container: topbar / inline-size; }
   .topbar__in { display: flex; align-items: center; justify-content: space-between; height: 100%; gap: var(--sp-lg); }
   .topbar__info, .topbar__tools, .topbar__social, .a11y { display: flex; align-items: center; }
   .topbar__info { gap: 24px; }
   .topbar__info a, .topbar__dir { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-  .topbar__info :global(svg) { color: var(--manos-300); }
+  .topbar__info :global(svg) { color: var(--brand-fuchsia-light); }
   .topbar__info a:hover { text-decoration: underline; }
   .topbar__tools { gap: 16px; }
   .a11y { gap: 8px; }
-  .a11y__label { color: var(--manos-300); margin-right: 8px; white-space: nowrap; }
+  .a11y__label { color: var(--brand-fuchsia-light); margin-right: 8px; white-space: nowrap; }
   .a11y__btn {
     width: 36px; height: 26px; border-radius: 6px; padding: 0;
     background: transparent; border: 1px solid rgb(255 255 255 / 0.45); color: var(--fpf-texto-invertido);
@@ -63,6 +66,7 @@ const { sitio } = Astro.props;
   @container topbar (max-width: 62rem) {
     .topbar__info { display: none; }
   }
+  .topbar { background: var(--brand-gradient-dark); }
   .topbar__tools { margin-left: auto; }
   @media (max-width: 900px) {
     .topbar { display: none; }

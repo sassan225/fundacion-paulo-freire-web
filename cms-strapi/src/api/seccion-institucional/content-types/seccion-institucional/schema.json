@@ -4,7 +4,7 @@
   "info": {
     "singularName": "seccion-institucional",
     "pluralName": "seccion-institucionales",
-    "displayName": "Seccion Institucional"
+    "displayName": "Bloque de Nosotros"
   },
   "options": {
     "draftAndPublish": true
@@ -23,7 +23,16 @@
       "type": "blocks"
     },
     "orden": {
-      "type": "integer"
+      "type": "integer",
+      "min": 1
+    },
+    "imagen": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
     },
     "items": {
       "type": "relation",

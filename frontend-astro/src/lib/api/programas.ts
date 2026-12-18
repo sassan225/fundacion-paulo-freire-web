@@ -4,13 +4,10 @@ import type { ColorHoja, IconoPrograma, Programa, ProgramaRaw } from '../types';
 import { PROGRAMAS_RESPALDO } from '../../data/respaldo';
 import { mediaToImagen } from '../media';
 
-/**
- * Si el CMS no define color o imagen, se conservan los valores visuales del prototipo.
- */
 const COLORES: ColorHoja[] = ['morado', 'naranja', 'turquesa', 'rosa'];
 const ICONOS: IconoPrograma[] = ['megafono', 'personas', 'libro', 'accesible'];
 
-// Imágenes locales de respaldo si el programa todavía no tiene foto en el CMS.
+// Las fotos locales solo se usan para la portada, que conserva su contenido de respaldo.
 const IMAGENES = [
   { src: '/img/programa-1.jpg', alt: 'Manos de jóvenes unidas en círculo', caption: 'Juventud y Ciudadanía · Foto: Unsplash' },
   { src: '/img/programa-2.jpg', alt: 'Personas reunidas en una mesa de trabajo', caption: 'Fortalecimiento Comunitario · Foto: Unsplash' },
@@ -20,18 +17,18 @@ const IMAGENES = [
 
 type Base = Omit<Programa, 'imagen' | 'color' | 'icono' | 'ancla'>;
 
-function decorar(p: Base, i: number): Programa {
+function decorar(p: Base, i: number, usarImagenDeInicio = false): Programa {
   const idx = (p.numero - 1 + COLORES.length) % COLORES.length;
   return {
     ...p,
     color: COLORES[idx] ?? COLORES[i % COLORES.length],
     icono: ICONOS[idx] ?? ICONOS[i % ICONOS.length],
-    imagen: IMAGENES[idx] ?? IMAGENES[i % IMAGENES.length],
+    imagen: usarImagenDeInicio ? IMAGENES[idx] ?? IMAGENES[i % IMAGENES.length] : null,
     ancla: `programa-${p.numero}`,
   };
 }
 
-function mapear(raw: ProgramaRaw, i: number): Base & { colorCms?: ColorHoja; imagenCms?: ReturnType<typeof mediaToImagen> } {
+function mapear(raw: ProgramaRaw, i: number): Base & { colorCms?: string; imagenCms?: ReturnType<typeof mediaToImagen> } {
   const items = blocksToItems(raw.acciones_clave);
   // Regla de contenido: si TODAS las acciones empiezan con un texto en negrita, se muestran
   // como tarjetas "título + descripción" (así se ve el Programa 4); si no, como viñetas.
@@ -50,7 +47,7 @@ function mapear(raw: ProgramaRaw, i: number): Base & { colorCms?: ColorHoja; ima
 }
 
 /** GET /api/programas?populate=*&sort=orden */
-export async function getProgramas(): Promise<Programa[]> {
+export async function getProgramas(usarRespaldoDeInicio = false): Promise<Programa[]> {
   const raw = await safe('programas', () => strapiList<ProgramaRaw>('/api/programas?populate=*&sort=orden'));
   if (raw && raw.length) {
     return raw
@@ -62,6 +59,7 @@ export async function getProgramas(): Promise<Programa[]> {
         return { ...decorated, color: colorCms ?? decorated.color, imagen: imagenCms ?? decorated.imagen };
       });
   }
-  if (raw) console.warn('\x1b[33m[strapi] programas: la API respondió sin programas publicados; se usa el respaldo.\x1b[0m');
-  return PROGRAMAS_RESPALDO.map(decorar);
+  return usarRespaldoDeInicio
+    ? PROGRAMAS_RESPALDO.map((programa, i) => decorar(programa, i, true))
+    : [];
 }

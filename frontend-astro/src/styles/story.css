@@ -2,6 +2,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(32px, 6vw, 96px);
+  min-width: 0;
   timeline-scope: --method-story;
 }
 
@@ -21,11 +22,11 @@
   overflow: visible;
 }
 
-.method-story__bg { fill: var(--manos-100); }
+.method-story__bg { fill: url(#method-story-fuchsia-gradient); }
 .method-story__ring { fill: none; stroke: rgb(255 255 255 / 40%); stroke-width: 2; stroke-dasharray: 4 10; transform-origin: 300px 300px; }
 .method-story__progress {
   fill: none;
-  stroke: var(--story-color, var(--hoja-amarillo));
+  stroke: url(#method-story-fuchsia-gradient);
   stroke-width: 5;
   stroke-linecap: round;
   stroke-dasharray: 1;
@@ -40,17 +41,17 @@
 .method-story[data-scene='1'] .method-story__scene--dialogue,
 .method-story:is([data-scene='2'], [data-scene='3']) .method-story__scene--transform { opacity: 1; scale: 1; }
 
-.method-story__draw { fill: none; stroke: var(--morado-700); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1100ms var(--motion-ease, ease-out); }
+.method-story__draw { fill: none; stroke: rgb(255 255 255 / 0.9); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1100ms var(--motion-ease, ease-out); }
 .method-story__draw--late { transition-delay: 250ms; }
 .method-story[data-scene='0'] .method-story__draw { stroke-dashoffset: 0; }
-.method-story__stem { fill: none; stroke: var(--hoja-verde); stroke-width: 5; stroke-linecap: round; }
+.method-story__stem { fill: none; stroke: var(--brand-fuchsia-light); stroke-width: 5; stroke-linecap: round; }
 .method-story__sprout { scale: 0; transform-origin: 300px 200px; transition: scale 600ms cubic-bezier(0.34, 1.56, 0.64, 1) 700ms; }
 .method-story[data-scene='0'] .method-story__sprout { scale: 1; }
-.method-story__link { fill: none; stroke: var(--hoja-turquesa); stroke-width: 3; stroke-linecap: round; opacity: 0.75; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 700ms var(--motion-ease, ease-out); }
+.method-story__link { fill: none; stroke: var(--brand-fuchsia-light); stroke-width: 3; stroke-linecap: round; opacity: 0.75; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 700ms var(--motion-ease, ease-out); }
 .method-story__person { scale: 0; transition: scale 500ms cubic-bezier(0.34, 1.56, 0.64, 1); }
 .method-story__bubble { scale: 0; transform-origin: 300px 300px; transition: scale 500ms cubic-bezier(0.34, 1.56, 0.64, 1); }
 .method-story__bubble rect, .method-story__bubble path { fill: var(--blanco); }
-.method-story__bubble circle { fill: var(--hoja-turquesa); }
+.method-story__bubble circle { fill: var(--brand-fuchsia-mid); }
 .method-story[data-scene='1'] .method-story__link { stroke-dashoffset: 0; }
 .method-story[data-scene='1'] .method-story__person,
 .method-story[data-scene='1'] .method-story__bubble { scale: 1; }
@@ -61,13 +62,14 @@
 .method-story__steps { view-timeline-name: --method-story; padding-block: 8vh 16vh; }
 .method-story__step { display: flex; min-height: 72vh; flex-direction: column; justify-content: center; gap: 16px; opacity: 0.35; transition: opacity 400ms ease; }
 .method-story__step[data-active] { opacity: 1; }
-.method-story__label { display: inline-flex; align-items: center; gap: 10px; color: var(--manos-300); }
-.method-story__title { color: var(--blanco); font-family: var(--fpf-font-display); font-size: clamp(2rem, 4.5vw, 3.5rem); font-weight: 800; line-height: 1.05; }
+.method-story__label { display: inline-flex; align-items: center; gap: 10px; color: var(--brand-fuchsia-light); }
+.method-story__title { position: relative; width: fit-content; color: var(--blanco); font-family: var(--fpf-font-display); font-size: clamp(2rem, 4.5vw, 3.5rem); font-weight: 800; line-height: 1.05; }
+.method-story__title::after { content: ''; display: block; width: 72px; height: 5px; margin-top: 12px; border-radius: var(--r-pill); background: var(--brand-gradient); }
 .method-story__text { max-width: 30ch; color: var(--arena-200); font-size: 1.25rem; line-height: 1.55; }
 .method-story__quote { color: var(--blanco); font-family: var(--fpf-font-display); font-size: clamp(1.5rem, 3vw, 2.25rem); font-weight: 700; line-height: 1.2; }
-.method-story__step--quote figcaption { margin-top: 16px; color: var(--manos-300); font-family: var(--fpf-font-mano); font-size: 1.4rem; }
+.method-story__step--quote figcaption { margin-top: 16px; color: var(--brand-fuchsia-light); font-family: var(--fpf-font-mano); font-size: 1.4rem; }
 .method-story__counter { position: absolute; bottom: 0; left: 50%; translate: -50% 0; color: var(--arena-200); font-weight: 700; letter-spacing: 2px; }
-.method-story__counter span { color: var(--story-color, var(--hoja-amarillo)); font-family: var(--fpf-font-display); font-size: 1.75rem; }
+.method-story__counter span { color: var(--brand-fuchsia-light); font-family: var(--fpf-font-display); font-size: 1.75rem; }
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
@@ -78,10 +80,13 @@
 
 @media (max-width: 900px) {
   .method-story { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .method-story__stage { top: 96px; z-index: 2; height: 40svh; padding-block: 12px 28px; margin-inline: calc(-1 * var(--gutter)); background: linear-gradient(var(--fpf-fondo-marca) 82%, transparent); }
+  .method-story__stage { top: 96px; z-index: 2; height: min(40svh, 84vw); padding: 8px; margin-inline: calc(-1 * var(--gutter)); overflow: hidden; background: linear-gradient(var(--fpf-fondo-marca) 82%, transparent); }
+  .method-story__svg { width: auto; max-width: 100%; }
+.method-story__stage { top: 96px; z-index: 2; height: 40svh; padding-block: 12px 28px; margin-inline: calc(-1 * var(--gutter)); background: linear-gradient(var(--fpf-fondo-marca) 82%, transparent); }
   .method-story__counter { bottom: 4px; }
-  .method-story__steps { padding-block: 4vh 24vh; }
-  .method-story__step { min-height: 55svh; }
+  .method-story__steps { min-width: 0; padding-block: 4vh 24vh; }
+  .method-story__step { min-width: 0; min-height: 55svh; }
+  .method-story__step figure { min-width: 0; }
   .method-story__text { max-width: none; font-size: 1.125rem; }
 }
 

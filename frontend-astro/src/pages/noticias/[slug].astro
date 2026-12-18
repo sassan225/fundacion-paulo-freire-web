@@ -9,19 +9,21 @@ export async function getStaticPaths() {
 }
 const { noticia } = Astro.props;
 ---
-<BaseLayout title={noticia.titulo}>
-  <PageHero title={noticia.titulo} trail="Noticias" text={noticia.resumen} />
+<BaseLayout title={noticia.titulo} activo="actualidad">
+  <PageHero title={noticia.titulo} trail="Actualidad" text={noticia.resumen} />
   <article class="section section--pagina">
     <div class="container articulo">
+      <p class="tipo">{noticia.tipo === 'taller' ? 'Taller' : noticia.tipo === 'actividad' ? 'Actividad' : 'Noticia'}</p>
       <p class="manuscrita">{new Date(noticia.fechaPublicacion).toLocaleDateString('es-BO', { dateStyle: 'long' })}</p>
       {noticia.imagen && <img class="destacada" src={noticia.imagen.src} alt={noticia.imagen.alt} />}
       <div class="contenido" set:html={noticia.contenidoHtml} />
-      <a href="/noticias">← Volver a noticias</a>
+      <a href="/noticias">← Volver a noticias y actividades</a>
     </div>
   </article>
 </BaseLayout>
 <style>
   .articulo { max-width: 860px; }
+  .tipo { color: var(--fpf-texto-marca); font-size: var(--fs-etiqueta); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
   .destacada { width: 100%; max-height: 520px; object-fit: cover; border-radius: var(--r-lg); margin: 24px 0; }
   .contenido { font-size: 1.0625rem; line-height: 1.8; }
   .contenido :global(p), .contenido :global(ul), .contenido :global(ol), .contenido :global(blockquote) { margin: 0 0 1.2em; }

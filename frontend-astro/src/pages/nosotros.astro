@@ -1,131 +1,102 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/layout/PageHero.astro';
-import CtaBanner from '../components/layout/CtaBanner.astro';
-import Icon from '../components/ui/Icon.astro';
-import Chip from '../components/ui/Chip.astro';
 import Foto from '../components/ui/Foto.astro';
 import { getInstitucional } from '../lib/api/institucional';
 import { getSitio } from '../lib/api/sitio';
 import { getImagenes } from '../lib/api/imagenes';
-import { CITA } from '../data/estatico';
-import type { ColorHoja } from '../lib/types';
-import type { IconName } from '../components/ui/icons';
 
-const [inst, sitio, fotosNosotros] = await Promise.all([getInstitucional(), getSitio(), getImagenes('nosotros')]);
-const fotoNosotros = fotosNosotros[0] ?? { src: '/img/nosotros-voluntariado.jpg', alt: 'Voluntaria del Servicio Civil trabajando con un niño', caption: 'Voluntariado del Servicio Civil · Foto: Unsplash' };
-const historia = inst.get('historia');
-const parrafos = historia.contenidoTexto.split('\n').filter(Boolean);
-const mision = inst.get('mision');
-const vision = inst.get('vision');
-const objetivo = inst.get('objetivoEstrategico');
-const especificos = inst.get('objetivosEspecificos');
-const principios = inst.get('principios');
-const politicas = inst.get('politicas');
-const fortalezas = inst.get('fortalezas');
-const coloresEsp: ColorHoja[] = ['morado', 'naranja', 'rosa', 'turquesa'];
-const coloresPil: ColorHoja[] = ['rojo', 'naranja', 'amarillo', 'verde', 'turquesa', 'azul', 'morado'];
-const iconosFort: IconName[] = ['dialogo', 'personas', 'accesible', 'mundo'];
-const datos = [
-  ['Nombre', `${sitio.nombre} (${sitio.sigla})`],
-  ['Fundación', '2002 · El Alto, Bolivia'],
-  ['Forma jurídica', 'Organización privada sin fines de lucro'],
-  ['NIT', sitio.nit],
-  ['Sede central', sitio.sedeCentral],
-  ['Correo', sitio.correo],
-  ['Teléfono', sitio.telefono],
-];
+const [inst, sitio, fotos] = await Promise.all([
+  getInstitucional(),
+  getSitio(),
+  getImagenes('nosotros'),
+]);
+const fotosPorOrden = new Map(fotos.map((foto, indice) => [foto.orden ?? indice + 1, foto]));
+const bloques = inst.crudas.map((seccion, indice) => ({
+  seccion,
+  foto: seccion.imagen ?? fotosPorOrden.get(seccion.orden ?? indice + 1) ?? null,
+}));
+const datos = sitio
+  ? [
+      ['Nombre', sitio.nombre],
+      ['Sigla', sitio.sigla],
+      ['Sede central', sitio.sedeCentral],
+      ['Correo', sitio.correo],
+      ['Teléfono', sitio.telefono],
+      ['NIT', sitio.nit],
+    ].filter(([, valor]) => Boolean(valor))
+  : [];
 ---
 <BaseLayout title="Nosotros" activo="nosotros">
-  <PageHero title="Quiénes somos" trail="Nosotros" text="Nacimos en 2002 en El Alto, movilizados por una convicción: la educación es el motor de una democracia verdadera y una sociedad justa e inclusiva." />
+  <PageHero title="Sobre nosotros" trail="Nosotros" />
 
-  <section class="section section--pagina">
-    <div class="container hist">
-      <div>
-        <p class="manuscrita">nuestra historia</p>
-        <h2 class="h2 hist__t">{historia.titulo}</h2>
-        {parrafos.map((t, i) => <p class={i === 0 ? 'cuerpo-l hist__p' : 'hist__p2'}>{t}</p>)}
-      </div>
-      <Foto class="hist__foto" imagen={fotoNosotros} />
-    </div>
-  </section>
+  {inst.crudas.length ? (
+    bloques.map(({ seccion, foto }, indice) => (
+      <section class:list={['section', indice % 2 ? 'section--superficie' : 'section--pagina']} data-motion="reveal">
+        <div class="container seccion">
+          <div class="seccion__contenido">
+            <h2 class="h2">{seccion.titulo}</h2>
+            {seccion.contenidoHtml && <div class="texto" set:html={seccion.contenidoHtml} />}
+            {seccion.items.length > 0 && (
+              <ul class="items">
+                {seccion.items.map((item) => (
+                  <li class="item card">
+                    <h3 class="h4">{item.titulo}</h3>
+                    {item.descripcion && <p>{item.descripcion}</p>}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          {foto && <Foto class="foto" imagen={foto} />}
+        </div>
+      </section>
+    ))
+  ) : (
+    <section class="section section--pagina">
+      <div class="container"><p role="status">No hay información institucional publicada.</p></div>
+    </section>
+  )}
 
-  <section class="section section--superficie">
-    <div class="container">
-      <div class="mvo">
-        <article class="mvo__c" style="--t: var(--hoja-morado)"><span class="mvo__ic" style="background: var(--hoja-morado)"><Icon name="brote" size={22} /></span><h3 class="h3">Misión</h3><p>{mision.contenidoTexto}</p></article>
-        <article class="mvo__c" style="--t: var(--hoja-naranja)"><span class="mvo__ic" style="background: var(--hoja-naranja)"><Icon name="mundo" size={22} /></span><h3 class="h3">Visión</h3><p>{vision.contenidoTexto}</p></article>
-        <article class="mvo__c" style="--t: var(--hoja-turquesa)"><span class="mvo__ic" style="background: var(--hoja-turquesa)"><Icon name="escudo" size={22} /></span><h3 class="h3">Objetivo estratégico</h3><p>{objetivo.contenidoTexto}</p></article>
-      </div>
-      <h3 class="h4 esp__h">Objetivos específicos</h3>
-      <ul class="esp">
-        {especificos.items.map((o, i) => (
-          <li class="esp__i card"><Chip color={coloresEsp[i % 4]}>{o.titulo}</Chip><p>{o.descripcion}</p></li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section section--pagina">
-    <div class="container">
-      <p class="manuscrita">nuestros pilares</p>
-      <h2 class="h2">{principios.titulo}</h2>
-      <p class="cuerpo-l pil__sub">{principios.contenidoTexto}</p>
-      <ul class="pil">
-        {principios.items.map((p, i) => (
-          <li class="pil__c card">
-            <span class="pil__n" style={`background: var(--hoja-${coloresPil[i % 7]}); color: ${i === 2 ? 'var(--fpf-texto-principal)' : '#fff'}`}>{p.orden}</span>
-            <h3 class="h4">{p.titulo}</h3>
-            <p>{p.descripcion}</p>
-          </li>
-        ))}
-        <li class="pil__q"><blockquote>“{CITA.texto}” — {CITA.autor}</blockquote></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section section--suave">
-    <div class="container">
-      <p class="manuscrita">nuestras políticas</p>
-      <h2 class="h2">{politicas.titulo}</h2>
-      <p class="cuerpo-l pol__sub">{politicas.contenidoTexto}</p>
-      <ol class="pol">
-        {politicas.items.map((p) => (
-          <li class="pol__f">
-            <span class="pol__n">{p.orden}</span>
-            <div class="pol__t"><h3 class="h4">{p.titulo}</h3>{p.lema && <p class="manuscrita pol__l">{p.lema}</p>}</div>
-            <p class="pol__d">{p.descripcion}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <section class="section section--pagina">
-    <div class="container fort">
-      <div>
-        <h2 class="h2">{fortalezas.titulo}</h2>
-        <ul class="fort__l">
-          {fortalezas.items.map((f, i) => (
-            <li><span class="fort__ic"><Icon name={iconosFort[i % 4]} size={20} /></span><div><h3 class="fort__h">{f.titulo}</h3><p>{f.descripcion}</p></div></li>
-          ))}
-        </ul>
-        {fortalezas.contenidoTexto && <p class="fort__eq">{fortalezas.contenidoTexto}</p>}
-      </div>
-      <aside class="datos card">
-        <h3 class="h3">Datos generales</h3>
-        <dl>
-          {datos.map(([k, v]) => <div class="datos__r"><dt class="etiqueta">{k}</dt><dd>{v}</dd></div>)}
+  {datos.length > 0 && (
+    <section class="section section--superficie">
+      <div class="container">
+        <h2 class="h2">Datos institucionales</h2>
+        <dl class="datos">
+          {datos.map(([etiqueta, valor]) => <div><dt>{etiqueta}</dt><dd>{valor}</dd></div>)}
         </dl>
-      </aside>
-    </div>
-  </section>
-
-  <CtaBanner />
+      </div>
+    </section>
+  )}
 </BaseLayout>
 
 <style>
-  .hist { display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 80px; align-items: center; }
+  .seccion { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 0.8fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
+  .seccion__contenido { min-width: 0; }
+  .seccion h2 { margin-bottom: 20px; }
+  .texto { font-size: 1.0625rem; line-height: 1.8; overflow-wrap: anywhere; }
+  .texto :global(p), .texto :global(ul), .texto :global(ol), .texto :global(blockquote) { margin: 0 0 1.2em; }
+  .texto :global(h2), .texto :global(h3), .texto :global(h4) { margin: 1.4em 0 0.6em; }
+  .texto :global(figure) { margin: 24px 0; }
+  .texto :global(img) { display: block; width: min(100%, 720px); height: auto; border-radius: var(--r-lg); }
+  .texto :global(figcaption) { margin-top: 8px; color: var(--fpf-texto-secundario); font-size: 0.875rem; }
+  .items { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+  .item { min-width: 0; padding: 20px; box-shadow: none; }
+  .item h3 { margin-bottom: 8px; }
+  .item p { color: var(--fpf-texto-secundario); overflow-wrap: anywhere; }
+  .foto { min-width: 0; aspect-ratio: 1.15; }
+  .datos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px; }
+  .datos > div { min-width: 0; padding: 16px; border: 1px solid var(--fpf-borde-sutil); border-radius: var(--r-md); background: var(--fpf-fondo-superficie); }
+  .datos dt { margin-bottom: 4px; color: var(--fpf-texto-secundario); font-size: 0.8125rem; }
+  .datos dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+  @media (max-width: 800px) {
+    .seccion { grid-template-columns: minmax(0, 1fr); }
+    .foto { width: 100%; }
+    .datos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 520px) {
+    .items, .datos { grid-template-columns: minmax(0, 1fr); }
+.hist { display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: 80px; align-items: center; }
   .hist__t { margin: 4px 0 24px; max-width: 620px; }
   .hist__p { margin-bottom: 20px; }
   .hist__p2 { color: var(--fpf-texto-secundario); font-size: 1rem; }

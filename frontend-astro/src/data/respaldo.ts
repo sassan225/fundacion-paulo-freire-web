@@ -1,9 +1,8 @@
 /**
- * CONTENIDO DE RESPALDO (tomado literalmente del prototipo).
- * Se usa SOLO si Strapi no responde o devuelve vacío (y STRICT_API=false).
- * Sirve para desarrollar el diseño sin backend. En producción debe usarse STRICT_API=true.
+ * Contenido de respaldo exclusivo de la página de Inicio.
+ * Las demás páginas solo muestran contenido publicado desde Strapi.
  */
-import type { Programa, ProyectoRaw, SeccionInst, ItemInst } from '../lib/types';
+import type { Aliado, Programa, ProyectoRaw, SeccionInst, ItemInst } from '../lib/types';
 
 export const SITIO_RESPALDO = {
   nombre: 'Fundación Paulo Freire',
@@ -77,43 +76,54 @@ export const PROYECTOS_RESPALDO: ProyectoRaw[] = [
     nombre: 'Voluntarios del Servicio Civil',
     localizacion: 'El Alto y La Paz',
     concepto: 'Las y los voluntarios apoyan las actividades de los centros con su experiencia y habilidades, en un intercambio de culturas.',
-    periodo: '2022 – a la fecha', anio_inicio: 2022, anio_fin: null, estado: 'en_ejecucion', entidad_aliada: 'Gondwana',
+    anio_inicio: 2022, anio_fin: null, estado: 'en_ejecucion', entidad_aliada: 'Gondwana',
   },
   {
     ...base, id: 2, orden: 2,
     nombre: 'Cultivando cada día una sonrisa de colores',
     localizacion: 'ASISDIS · La Paz',
     concepto: 'Apoyo a la escolarización e inclusión de niñas, niños y adolescentes con discapacidad de zonas marginadas de La Paz.',
-    periodo: '2022', anio_inicio: 2022, anio_fin: 2022, estado: 'finalizado', entidad_aliada: 'Otto per mille · Iglesia Valdese',
+    anio_inicio: 2022, anio_fin: 2022, estado: 'finalizado', entidad_aliada: 'Otto per mille · Iglesia Valdese',
   },
   {
     ...base, id: 3, orden: 3,
     nombre: 'Fomento de procesos de inclusión en el ámbito municipal',
     localizacion: 'El Alto, Bolivia',
     concepto: 'Espacios de participación ciudadana en la planificación local, con especial integración de mujeres y jóvenes, a través de Comunidades de Diálogo.',
-    periodo: '2005 – 2007', anio_inicio: 2005, anio_fin: 2007, estado: 'finalizado', entidad_aliada: 'MISEREOR',
+    anio_inicio: 2005, anio_fin: 2007, estado: 'finalizado', entidad_aliada: 'MISEREOR',
   },
   {
     ...base, id: 4, orden: 4,
     nombre: 'Construcción de Sinergias y Procesos de Incidencia Juvenil',
     localizacion: 'Tarija y Potosí',
     concepto: 'Inclusión social e incidencia juvenil mediante la Comisión Jóvenes y Ciudadanía y el intercambio de aprendizajes.',
-    periodo: '2006', anio_inicio: 2006, anio_fin: 2006, estado: 'finalizado', entidad_aliada: 'Broederlijk Delen',
+    anio_inicio: 2006, anio_fin: 2006, estado: 'finalizado', entidad_aliada: 'Broederlijk Delen',
   },
   {
     ...base, id: 5, orden: 5,
     nombre: 'Comunidades de Diálogo para el fortalecimiento democrático',
     localizacion: 'El Alto, Bolivia',
     concepto: 'Espacios educativos donde mujeres, niñas, niños y jóvenes practican la democracia, la tolerancia, el diálogo y el control social.',
-    periodo: 'Desde 2005', anio_inicio: 2005, anio_fin: null, estado: 'en_ejecucion', entidad_aliada: 'MISEREOR (componente específico)',
+    anio_inicio: 2005, anio_fin: null, estado: 'en_ejecucion', entidad_aliada: 'MISEREOR (componente específico)',
   },
   {
     ...base, id: 6, orden: 6,
     nombre: 'Programa de Inclusión, Derechos y Desarrollo Integral de Niñas y Niños con Discapacidad',
     localizacion: 'Área de influencia FPF',
     concepto: 'Desarrollo integral y ejercicio de derechos mediante estrategias comunitarias, familiares y de incidencia en políticas públicas inclusivas.',
-    periodo: 'Por iniciar', anio_inicio: null, anio_fin: null, estado: 'en_diseno', entidad_aliada: 'Por definir — buscamos aliados',
+    anio_inicio: null, anio_fin: null, estado: 'en_diseno', entidad_aliada: 'Por definir — buscamos aliados',
   },
+];
+
+export const ALIADOS_RESPALDO: Aliado[] = [
+  { nombre: 'Asociación Virgen Niña', zona: 'Zona Los Andes · El Alto', municipio: 'El Alto', logo: '/img/aliado-virgen-nina.png', vigente: true },
+  { nombre: 'ASISDIS · Asociación de Inclusión Social para Personas con Discapacidad', zona: 'Zona San Pedro · La Paz', municipio: 'La Paz', logo: '/img/aliado-asisdis.png', vigente: true },
+  { nombre: 'Comunidad Autogestión Área CEDIN II y III', zona: 'Pampahasi · La Paz', municipio: 'La Paz', sigla: 'CEDIN', color: 'turquesa', vigente: true },
+  { nombre: 'Centro Cultural Motivación Artística', zona: 'Zona Castillo · El Alto', municipio: 'El Alto', sigla: 'CCMA', color: 'naranja', vigente: true },
+  { nombre: 'Cada Persona es Importante · FUCAPI', zona: 'Coroico · Nor Yungas', municipio: 'Coroico', logo: '/img/aliado-fucapi.png', vigente: true },
+  { nombre: 'Mujeres en Comunidad', zona: 'Zona San Jorge · La Paz', municipio: 'La Paz', sigla: 'MC', color: 'rosa', vigente: true },
+  { nombre: 'Fundación Down Bolivia', zona: 'Zona Pura Pura · La Paz', municipio: 'La Paz', logo: '/img/aliado-down-bolivia.png', vigente: true },
+  { nombre: 'Centro Voluntario de Cooperación al Desarrollo · CVCS / CESC Project', zona: 'Zona Sopocachi · La Paz', municipio: 'La Paz', logo: '/img/aliado-cesc.png', vigente: true },
 ];
 
 const item = (orden: number, titulo: string, descripcion: string, lema?: string): ItemInst & { lema?: string } => ({

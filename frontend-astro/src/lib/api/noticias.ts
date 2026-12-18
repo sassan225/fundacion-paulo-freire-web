@@ -14,7 +14,11 @@ function mapear(n: NoticiaRaw): Noticia {
     resumen: n.resumen,
     contenidoHtml: blocksToHtml(n.contenido),
     fechaPublicacion: n.fecha_publicacion,
+    tipo: n.tipo ?? 'noticia',
     destacada: !!n.destacada,
+    mostrarEnPortada: !!n.mostrar_en_portada,
+    vigenteDesde: n.vigente_desde ?? null,
+    vigenteHasta: n.vigente_hasta ?? null,
     imagen: mediaToImagen(n.imagen_destacada, n.titulo),
   };
 }
@@ -22,4 +26,12 @@ function mapear(n: NoticiaRaw): Noticia {
 export async function getNoticias(): Promise<Noticia[]> {
   const raw = await safe('noticias', () => strapiList<NoticiaRaw>('/api/noticias?populate=*&sort=fecha_publicacion:desc'));
   return raw?.map(mapear) ?? [];
+}
+
+export async function getActualidadPortada(): Promise<Noticia[]> {
+  const ahora = Date.now();
+  const noticias = await getNoticias();
+  return noticias.filter((noticia) => noticia.mostrarEnPortada
+    && (!noticia.vigenteDesde || Date.parse(noticia.vigenteDesde) <= ahora)
+    && (!noticia.vigenteHasta || Date.parse(noticia.vigenteHasta) >= ahora));
 }

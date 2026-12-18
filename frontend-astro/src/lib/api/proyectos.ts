@@ -19,7 +19,6 @@ function mapear(r: ProyectoRaw): Proyecto {
     nombre: r.nombre,
     localizacion: r.localizacion,
     concepto: r.concepto,
-    periodo: r.periodo,
     anioInicio: r.anio_inicio ?? null,
     anioFin: r.anio_fin ?? null,
     estado: r.estado ?? null,
@@ -36,9 +35,8 @@ function ordenar(a: ProyectoRaw, b: ProyectoRaw) {
 }
 
 /** GET /api/proyectos?populate=* */
-export async function getProyectos(): Promise<Proyecto[]> {
+export async function getProyectos(usarRespaldoDeInicio = false): Promise<Proyecto[]> {
   const raw = await safe('proyectos', () => strapiList<ProyectoRaw>('/api/proyectos?populate=*'));
   if (raw && raw.length) return raw.sort(ordenar).map(mapear);
-  if (raw) console.warn('\x1b[33m[strapi] proyectos: la API respondió sin proyectos publicados; se usa el respaldo.\x1b[0m');
-  return [...PROYECTOS_RESPALDO].sort(ordenar).map(mapear);
+  return usarRespaldoDeInicio ? [...PROYECTOS_RESPALDO].sort(ordenar).map(mapear) : [];
 }

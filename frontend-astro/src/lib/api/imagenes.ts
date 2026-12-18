@@ -11,13 +11,15 @@ export async function getImagenes(categoria?: string): Promise<Imagen[]> {
     strapiList<ImagenRaw>(`/api/imagenes?${query.toString()}`),
   );
   if (raw?.length) {
-    return raw.flatMap((r) => {
+    return raw.flatMap((r, indice) => {
       const foto = mediaToImagen(r.foto, r.pie || '');
       if (!foto) return [];
       if (r.pie) foto.caption = r.pie;
-      return [foto];
+      return [{ ...foto, orden: r.orden ?? indice + 1 }];
     });
   }
-  if (raw) console.warn('[strapi] imagenes: sin fotos consentidas publicadas; se usa el respaldo.');
+  if (raw?.length === 0 && categoria !== 'galeria') {
+    console.warn(`[strapi] imagenes (${categoria || 'todas'}): no hay fotos consentidas publicadas.`);
+  }
   return categoria === 'galeria' ? GALERIA : [];
 }

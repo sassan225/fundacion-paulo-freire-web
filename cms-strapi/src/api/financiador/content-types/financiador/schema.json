@@ -15,21 +15,28 @@
       "type": "string",
       "required": true
     },
-    "color": {
-      "type": "enumeration",
-      "enum": [
-        "rojo",
-        "naranja",
-        "amarillo",
-        "verde",
-        "turquesa",
-        "azul",
-        "morado",
-        "rosa"
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
       ]
     },
+    "descripcion": {
+      "type": "text"
+    },
+    "sitio_web": {
+      "type": "string"
+    },
+    "pais": {
+      "type": "string"
+    },
+    "color": {
+      "type": "string"
+    },
     "orden": {
-      "type": "integer"
+      "type": "integer",
+      "min": 1
     }
   }
 }

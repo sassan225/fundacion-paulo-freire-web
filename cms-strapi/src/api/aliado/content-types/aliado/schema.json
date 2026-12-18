@@ -39,26 +39,32 @@
       "default": false
     },
     "orden": {
-      "type": "integer"
+      "type": "integer",
+      "min": 1
     },
     "nombre_completo": {
       "type": "string"
+    },
+    "objetivo": {
+      "type": "text"
+    },
+    "centros_servicio": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::centro-servicio.centro-servicio",
+      "mappedBy": "aliados"
     },
     "sigla": {
       "type": "string"
     },
     "color": {
-      "type": "enumeration",
-      "enum": [
-        "rojo",
-        "naranja",
-        "amarillo",
-        "verde",
-        "turquesa",
-        "azul",
-        "morado",
-        "rosa"
-      ]
+      "type": "string"
+    },
+    "voluntarios": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::voluntario.voluntario",
+      "mappedBy": "aliado"
     }
   }
 }
