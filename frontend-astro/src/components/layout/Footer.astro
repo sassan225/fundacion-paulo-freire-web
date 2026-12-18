@@ -90,6 +90,8 @@ const mostrarNav = (href: string) => {
   .footer { background: var(--brand-gradient-dark); color: var(--fpf-texto-invertido); }
   .footer__brandline { height: 8px; background: var(--brand-gradient); }
   .footer__in { display: grid; grid-template-columns: minmax(0, 444fr) minmax(0, 218fr) minmax(0, 218fr) minmax(0, 320fr); column-gap: clamp(16px, 2vw, 28px); padding-block: 72px 56px; }
+.footer { background: var(--fpf-fondo-marca); color: var(--fpf-texto-invertido); }
+  .footer__in { display: grid; grid-template-columns: minmax(0, 444fr) minmax(0, 218fr) minmax(0, 218fr) minmax(0, 320fr); padding-block: 72px 56px; }
   .footer__brand { padding-right: 80px; }
   .footer__logo { width: 96px; height: 96px; border-radius: 50%; background: #fff; object-fit: cover; margin-bottom: 20px; }
   .footer__brand p { font-size: 1rem; line-height: 1.7; }
@@ -115,8 +117,9 @@ const mostrarNav = (href: string) => {
   .footer__legal-in { display: flex; justify-content: space-between; gap: 24px; padding-block: 28px 32px; font-size: 0.875rem; color: rgb(255 255 255 / 0.72); }
   .footer__links a:hover { text-decoration: underline; }
   .footer :focus-visible { outline-color: var(--brand-fuchsia-light); }
+  .footer { background: var(--brand-gradient-dark); }
   @media (max-width: 1100px) {
-    .footer__in { grid-template-columns: 1fr 1fr; row-gap: 40px; column-gap: 32px; padding-block: 56px 40px; }
+    .footer__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); row-gap: 40px; column-gap: 32px; padding-block: 56px 40px; }
     .footer__brand { grid-column: 1 / -1; padding-right: 0; max-width: 460px; }
     .footer__news { grid-column: 1 / -1; max-width: min(100%, 560px); }
   }
@@ -126,6 +129,7 @@ const mostrarNav = (href: string) => {
     .footer__col { padding-right: 0; }
     .footer__col li a { overflow-wrap: anywhere; }
     .footer__news { width: 100%; }
+.footer__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     .footer__legal-in { flex-direction: column; gap: 8px; }
   }
 </style>

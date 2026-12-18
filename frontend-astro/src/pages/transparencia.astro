@@ -136,6 +136,19 @@ const identidad = sitio
   .identidad dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
   .tools { display: flex; gap: 12px; margin-bottom: 16px; }
   .buscar { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 16px; border: 1px solid var(--fpf-borde-fuerte); border-radius: var(--r-md); background: var(--fpf-fondo-superficie); color: var(--fpf-texto-secundario); }
+.tr { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 48px; align-items: start; }
+  .id { padding: 24px; border-radius: var(--r-xl); box-shadow: var(--elev-2); position: sticky; top: 120px; }
+  .id__t { display: flex; align-items: center; gap: 10px; font-family: var(--fpf-font-display); font-weight: 700; font-size: 1.25rem; margin-bottom: 16px; }
+  .id__t :global(svg) { color: var(--fpf-estado-exito); }
+  .id dl > div { margin-bottom: 14px; }
+  .id dt { font-size: 0.6875rem; color: var(--fpf-texto-secundario); margin-bottom: 2px; }
+  .id dd { margin: 0; font-weight: 700; font-size: 0.9375rem; line-height: 1.4; }
+  .id__ayuda { display: flex; gap: 10px; margin-top: 18px; padding: 14px; border-radius: var(--r-md); background: var(--fpf-fondo-acento); font-size: 0.8125rem; line-height: 1.5; }
+  .id__ayuda :global(svg) { flex: none; color: var(--fpf-texto-marca); margin-top: 2px; }
+  .id__ayuda a { text-decoration: underline; }
+  .tools { display: flex; gap: 12px; margin-bottom: 14px; }
+  .buscar { flex: 1; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 18px; background: var(--fpf-fondo-superficie); border: 2px solid var(--fpf-borde-fuerte); border-radius: var(--r-pill); color: var(--fpf-texto-secundario); }
+  .buscar:focus-within { border-color: var(--fpf-accion-primaria); }
   .buscar input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-size: 1rem; }
   .anio { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 12px; border: 1px solid var(--fpf-borde-fuerte); border-radius: var(--r-md); background: var(--fpf-fondo-superficie); font-weight: 700; }
   .anio select { max-width: 110px; border: 0; background: transparent; font-weight: 700; }
@@ -156,6 +169,11 @@ const identidad = sitio
   .vacio { padding: 24px; color: var(--fpf-texto-secundario); }
   @media (max-width: 900px) { .tr { grid-template-columns: 1fr; } }
   @media (max-width: 600px) {
+@media (max-width: 1100px) {
+    .tr { grid-template-columns: minmax(0, 1fr); }
+    .id { position: static; }
+  }
+  @media (max-width: 720px) {
     .tools { flex-direction: column; }
     .doc { align-items: flex-start; flex-wrap: wrap; }
     .doc__t { flex-basis: calc(100% - 60px); }
