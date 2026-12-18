@@ -27,5 +27,14 @@ export async function getSitio(usarRespaldoDeInicio = false): Promise<DatosSitio
     facebookUrl: urlSocial(raw?.facebook, r ? SOCIAL.facebook : ''),
     instagramUrl: urlSocial(raw?.instagram, r ? SOCIAL.instagram : ''),
     horarioAtencion: raw?.horario_atencion || (r ? HORARIO : ''),
+    mostrarNosotros: raw?.mostrar_nosotros !== false,
+    mostrarProgramas: raw?.mostrar_programas !== false,
+    mostrarProyectos: raw?.mostrar_proyectos !== false,
+    mostrarVoluntarios: raw?.mostrar_voluntarios !== false,
+    mostrarActividades: raw?.mostrar_actividades !== false,
+    mostrarAliados: raw?.mostrar_aliados !== false,
+    mostrarTransparencia: raw?.mostrar_transparencia !== false,
+    mostrarComoAyudar: raw?.mostrar_como_ayudar !== false,
+    mostrarContacto: raw?.mostrar_contacto !== false,
   };
 }

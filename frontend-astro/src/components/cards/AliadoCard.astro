@@ -12,7 +12,7 @@ const { aliado: a } = Astro.props;
   <h3 class="h4 ali__n">{a.nombre}</h3>
   <p class="ali__z"><Icon name="ubicacion" size={15} />{a.zona}</p>
   {a.objetivo && <details class="ali__objetivo"><summary>Conoce su objetivo</summary><p>{a.objetivo}</p></details>}
-  {a.centros?.length ? <div class="ali__centros"><strong>Trabajo conjunto</strong><ul>{a.centros.map((centro) => <li>{centro.nombre}{centro.voluntarios.length > 0 && <span> · {centro.voluntarios.join(', ')}</span>}</li>)}</ul></div> : null}
+  {a.voluntarios?.length ? <div class="ali__centros"><strong>Voluntariado con esta organización</strong><ul>{a.voluntarios.map((nombre) => <li>{nombre}</li>)}</ul></div> : null}
   {a.vigente && <p class="ali__badge chip chip--solido" style="--chip-color: var(--hoja-verde)">Convenio vigente</p>}
 </li>
 <style>

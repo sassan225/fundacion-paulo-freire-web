@@ -40,7 +40,13 @@ const filtros = ['Todos', ...municipios];
     <section class="section section--superficie">
       <div class="container">
         <h2 class="h2">Entidades financiadoras</h2>
-        <ul class="financiadores">{financiadores.map((f) => <li><Chip color={f.color}>{f.nombre}</Chip></li>)}</ul>
+        <ul class="financiadores">{financiadores.map((f) => <li class="financiador card">
+          {f.logo && <img src={f.logo} alt={`Logo de ${f.nombre}`} loading="lazy" />}
+          <Chip color={f.color}>{f.nombre}</Chip>
+          {f.pais && <span class="financiador__pais">{f.pais}</span>}
+          {f.descripcion && <p>{f.descripcion}</p>}
+          {f.sitioWeb && <a href={f.sitioWeb} target="_blank" rel="noopener noreferrer">Visitar sitio web<span class="sr-only"> de {f.nombre}</span></a>}
+        </li>)}</ul>
       </div>
     </section>
   )}
@@ -77,6 +83,10 @@ const filtros = ['Todos', ...municipios];
   .rej { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
   .vacio { padding: 24px; color: var(--fpf-texto-secundario); }
   .financiadores { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .financiador { display: flex; flex: 1 1 230px; flex-direction: column; align-items: flex-start; gap: 10px; max-width: 360px; padding: 18px; }
+  .financiador img { width: 100%; height: 90px; object-fit: contain; }
+  .financiador p, .financiador__pais { color: var(--fpf-texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+  .financiador a { color: var(--fpf-texto-marca); font-weight: 700; }
   @media (max-width: 1000px) {
     .rej { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cabecera { align-items: flex-start; flex-direction: column; }

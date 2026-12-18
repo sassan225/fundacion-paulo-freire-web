@@ -9,7 +9,7 @@ const GRUPOS = [
   ] },
   { titulo: 'Programas y proyectos', tipos: [{ tipo: 'programa' }, { tipo: 'proyecto' }] },
   { titulo: 'Aliados', tipos: [{ tipo: 'aliado' }, { tipo: 'financiador' }] },
-  { titulo: 'Voluntariado', tipos: [{ tipo: 'voluntario' }, { tipo: 'centro-servicio' }] },
+  { titulo: 'Voluntariado', tipos: [{ tipo: 'voluntario' }] },
   { titulo: 'Transparencia', tipos: [{ tipo: 'documento' }] },
   { titulo: 'Contacto', tipos: [{ tipo: 'mensaje-contacto' }] },
   { titulo: 'Súmate', tipos: [{ tipo: 'suscriptor-boletin' }] },
@@ -22,7 +22,6 @@ const ETIQUETAS = {
   programa: 'Programas',
   proyecto: 'Proyectos',
   voluntario: 'Voluntarios',
-  'centro-servicio': 'Centros de servicio',
   aliado: 'Organizaciones aliadas',
   financiador: 'Organizaciones que apoyan',
   documento: 'Documentos y archivos PDF',
@@ -34,7 +33,7 @@ const RUTAS_CONTENIDO =
   'a[href*="/content-manager/collection-types/"], a[href*="/content-manager/single-types/"]';
 const BUSQUEDA_MENU =
   'input[type="search"], [role="search"] input, input[placeholder*="Buscar"], input[placeholder*="Search"], input[aria-label*="Buscar"], input[aria-label*="Search"]';
-const TIPOS_OCULTOS = new Set(['item-institucional', 'users-permissions']);
+const TIPOS_OCULTOS = new Set(['item-institucional', 'users-permissions', 'centro-servicio']);
 let raizActual;
 let menuPersonalizado;
 let firmaActual = '';

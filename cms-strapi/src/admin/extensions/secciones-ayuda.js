@@ -23,25 +23,19 @@ export const ayudaPorSeccion = {
   aliado: {
     nombre: 'Aliados',
     sirve: 'Las organizaciones con las que la Fundación tiene un convenio.',
-    puedes: ['Agregar una organización nueva con su logo', 'Describir el objetivo de la organización', 'Vincular centros de servicio y voluntarios'],
+    puedes: ['Agregar una organización nueva con su logo', 'Describir el objetivo de la organización', 'Vincular a las personas voluntarias que colaboran con ella'],
     seVe: 'Aliados e Inicio',
   },
   voluntario: {
     nombre: 'Voluntarios',
     sirve: 'Perfiles de las personas voluntarias que colaboran con la Fundación.',
-    puedes: ['Añadir foto, formación y experiencia', 'Vincular a cada persona con uno o varios centros de servicio', 'Publicar el perfil cuando esté listo'],
+    puedes: ['Añadir foto, formación, área y descripción', 'Indicar su centro y vincularlo con un aliado cuando corresponda', 'Marcar si su servicio es actual o pasado'],
     seVe: 'Voluntariado',
-  },
-  'centro-servicio': {
-    nombre: 'Centros de servicio',
-    sirve: 'Lugares y organizaciones donde se realiza el servicio de voluntariado.',
-    puedes: ['Registrar el nombre y descripción del centro', 'Relacionar el centro con organizaciones aliadas', 'Vincular a las personas voluntarias que colaboran allí'],
-    seVe: 'Voluntariado y Organizaciones aliadas',
   },
   financiador: {
     nombre: 'Organizaciones que apoyan',
     sirve: 'Las organizaciones que apoyan los proyectos y aparecen junto a los aliados.',
-    puedes: ['Agregar o actualizar el nombre de una organización', 'Elegir el color de su etiqueta'],
+    puedes: ['Agregar o actualizar el nombre de una organización', 'Cargar logo, descripción, país y sitio web'],
     seVe: 'Aliados',
   },
   documento: {

@@ -59,6 +59,12 @@
     },
     "color": {
       "type": "string"
+    },
+    "voluntarios": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::voluntario.voluntario",
+      "mappedBy": "aliado"
     }
   }
 }

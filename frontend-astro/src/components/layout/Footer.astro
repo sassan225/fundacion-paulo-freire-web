@@ -5,6 +5,17 @@ import type { DatosSitio } from '../../lib/types';
 interface Props { sitio: DatosSitio | null }
 const { sitio } = Astro.props;
 const anio = new Date().getFullYear();
+const mostrarNav = (href: string) => {
+  if (!sitio) return true;
+  if (href === '/nosotros') return sitio.mostrarNosotros;
+  if (href === '/programas') return sitio.mostrarProgramas || sitio.mostrarProyectos;
+  if (href === '/aliados') return sitio.mostrarAliados;
+  if (href === '/voluntarios') return sitio.mostrarVoluntarios;
+  if (href === '/transparencia') return sitio.mostrarTransparencia;
+  if (href === '/noticias') return sitio.mostrarActividades;
+  if (href === '/contacto') return sitio.mostrarContacto;
+  return true;
+};
 ---
 <footer class="footer">
   <div class="footer__brandline" aria-hidden="true"></div>
@@ -19,11 +30,11 @@ const anio = new Date().getFullYear();
     </div>
     <nav class="footer__col" aria-label="Navegación del pie">
       <h2 class="footer__h">Navegación</h2>
-      <ul>{FOOTER_NAV.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      <ul>{FOOTER_NAV.filter((l) => mostrarNav(l.href)).map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
     </nav>
     <nav class="footer__col" aria-label="Participa">
       <h2 class="footer__h">Participa</h2>
-      <ul>{FOOTER_PARTICIPA.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      {sitio?.mostrarComoAyudar !== false && <ul>{FOOTER_PARTICIPA.filter((l) => mostrarNav(l.href)).map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>}
     </nav>
     <div class="footer__col footer__news">
       <h2 class="footer__h">Boletín</h2>

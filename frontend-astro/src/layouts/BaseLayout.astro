@@ -20,6 +20,14 @@ interface Props {
 }
 const { title, description = '', activo } = Astro.props;
 const sitio = await getSitio();
+const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
+const seccionVisible = !sitio || activo === 'inicio' || (activo === 'nosotros' && sitio.mostrarNosotros)
+  || (activo === 'aliados' && sitio.mostrarAliados)
+  || (activo === 'voluntarios' && sitio.mostrarVoluntarios)
+  || (activo === 'actualidad' && sitio.mostrarActividades)
+  || (activo === 'transparencia' && sitio.mostrarTransparencia)
+  || (activo === 'contacto' && sitio.mostrarContacto)
+  || (activo === 'programas-proyectos' && (ruta === '/proyectos' ? sitio.mostrarProyectos : sitio.mostrarProgramas || sitio.mostrarProyectos));
 const nombreSitio = sitio?.nombre || '';
 const fullTitle = activo === 'inicio'
   ? [nombreSitio, 'para el Desarrollo Humano'].filter(Boolean).join(' · ')
@@ -55,7 +63,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).toString();
     <TopBar sitio={sitio} />
     <Header sitio={sitio} activo={activo} />
     <main id="contenido">
-      <slot />
+      {seccionVisible && <slot />}
     </main>
     <Footer sitio={sitio} />
     <StickyCta />

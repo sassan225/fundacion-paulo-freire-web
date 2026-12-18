@@ -20,8 +20,9 @@ import { getImagenes } from '../lib/api/imagenes';
 import { getActualidadPortada } from '../lib/api/noticias';
 import { HOME_MISION_VISION_RESPALDO } from '../data/respaldo';
 import type { ColorHoja } from '../lib/types';
+import { getSitio } from '../lib/api/sitio';
 
-const [programas, proyectos, inst, aliados, galeriaCms, actualidadPortada] = await Promise.all([getProgramas(true), getProyectos(true), getInstitucional(true), getAliados(true), getImagenes('galeria'), getActualidadPortada()]);
+const [programas, proyectos, inst, aliados, galeriaCms, actualidadPortada, sitio] = await Promise.all([getProgramas(true), getProyectos(true), getInstitucional(true), getAliados(true), getImagenes('galeria'), getActualidadPortada(), getSitio(true)]);
 const galeria = galeriaCms.length ? galeriaCms.map((g, i) => ({ ...g, clase: GALERIA_RESPALDO[i]?.clase ?? '' })) : GALERIA_RESPALDO;
 const mision = inst.esCms('mision') ? inst.get('mision').contenidoTexto : HOME_MISION_VISION_RESPALDO.mision;
 const vision = inst.esCms('vision') ? inst.get('vision').contenidoTexto : HOME_MISION_VISION_RESPALDO.vision;
@@ -61,7 +62,7 @@ const actualidadDestacada = actualidadPortada[0];
     </div>
   </section>
 
-  {actualidadDestacada && (
+  {sitio?.mostrarActividades !== false && actualidadDestacada && (
     <section class="actualidad-portada" aria-label="Actividad reciente">
       <div class:list={['container actualidad-portada__in', !actualidadDestacada.imagen && 'actualidad-portada__in--sin-imagen']}>
         {actualidadDestacada.imagen && <img src={actualidadDestacada.imagen.src} alt={actualidadDestacada.imagen.alt} loading="lazy" />}
@@ -76,7 +77,7 @@ const actualidadDestacada = actualidadPortada[0];
   )}
 
   <!-- PEDAGOGÍA / MISIÓN Y VISIÓN -->
-  <section class="section section--superficie">
+  {sitio?.mostrarNosotros !== false && <section class="section section--superficie">
     <div class="container">
       <SectionHeading eyebrow="lo que nos mueve" title="Una pedagogía que libera" text="Concebimos a cada persona como sujeto histórico, capaz de leer el mundo, cuestionarlo y actuar para transformarlo." />
       <div class="mv">
@@ -84,10 +85,10 @@ const actualidadDestacada = actualidadPortada[0];
         <article class="mv__c mv__c--v" data-motion="reveal"><span class="mv__ic" style="background: var(--hoja-naranja)"><Icon name="mundo" size={24} /></span><h3 class="h3">Visión</h3><p class="cuerpo-l mv__p">{vision}</p></article>
       </div>
     </div>
-  </section>
+  </section>}
 
   <!-- PROGRAMAS -->
-  <section class="section section--pagina">
+  {sitio?.mostrarProgramas !== false && <section class="section section--pagina">
     <div class="container">
       <SectionHeading eyebrow="cómo trabajamos" title="Cuatro programas que se entrelazan" text="Todos aplican nuestras políticas y nuestro método principal: las Comunidades de Diálogo.">
         <span class="only-lg"><Button href="/programas" variant="secundario" icon="flecha">Ver todos los programas</Button></span>
@@ -97,25 +98,25 @@ const actualidadDestacada = actualidadPortada[0];
       </div>
       <p class="only-sm progs__more"><Button href="/programas" variant="enlace" icon="flecha">Ver los {programas.length} programas</Button></p>
     </div>
-  </section>
+  </section>}
 
   <!-- METODOLOGÍA + CITA -->
-  <section class="section section--marca met">
+  {sitio?.mostrarNosotros !== false && <section class="section section--marca met">
     <div class="container">
       <SectionHeading eyebrow="nuestra metodología" title={pasos.titulo} text={pasos.contenidoTexto || undefined} align="center" inverted />
       <MethodStory steps={pasos.items.slice(0, 3)} quote={CITA.texto} quoteAuthor={CITA.autor} />
     </div>
-  </section>
+  </section>}
 
   <!-- PROYECTOS RECIENTES -->
-  <section class="section section--suave">
+  {sitio?.mostrarProyectos !== false && <section class="section section--suave">
     <div class="container">
       <SectionHeading eyebrow="lo que hacemos" title="Proyectos recientes" text="Iniciativas ejecutadas junto a aliados y financiadores en los últimos cinco años.">
         <Button href="/proyectos" variant="secundario" icon="flecha">Ver historial completo</Button>
       </SectionHeading>
       <div class="proys" data-motion-stagger>{recientes.map((p) => <ProyectoCard proyecto={p} />)}</div>
     </div>
-  </section>
+  </section>}
 
   <!-- MEMORIA FOTOGRÁFICA -->
   <section class="section section--pagina">
@@ -128,7 +129,7 @@ const actualidadDestacada = actualidadPortada[0];
   </section>
 
   <!-- ALIADOS -->
-  <section class="section section--superficie">
+  {sitio?.mostrarAliados !== false && <section class="section section--superficie">
     <div class="container aliados">
       <SectionHeading eyebrow="caminamos en red" title="Organizaciones aliadas" text="Convenios interinstitucionales basados en la reciprocidad y objetivos comunes." align="center" />
       {aliadosPortada.length > 1 ? (
@@ -140,9 +141,9 @@ const actualidadDestacada = actualidadPortada[0];
       )}
       <p class="aliados__link"><Button href="/aliados" variant="enlace" icon="flecha">Conoce a todos nuestros aliados</Button></p>
     </div>
-  </section>
+  </section>}
 
-  <CtaBanner />
+  {sitio?.mostrarComoAyudar !== false && <CtaBanner />}
 </BaseLayout>
 
 <style>

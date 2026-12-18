@@ -21,10 +21,16 @@
     "sede_central": {
       "type": "string"
     },
+    "direccion_corta": {
+      "type": "string"
+    },
     "correo": {
       "type": "email"
     },
     "telefono": {
+      "type": "string"
+    },
+    "horario_atencion": {
       "type": "string"
     },
     "nit": {
@@ -36,18 +42,48 @@
     "instagram": {
       "type": "string"
     },
-    "horario_atencion": {
-      "type": "string"
-    },
-    "direccion_corta": {
-      "type": "string"
-    },
     "logo": {
       "type": "media",
       "multiple": false,
       "allowedTypes": [
         "images"
       ]
+    },
+    "mostrar_nosotros": {
+      "type": "boolean",
+      "default": true
+    },
+    "mostrar_programas": {
+      "type": "boolean",
+      "default": true
+    },
+    "mostrar_proyectos": {
+      "type": "boolean",
+      "default": true
+    },
+    "mostrar_voluntarios": {
+      "type": "boolean",
+      "default": true
+    },
+    "mostrar_actividades": {
+      "type": "boolean",
+      "default": true
+    },
+    "mostrar_aliados": {
+      "type": "boolean",
+      "default": true
+    },
+    "mostrar_transparencia": {
+      "type": "boolean",
+      "default": true
+    },
+    "mostrar_como_ayudar": {
+      "type": "boolean",
+      "default": true
+    },
+    "mostrar_contacto": {
+      "type": "boolean",
+      "default": true
     }
   }
 }

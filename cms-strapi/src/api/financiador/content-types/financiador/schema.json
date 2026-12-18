@@ -15,6 +15,22 @@
       "type": "string",
       "required": true
     },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "descripcion": {
+      "type": "text"
+    },
+    "sitio_web": {
+      "type": "string"
+    },
+    "pais": {
+      "type": "string"
+    },
     "color": {
       "type": "string"
     },

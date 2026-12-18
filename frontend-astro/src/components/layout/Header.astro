@@ -7,6 +7,20 @@ interface Props { sitio: DatosSitio | null; activo?: NavId }
 const { sitio, activo } = Astro.props;
 const nombreSitio = sitio?.nombre || '';
 const [marca1, ...resto] = nombreSitio.split(' ');
+const mostrarNav = (id: NavId) => {
+  if (!sitio) return true;
+  const banderas: Partial<Record<NavId, boolean>> = {
+    nosotros: sitio.mostrarNosotros,
+    'programas-proyectos': sitio.mostrarProgramas || sitio.mostrarProyectos,
+    aliados: sitio.mostrarAliados,
+    voluntarios: sitio.mostrarVoluntarios,
+    actualidad: sitio.mostrarActividades,
+    transparencia: sitio.mostrarTransparencia,
+    contacto: sitio.mostrarContacto,
+  };
+  return banderas[id] !== false;
+};
+const navVisible = NAV.filter((n) => mostrarNav(n.id));
 ---
 <header class="header" id="header">
   <div class="container container--wide header__in">
@@ -19,7 +33,7 @@ const [marca1, ...resto] = nombreSitio.split(' ');
 
     <nav class="nav" aria-label="Principal">
       <ul>
-        {NAV.map((n) => (
+        {navVisible.map((n) => (
           <li>
             <a href={n.href} class:list={['nav__link', activo === n.id && 'is-active']} aria-current={activo === n.id ? 'page' : undefined}>
               {n.label}
@@ -29,7 +43,7 @@ const [marca1, ...resto] = nombreSitio.split(' ');
       </ul>
     </nav>
 
-    <Button href="/contacto" size="sm" class="header__cta">Súmate</Button>
+    {sitio?.mostrarComoAyudar !== false && <Button href="/contacto" size="sm" class="header__cta">Súmate</Button>}
 
     <button type="button" class="menu-btn" id="menu-open" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú">
       <Icon name="menu" size={22} />
@@ -42,7 +56,7 @@ const [marca1, ...resto] = nombreSitio.split(' ');
       <button type="button" class="menu__close" id="menu-close" aria-label="Cerrar menú"><Icon name="cerrar" size={22} /></button>
     </div>
     <ul class="menu__list">
-    {NAV.map((n) => (
+    {navVisible.map((n) => (
         <li>
           <a href={n.href} class="menu__link" aria-current={activo === n.id ? 'page' : undefined}>
             <span class="menu__dot" style="background: var(--brand-gradient-diag)" aria-hidden="true"></span>
@@ -52,7 +66,7 @@ const [marca1, ...resto] = nombreSitio.split(' ');
         </li>
       ))}
     </ul>
-    <Button href="/contacto" variant="calido" block class="menu__cta">Súmate como voluntario/a</Button>
+    {sitio?.mostrarComoAyudar !== false && <Button href="/contacto" variant="calido" block class="menu__cta">Súmate como voluntario/a</Button>}
     <div class="menu__a11y">
       <Icon name="accesible" size={16} />
       <span>Tamaño de texto</span>

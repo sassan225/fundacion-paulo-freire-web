@@ -5,14 +5,17 @@ import ProyectoCard from '../components/cards/ProyectoCard.astro';
 import { getProyectos } from '../lib/api/proyectos';
 import { getInstitucional } from '../lib/api/institucional';
 import type { ColorHoja } from '../lib/types';
+import { getSitio } from '../lib/api/sitio';
 
-const [proyectos, inst] = await Promise.all([getProyectos(), getInstitucional()]);
+const [proyectos, inst, sitio] = await Promise.all([getProyectos(), getInstitucional(), getSitio()]);
+const mostrarProyectos = sitio?.mostrarProyectos !== false;
 const hitos = inst.get('trayectoria').items;
 const colores: ColorHoja[] = ['rojo', 'naranja', 'amarillo', 'verde', 'turquesa', 'morado'];
 const recientes = proyectos.filter((p) => p.esReciente);
 const historico = proyectos.filter((p) => !p.esReciente);
 ---
 <BaseLayout title="Proyectos" activo="programas-proyectos">
+  {mostrarProyectos && <>
   <PageHero title="Proyectos" trail="Proyectos" />
 
   {hitos.length > 0 && (
@@ -65,6 +68,7 @@ const historico = proyectos.filter((p) => !p.esReciente);
       ) : <p role="status">No hay proyectos publicados.</p>}
     </div>
   </section>
+</>}
 </BaseLayout>
 
 <script>

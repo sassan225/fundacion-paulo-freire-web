@@ -1,19 +1,82 @@
 {
   "kind": "collectionType",
   "collectionName": "voluntarios",
-  "info": { "singularName": "voluntario", "pluralName": "voluntarios", "displayName": "Voluntario" },
-  "options": { "draftAndPublish": true },
+  "info": {
+    "singularName": "voluntario",
+    "pluralName": "voluntarios",
+    "displayName": "Voluntario"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
   "pluginOptions": {},
   "attributes": {
-    "nombre": { "type": "string", "required": true },
-    "foto": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
-    "profesion": { "type": "text" },
-    "experiencia": { "type": "blocks" },
-    "periodo": { "type": "string" },
-    "orden": { "type": "integer", "min": 1 },
+    "nombre": {
+      "type": "string",
+      "required": true
+    },
+    "profesion": {
+      "type": "text"
+    },
+    "experiencia": {
+      "type": "blocks"
+    },
+    "periodo": {
+      "type": "string"
+    },
     "centros_servicio": {
-      "type": "relation", "relation": "manyToMany",
-      "target": "api::centro-servicio.centro-servicio", "inversedBy": "voluntarios"
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::centro-servicio.centro-servicio",
+      "inversedBy": "voluntarios"
+    },
+    "estado": {
+      "type": "enumeration",
+      "enum": [
+        "actual",
+        "pasado"
+      ],
+      "default": "actual",
+      "required": true
+    },
+    "area_o_rol": {
+      "type": "string"
+    },
+    "formacion": {
+      "type": "text"
+    },
+    "descripcion": {
+      "type": "text"
+    },
+    "centro_servicio": {
+      "type": "string"
+    },
+    "anio_inicio": {
+      "type": "integer",
+      "min": 1990,
+      "max": 2100
+    },
+    "anio_fin": {
+      "type": "integer",
+      "min": 1990,
+      "max": 2100
+    },
+    "foto": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "aliado": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::aliado.aliado",
+      "inversedBy": "voluntarios"
+    },
+    "orden": {
+      "type": "integer",
+      "min": 1
     }
   }
 }

@@ -96,6 +96,15 @@ export interface ConfiguracionSitioRaw extends StrapiBase {
   horario_atencion?: string | null;
   direccion_corta?: string | null;
   logo?: StrapiMedia | null;
+  mostrar_nosotros?: boolean | null;
+  mostrar_programas?: boolean | null;
+  mostrar_proyectos?: boolean | null;
+  mostrar_voluntarios?: boolean | null;
+  mostrar_actividades?: boolean | null;
+  mostrar_aliados?: boolean | null;
+  mostrar_transparencia?: boolean | null;
+  mostrar_como_ayudar?: boolean | null;
+  mostrar_contacto?: boolean | null;
 }
 
 export type MunicipioClave = 'la_paz' | 'el_alto' | 'coroico' | 'copacabana';
@@ -110,6 +119,7 @@ export interface AliadoRaw extends StrapiBase {
   sigla?: string | null;
   color?: string | null;
   objetivo?: string | null;
+  voluntarios?: VoluntarioRaw[] | null;
   centros_servicio?: CentroServicioRaw[] | null;
 }
 
@@ -122,12 +132,20 @@ export interface CentroServicioRaw extends StrapiBase {
 
 export interface VoluntarioRaw extends StrapiBase {
   nombre: string;
-  foto?: StrapiMedia | null;
+  estado?: 'actual' | 'pasado' | null;
   profesion?: string | null;
   experiencia?: BlockNode[] | null;
   periodo?: string | null;
-  orden?: number | null;
   centros_servicio?: CentroServicioRaw[] | null;
+  area_o_rol?: string | null;
+  formacion?: string | null;
+  descripcion?: string | null;
+  centro_servicio?: string | null;
+  anio_inicio?: number | null;
+  anio_fin?: number | null;
+  foto?: StrapiMedia | null;
+  orden?: number | null;
+  aliado?: AliadoRaw | null;
 }
 
 export interface Aliado {
@@ -140,16 +158,22 @@ export interface Aliado {
   color?: string;
   vigente: boolean;
   objetivo?: string;
-  centros?: { nombre: string; voluntarios: string[] }[];
+  voluntarios?: string[];
 }
 
 export interface Voluntario {
   nombre: string;
-  profesion: string;
-  experienciaHtml: string;
-  periodo: string;
+  estado: 'actual' | 'pasado';
+  periodo?: string;
+  areaORol: string;
+  formacion: string;
+  descripcion: string;
+  experienciaHtml?: string;
+  centroServicio: string;
+  anioInicio: number | null;
+  anioFin: number | null;
+  aliado: string;
   foto: Imagen | null;
-  centros: { nombre: string; aliados: string[] }[];
 }
 
 export type CategoriaDocumentoRaw = 'institucional' | 'informes' | 'financiero' | 'convenios';
@@ -165,8 +189,21 @@ export interface DocumentoRaw extends StrapiBase {
 
 export interface FinanciadorRaw extends StrapiBase {
   nombre: string;
+  logo?: StrapiMedia | null;
+  descripcion?: string | null;
+  sitio_web?: string | null;
+  pais?: string | null;
   color?: string | null;
   orden?: number | null;
+}
+
+export interface Financiador {
+  nombre: string;
+  color: string;
+  logo?: string;
+  descripcion?: string;
+  sitioWeb?: string;
+  pais?: string;
 }
 
 export interface ImagenRaw extends StrapiBase {
@@ -296,4 +333,13 @@ export interface DatosSitio {
   facebookUrl: string;
   instagramUrl: string;
   horarioAtencion: string;
+  mostrarNosotros: boolean;
+  mostrarProgramas: boolean;
+  mostrarProyectos: boolean;
+  mostrarVoluntarios: boolean;
+  mostrarActividades: boolean;
+  mostrarAliados: boolean;
+  mostrarTransparencia: boolean;
+  mostrarComoAyudar: boolean;
+  mostrarContacto: boolean;
 }

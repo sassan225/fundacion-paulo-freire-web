@@ -9,14 +9,17 @@ import { getProgramas } from '../lib/api/programas';
 import { getProyectos } from '../lib/api/proyectos';
 import ProyectoCard from '../components/cards/ProyectoCard.astro';
 import type { IconName } from '../components/ui/icons';
+import { getSitio } from '../lib/api/sitio';
 
-const [programas, proyectos] = await Promise.all([getProgramas(), getProyectos()]);
+const [programas, proyectos, sitio] = await Promise.all([getProgramas(), getProyectos(), getSitio()]);
+const mostrarProgramas = sitio?.mostrarProgramas !== false;
+const mostrarProyectos = sitio?.mostrarProyectos !== false;
 const iconosLinea: IconName[] = ['personas', 'corazon', 'libro', 'megafono'];
 ---
 <BaseLayout title="Programas y proyectos" activo="programas-proyectos">
   <PageHero title="Programas y proyectos" trail="Programas y proyectos" />
 
-  {programas.length > 0 ? (
+  {mostrarProgramas && programas.length > 0 ? (
     <>
       <nav class="anclas" aria-label="Ir a un programa" data-program-nav>
         <ul class="anclas__in">
@@ -60,11 +63,11 @@ const iconosLinea: IconName[] = ['personas', 'corazon', 'libro', 'megafono'];
         </section>
       ))}
     </>
-  ) : (
+  ) : mostrarProgramas ? (
     <section class="section section--pagina"><div class="container"><p role="status">No hay programas publicados.</p></div></section>
-  )}
+  ) : null}
 
-  <section id="proyectos" class="section section--superficie">
+  {mostrarProyectos && <section id="proyectos" class="section section--superficie">
     <div class="container">
       <h2 class="h2">Proyectos</h2>
       <p class="cuerpo-l proyectos__intro">Iniciativas vinculadas a nuestros programas, desarrolladas junto a las comunidades y organizaciones aliadas.</p>
@@ -73,7 +76,7 @@ const iconosLinea: IconName[] = ['personas', 'corazon', 'libro', 'megafono'];
       ) : <p role="status">No hay proyectos publicados.</p>}
       <p class="proyectos__historial"><a href="/proyectos">Ver trayectoria e historial de proyectos →</a></p>
     </div>
-  </section>
+  </section>}
 </BaseLayout>
 
 <script>
