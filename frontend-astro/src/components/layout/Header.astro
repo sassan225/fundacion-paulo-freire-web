@@ -87,8 +87,8 @@ const navVisible = NAV.filter((n) => mostrarNav(n.id));
   .brand__txt { display: flex; flex-direction: column; gap: 2px; }
 /* Contenedor de consulta: mide el ancho real del header en rem, así el cambio a menú móvil
      también respeta el tamaño de texto elegido (A− / A / A+). */
-  .header { position: sticky; top: 0; z-index: 100; background: var(--fpf-fondo-superficie); border-bottom: 1px solid var(--fpf-borde-sutil); container: header / inline-size; }
-  .header__in { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-md); min-height: 95px; padding-inline: clamp(24px, 5.9vw, var(--gutter-wide)); }
+  .header { position: sticky; top: 0; z-index: 100; background: var(--fpf-fondo-superficie); border-bottom: 1px solid var(--fpf-borde-sutil); }
+  .header__in { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-md); min-height: 95px; padding-inline: clamp(24px, 5.9vw, var(--gutter-wide)); container: header / inline-size; }
   .brand { display: inline-flex; align-items: center; gap: 15px; min-width: 0; flex: 0 1 auto; }
   .brand__logo { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; flex: none; }
   .brand__txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -139,6 +139,11 @@ const navVisible = NAV.filter((n) => mostrarNav(n.id));
     .brand__tag { display: none; }
     .nav ul { gap: clamp(14px, 1.6vw, 27px); }
     .nav__link { font-size: clamp(0.9375rem, 1.2vw, 1.0625rem); white-space: nowrap; }
+  }
+  @container header (max-width: 82rem) {
+    .nav ul { gap: clamp(8px, 0.9vw, 14px); }
+    .nav__link { font-size: 0.9375rem; }
+    .nav li:first-child, .header__cta { display: none; }
   }
   @container header (max-width: 72rem) {
     .nav, .header__cta { display: none; }
